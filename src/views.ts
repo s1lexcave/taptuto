@@ -2,20 +2,20 @@ import { SCENES } from './scenes';
 import { BASE_CSS } from './styles';
 import { CATEGORIES, escHtml, type Guide, type Lang, type Space, tText } from './types';
 
-function layout(title: string, body: string, extraScript = ''): string {
+function layout(title: string, body: string, extraScript = '', isApp = false): string {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${escHtml(title)}</title>
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F3EFE8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>${BASE_CSS}</style>
 </head>
-<body>
+<body${isApp ? ' class="is-app"' : ''}>
   ${body}
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
@@ -103,7 +103,7 @@ export function renderLanding(spaces: Space[]): string {
       <div class="landing-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items:center;">
         <div>
           <span class="chip chip-accent" style="margin-bottom:16px;">⚡ 30 secondes pour créer · 0 app à installer</span>
-          <h1 style="font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08; font-weight: 800;">
+          <h1 class="font-editorial" style="font-size: clamp(2.2rem, 5vw, 3.35rem); line-height: 1.06; font-weight: 700;">
             Le mode d’emploi vivant.<br/>Un scan, tout est clair.
           </h1>
           <p style="font-size: 1.08rem; color: var(--ink-muted); margin: 18px 0 28px; max-width: 50ch;">
@@ -120,23 +120,28 @@ export function renderLanding(spaces: Space[]): string {
           </div>
         </div>
 
-        <!-- Clean Airbnb-style interactive preview card -->
+        <!-- Warm Minimal interactive preview card -->
         <div class="card-elevated" style="padding:18px; max-width:410px; width:100%; margin-inline:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div>
-              <div style="font-weight:700; font-size:1rem;">La Machine à Café</div>
-              <div style="font-size:0.82rem; color:var(--ink-muted);">Touche une pastille numérotée</div>
+              <div class="font-editorial" style="font-weight:700; font-size:1.12rem;">La Machine à Café</div>
+              <div style="font-size:0.82rem; color:var(--ink-muted);">Touche une pastille ou une étape</div>
             </div>
             <span class="chip">FR · EN · ES · DE</span>
           </div>
           <div class="visual-frame">
             ${SCENES.coffee}
-            <button type="button" class="hotspot selected" style="left:38%; top:26%;" onclick="previewStep(0)">1</button>
-            <button type="button" class="hotspot" style="left:29%; top:46%;" onclick="previewStep(1)">2</button>
-            <button type="button" class="hotspot" style="left:77%; top:58%;" onclick="previewStep(2)">3</button>
+            <button type="button" class="hotspot sc-1 selected" style="left:38%; top:26%;" onclick="previewStep(0)">1</button>
+            <button type="button" class="hotspot sc-2" style="left:29%; top:46%;" onclick="previewStep(1)">2</button>
+            <button type="button" class="hotspot sc-3" style="left:77%; top:58%;" onclick="previewStep(2)">3</button>
           </div>
-          <div style="margin-top:14px; padding:14px; background:var(--surface); border-radius:14px;">
-            <div id="pv-title" style="font-weight:700; font-size:0.96rem;">1. Allumer & Préchauffer</div>
+          <div class="step-pills" style="padding:12px 0 8px;">
+            <button type="button" class="step-pill sc-1 active" onclick="previewStep(0)"><span class="step-pill-num">1</span>Allumer</button>
+            <button type="button" class="step-pill sc-2" onclick="previewStep(1)"><span class="step-pill-num">2</span>Réservoir</button>
+            <button type="button" class="step-pill sc-3" onclick="previewStep(2)"><span class="step-pill-num">3</span>Capsule</button>
+          </div>
+          <div style="padding:13px 14px; background:var(--surface); border-radius:14px; border:1px solid var(--border);">
+            <div id="pv-title" style="font-weight:700; font-size:0.95rem;">Allumer & Préchauffer</div>
             <div id="pv-text" style="font-size:0.88rem; color:var(--ink-muted); margin-top:3px;">Appuyez sur le bouton corail et attendez 10 secondes.</div>
           </div>
         </div>
@@ -195,14 +200,15 @@ export function renderLanding(spaces: Space[]): string {
 
   const script = `<script>
     const PV = [
-      { t: '1. Allumer & Préchauffer', d: 'Appuyez sur le bouton corail et attendez 10 secondes.' },
-      { t: '2. Vérifier le réservoir', d: 'Remplissez d’eau fraîche jusqu’au trait.' },
-      { t: '3. Choisir sa capsule', d: 'Prenez une capsule dans le pot et lancez le café.' }
+      { t: 'Allumer & Préchauffer', d: 'Appuyez sur le bouton corail et attendez 10 secondes.' },
+      { t: 'Vérifier le réservoir', d: 'Remplissez d’eau fraîche jusqu’au trait.' },
+      { t: 'Choisir sa capsule', d: 'Prenez une capsule dans le pot et lancez le café.' }
     ];
     function previewStep(i) {
       document.getElementById('pv-title').textContent = PV[i].t;
       document.getElementById('pv-text').textContent = PV[i].d;
       document.querySelectorAll('.hotspot').forEach((b, idx) => b.classList.toggle('selected', idx === i));
+      document.querySelectorAll('.step-pill').forEach((b, idx) => b.classList.toggle('active', idx === i));
     }
   </script>`;
 
@@ -269,7 +275,7 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
     </header>
 
     <main style="flex:1; padding:18px 16px calc(32px + env(safe-area-inset-bottom, 0px));">
-      <h1 style="font-size:1.55rem; font-weight:800; line-height:1.15;">${escHtml(space.name)}</h1>
+      <h1 class="font-editorial" style="font-size:1.65rem; font-weight:700; line-height:1.12;">${escHtml(space.name)}</h1>
       ${space.subtitle ? `<p style="margin:6px 0 14px; color:var(--ink-muted); font-size:0.94rem;">${escHtml(space.subtitle)}</p>` : ''}
 
       ${
@@ -282,7 +288,7 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
 
       ${
         space.wifi
-          ? `<div class="card-soft" style="padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          ? `<div class="card" style="padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
               <div>
                 <div style="font-size:0.78rem; font-weight:600; color:var(--ink-muted);">Wi-Fi</div>
                 <div style="font-family:monospace; font-weight:700; font-size:1.08rem;">${escHtml(space.wifi)}</div>
@@ -350,7 +356,8 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
   return layout(
     `${space.name} — Taptuto`,
     body,
-    `<script>initLightDismiss(document.getElementById('qr-dialog'));</script>`
+    `<script>initLightDismiss(document.getElementById('qr-dialog'));</script>`,
+    true
   );
 }
 
@@ -385,7 +392,7 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
     </header>
 
     <main style="flex:1; padding:18px 16px calc(32px + env(safe-area-inset-bottom, 0px));">
-      <h1 style="font-size:1.5rem; font-weight:800; line-height:1.15;">${escHtml(title)}</h1>
+      <h1 class="font-editorial" style="font-size:1.65rem; font-weight:700; line-height:1.12;">${escHtml(title)}</h1>
       ${summary ? `<p style="margin:6px 0 16px; color:var(--ink-muted); font-size:0.93rem;">${escHtml(summary)}</p>` : '<div style="height:12px;"></div>'}
 
       <div id="guide-root"></div>
@@ -428,11 +435,18 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
     const IMAGE_URL = ${JSON.stringify(guide.image_url || '')};
     const SCENE_SVG = ${JSON.stringify(sceneSvg)};
     const ITEMS = ${itemsJson};
+    const STEP_LBL = { fr: 'Étape', en: 'Step', es: 'Paso', de: 'Schritt' }[LANG] || 'Étape';
+    const PREV_LBL = { fr: '← Précédent', en: '← Back', es: '← Anterior', de: '← Zurück' }[LANG] || '← Précédent';
+    const NEXT_LBL = { fr: 'Suivant →', en: 'Next →', es: 'Siguiente →', de: 'Weiter →' }[LANG] || 'Suivant →';
     let idx = 0;
-    const done = {};
 
     function loc(v) { return typeof v === 'string' ? v : (v && (v[LANG] || v.fr || v.en || v.es || Object.values(v)[0])) || ''; }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function shortPillTitle(s) {
+      const clean = (s || '').replace(/^\\d+\\.\\s*/, '').trim();
+      const words = clean.split(/\\s+/);
+      return words.slice(0, 2).join(' ') || STEP_LBL;
+    }
 
     function renderAction(a) {
       if (!a || !a.value) return '';
@@ -480,39 +494,42 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
       const it = ITEMS[idx] || ITEMS[0];
       const bg = IMAGE_URL ? \`<img src="\${esc(IMAGE_URL)}" alt="Photo" />\` : SCENE_SVG;
       const pins = FORMAT === 'hotspots'
-        ? ITEMS.map((s, i) => \`<button type="button" class="hotspot \${i===idx?'selected':''} \${done[i]?'done':''}" style="left:\${s.x||50}%; top:\${s.y||50}%;" onclick="goStep(\${i})" aria-label="Étape \${i+1}">\${done[i]?'✓':i+1}</button>\`).join('')
-        : \`<div style="position:absolute; top:12px; left:12px; background:rgba(34,34,34,0.85); color:#FFF; padding:4px 11px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${idx+1} / \${ITEMS.length}</div>\`;
+        ? ITEMS.map((s, i) => \`<button type="button" class="hotspot sc-\${(i%6)+1} \${i===idx?'selected':''}" style="left:\${s.x||50}%; top:\${s.y||50}%;" onclick="goStep(\${i})" aria-label="\${STEP_LBL} \${i+1}">\${i+1}</button>\`).join('')
+        : \`<div style="position:absolute; top:12px; left:12px; background:rgba(31,29,27,0.86); color:#FFF; padding:5px 12px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${STEP_LBL} \${idx+1} / \${ITEMS.length}</div>\`;
+
+      const stepPills = ITEMS.map((s, i) => \`
+        <button type="button" class="step-pill sc-\${(i%6)+1} \${i===idx?'active':''}" onclick="goStep(\${i})">
+          <span class="step-pill-num">\${i+1}</span>
+          <span>\${esc(shortPillTitle(loc(s.title)))}</span>
+        </button>
+      \`).join('');
 
       const spoken = (loc(it.title) + '. ' + loc(it.text)).replace(/'/g, "\\\\'");
+      const colorClass = 'sc-' + ((idx % 6) + 1);
 
       root.innerHTML = \`
         <div class="visual-frame">\${bg}\${pins}</div>
-        <div class="progress-row">
-          \${ITEMS.map((_, i) => \`<button type="button" class="progress-bar \${i===idx?'active':''} \${done[i]?'done':''}" onclick="goStep(\${i})" aria-label="Étape \${i+1}"></button>\`).join('')}
-        </div>
-        <div class="card" style="padding:18px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span style="width:28px; height:28px; border-radius:50%; background:var(--ink); color:#FFF; font-size:0.84rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">\${idx+1}</span>
-              <h2 style="font-size:1.05rem; font-weight:700;">\${esc(loc(it.title))}</h2>
-            </div>
+        <div class="step-pills" role="tablist" aria-label="Étapes">\${stepPills}</div>
+        <div class="card-elevated \${colorClass}" style="padding:18px 18px 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+            <span style="font-size:0.74rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--pin-color);">
+              \${STEP_LBL} \${idx+1} / \${ITEMS.length}
+            </span>
             <button type="button" class="btn btn-soft btn-icon" style="width:34px; height:34px; min-block-size:34px;" onclick="speakBrief('\${spoken}', LANG)" aria-label="Écouter">🔊</button>
           </div>
-          <p style="margin:10px 0 14px; color:var(--ink-muted); font-size:0.95rem;">\${esc(loc(it.text))}</p>
+          <h2 style="font-size:1.12rem; font-weight:700; line-height:1.25;">\${esc(loc(it.title))}</h2>
+          <p style="margin:8px 0 0; color:var(--ink-muted); font-size:0.96rem; line-height:1.55;">\${esc(loc(it.text))}</p>
           \${renderAction(it.action)}
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-            <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.86rem; font-weight:600; cursor:pointer;">
-              <input type="checkbox" \${done[idx]?'checked':''} onchange="done[\${idx}]=this.checked; renderGuide();" style="width:18px; height:18px; accent-color:var(--green);" />
-              Fait
-            </label>
-            <div style="display:flex; gap:8px;">
-              \${idx > 0 ? \`<button type="button" class="btn btn-sm btn-pill" onclick="goStep(\${idx-1})">← Préc.</button>\` : ''}
+          \${ITEMS.length > 1 ? \`
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+              \${idx > 0
+                ? \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(\${idx-1})">\${PREV_LBL}</button>\`
+                : '<span></span>'}
               \${idx < ITEMS.length - 1
-                ? \`<button type="button" class="btn btn-dark btn-sm btn-pill" onclick="goStep(\${idx+1})">Suivant →</button>\`
-                : \`<button type="button" class="btn btn-primary btn-sm btn-pill" onclick="done[\${idx}]=true; showToast('Terminé ✓'); renderGuide();">Terminer ✓</button>\`
-              }
+                ? \`<button type="button" class="btn btn-primary btn-sm btn-pill" onclick="goStep(\${idx+1})">\${NEXT_LBL}</button>\`
+                : \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(0)">↺ \${STEP_LBL} 1</button>\`}
             </div>
-          </div>
+          \` : ''}
         </div>
       \`;
     }
@@ -520,7 +537,7 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
     renderGuide();
   </script>`;
 
-  return layout(`${title} — Taptuto`, body, script);
+  return layout(`${title} — Taptuto`, body, script, true);
 }
 
 /* =========================================================================
@@ -889,5 +906,5 @@ export function renderStudio(spaces: Space[], origin: string): string {
     }
   </script>`;
 
-  return layout('Studio Boîte Magique — Taptuto', body, script);
+  return layout('Studio Boîte Magique — Taptuto', body, script, true);
 }
