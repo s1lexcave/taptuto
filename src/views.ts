@@ -189,9 +189,15 @@ function layout(title: string, body: string, extraScript = '', isApp = false): s
 }
 
 /* =========================================================================
-   1. LANDING PAGE (CLEAN MINIMAL AIRBNB STYLE)
+   1. LANDING PAGE (STRAIGHT TO THE POINT, ZERO FLUFF, SHOW BY EXAMPLE)
    ========================================================================= */
 export function renderLanding(spaces: Space[]): string {
+  const usageLabels: Record<string, string> = {
+    'olas-de-chile': 'Camping & Écolodge',
+    'maison-des-tilleuls': 'Propriétaire → Locataire',
+    'aji-hostal': 'Hostel & Airbnb',
+  };
+
   const demoCards = spaces
     .slice(0, 3)
     .map(
@@ -204,11 +210,12 @@ export function renderLanding(spaces: Space[]): string {
         }
         <div style="padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between;">
           <div>
+            <span class="chip" style="margin-bottom:8px;">${escHtml(usageLabels[s.slug] || 'Exemple')}</span>
             <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escHtml(s.name)}</div>
             <div style="font-size:0.86rem; color:var(--ink-muted);">${escHtml(tText(s.subtitle, 'fr'))}</div>
           </div>
           <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:700; color:var(--accent);">
-            <span>Ouvrir le guide live</span>
+            <span>Ouvrir l’exemple</span>
             <span>→</span>
           </div>
         </div>
@@ -224,40 +231,41 @@ export function renderLanding(spaces: Space[]): string {
         <span>taptuto</span>
       </a>
       <div style="display:flex; gap:10px; align-items:center;">
-        <a href="#exemples" class="btn btn-soft btn-sm">Exemples</a>
-        <a href="/studio" class="btn btn-primary btn-sm btn-pill">Boîte Magique →</a>
+        <a href="#exemples" class="btn btn-soft btn-sm btn-pill">Exemples</a>
+        <a href="/studio" class="btn btn-primary btn-sm btn-pill">Créer un guide →</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section style="padding: 56px 0 48px; border-bottom: 1px solid var(--border);">
-      <div class="landing-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items:center;">
+    <!-- HERO -->
+    <section style="padding: 48px 0 44px; border-bottom: 1px solid var(--border);">
+      <div class="landing-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; align-items:center;">
         <div>
-          <span class="chip chip-accent" style="margin-bottom:16px;">⚡ 30 secondes pour créer · 0 app à installer</span>
-          <h1 class="font-editorial" style="font-size: clamp(2.2rem, 5vw, 3.35rem); line-height: 1.06; font-weight: 700;">
-            Le mode d’emploi vivant.<br/>Un scan, tout est clair.
+          <span class="chip chip-accent" style="margin-bottom:14px;">Zéro app à installer · Traduit en 4 langues</span>
+          <h1 class="font-editorial" style="font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.07; font-weight: 700;">
+            Expliquez comment ça marche chez vous. En 1 scan.
           </h1>
-          <p style="font-size: 1.08rem; color: var(--ink-muted); margin: 18px 0 28px; max-width: 50ch;">
-            Parlez 10 secondes, ajoutez une photo ou collez un lien. La <strong>Boîte Magique IA</strong> structure les étapes, crée les boutons Copier / WhatsApp et traduit automatiquement dans la langue de votre invité.
+          <p style="font-size: 1.04rem; color: var(--ink-muted); margin: 16px 0 26px; max-width: 48ch;">
+            Prenez une photo, parlez 10 secondes ou collez vos notes. Vos invités, locataires ou voyageurs scannent le QR code et trouvent la réponse tout de suite, dans leur langue.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="/studio" class="btn btn-primary btn-pill" style="padding:13px 24px; font-size:0.98rem;">Créer mon premier Taptuto</a>
-            <a href="/h/olas-de-chile" class="btn btn-pill" style="padding:13px 22px; font-size:0.98rem;">Voir un exemple live</a>
+            <a href="/studio" class="btn btn-primary btn-pill" style="padding:13px 24px; font-size:0.98rem;">Créer un guide</a>
+            <a href="#exemples" class="btn btn-pill" style="padding:13px 22px; font-size:0.98rem;">Voir les exemples</a>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:24px; font-size:0.86rem; color:var(--ink-muted); font-weight:500;">
-            <span>✓ Particuliers & Locataires</span>
-            <span>✓ Airbnb, Hôtels & Ecocamps</span>
-            <span>✓ QR scannable & NFC</span>
+          <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:22px; font-size:0.86rem; color:var(--ink-muted); font-weight:500;">
+            <span>✓ Airbnb & Hôtels</span>
+            <span>✓ Propriétaires & Locataires</span>
+            <span>✓ Maison & Famille</span>
           </div>
         </div>
 
-        <!-- Warm Minimal interactive preview card -->
+        <!-- EXEMPLE INTERACTIF DIRECT -->
         <div class="card-elevated" style="padding:18px; max-width:410px; width:100%; margin-inline:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div>
               <div class="font-editorial" style="font-weight:700; font-size:1.12rem;">La Machine à Café</div>
-              <div style="font-size:0.82rem; color:var(--ink-muted);">Touche une pastille ou une étape</div>
+              <div style="font-size:0.82rem; color:var(--ink-muted);">Exemple réel · Touchez un numéro</div>
             </div>
             <span class="chip">FR · EN · ES · DE</span>
           </div>
@@ -280,42 +288,79 @@ export function renderLanding(spaces: Space[]): string {
       </div>
     </section>
 
-    <!-- 3 Inputs Magic Box -->
-    <section style="padding: 56px 0; border-bottom: 1px solid var(--border);">
+    <!-- MONTRER PAR L'EXEMPLE : 2 FORMATS SIMPLES -->
+    <section style="padding: 48px 0; border-bottom: 1px solid var(--border);">
       <div class="landing-container">
-        <div style="max-width:56ch; margin-bottom:28px;">
-          <div class="section-label" style="margin-top:0;">Zéro formulaire pénible</div>
-          <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight:800;">Une seule Boîte Magique. L’IA fait le reste.</h2>
+        <div style="max-width:56ch; margin-bottom:24px;">
+          <div class="section-label" style="margin-top:0;">Simple à lire sur téléphone</div>
+          <h2 class="font-editorial" style="font-size: clamp(1.6rem, 3.5vw, 2.15rem); font-weight:700;">2 formats clairs, selon ce que vous expliquez</h2>
         </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:18px;">
-          <div class="card" style="padding:22px;">
-            <div style="font-size:1.6rem; margin-bottom:10px;">🎙️</div>
-            <h3 style="font-size:1.05rem; margin-bottom:6px;">Parlez 10 secondes</h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Expliquez debout devant l’objet. Whisper + IA nettoient, structurent et traduisent en 4 langues.</p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:18px;">
+          <div class="card" style="padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="chip chip-accent" style="margin-bottom:10px;">📷 Guide Photo (1, 2, 3)</span>
+              <h3 style="font-size:1.08rem; margin-bottom:6px;">Pour montrer où appuyer</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
+                Machine à café, tableau électrique, douche solaire, lave-linge. Posez des pastilles numérotées sur votre photo, chaque point donne une consigne courte.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="/g/maison-electricite" class="btn btn-sm btn-pill">Voir Tableau électrique →</a>
+              <a href="/g/olas-duchas" class="btn btn-sm btn-pill">Voir Douches →</a>
+            </div>
           </div>
-          <div class="card" style="padding:22px;">
-            <div style="font-size:1.6rem; margin-bottom:10px;">📷</div>
-            <h3 style="font-size:1.05rem; margin-bottom:6px;">Photo + Pastilles 1-2-3</h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Ajoutez une photo si besoin et posez vos pastilles au doigt. Sinon, l’IA génère une Fiche Express épurée.</p>
-          </div>
-          <div class="card" style="padding:22px;">
-            <div style="font-size:1.6rem; margin-bottom:10px;">📄</div>
-            <h3 style="font-size:1.05rem; margin-bottom:6px;">Collez texte, PDF ou URL</h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Importez un site ou un message WhatsApp : codes Wi-Fi, numéros et horaires deviennent des boutons 1-tap.</p>
+
+          <div class="card" style="padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="chip chip-green" style="margin-bottom:10px;">📋 Fiche Info (sans photo)</span>
+              <h3 style="font-size:1.08rem; margin-bottom:6px;">Pour les infos & numéros utiles</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
+                Wi-Fi, numéros de compteurs, jours de poubelles, contacts d’urgence. Avec boutons directs <strong>Copier</strong>, <strong>Appeler</strong>, <strong>WhatsApp</strong> ou <strong>Itinéraire</strong>.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="/g/maison-charges" class="btn btn-sm btn-pill">Voir Charges & PDL →</a>
+              <a href="/g/aji-infos" class="btn btn-sm btn-pill">Voir Infos Hostel →</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Demos -->
-    <section id="exemples" style="padding: 56px 0;">
+    <!-- COMMENT CRÉER EN 30 SECONDES -->
+    <section style="padding: 48px 0; border-bottom: 1px solid var(--border);">
+      <div class="landing-container">
+        <div style="max-width:56ch; margin-bottom:24px;">
+          <div class="section-label" style="margin-top:0;">Création rapide</div>
+          <h2 class="font-editorial" style="font-size: clamp(1.6rem, 3.5vw, 2.15rem); font-weight:700;">Parlez ou collez vos notes, c’est prêt</h2>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+          <div class="card" style="padding:20px;">
+            <div style="font-weight:800; font-size:0.95rem; margin-bottom:6px;">1. Photo (optionnelle)</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Prenez l’appareil en photo et posez 1, 2, 3 au doigt. Pas besoin de photo ? Passez directement à l’étape 2.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div style="font-weight:800; font-size:0.95rem; margin-bottom:6px;">2. Voix, texte ou lien</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Dictez 10 secondes ou collez un message/URL. L’IA nettoie, crée les boutons Copier/Appeler et traduit en FR, EN, ES, DE.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div style="font-weight:800; font-size:0.95rem; margin-bottom:6px;">3. Collez le QR code</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">Imprimez le mini sticker à coller sur l’appareil ou partagez le lien sur WhatsApp avant l’arrivée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXEMPLES EN DIRECT -->
+    <section id="exemples" style="padding: 48px 0;">
       <div class="landing-container">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
           <div>
-            <div class="section-label" style="margin-top:0;">Démos réelles en base Cloudflare D1</div>
-            <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight:800;">Testez comme un vrai invité</h2>
+            <div class="section-label" style="margin-top:0;">Exemples en ligne</div>
+            <h2 class="font-editorial" style="font-size: clamp(1.6rem, 3.5vw, 2.15rem); font-weight:700;">Testez comme un invité</h2>
           </div>
-          <a href="/studio" class="btn btn-dark btn-sm btn-pill">+ Créer le vôtre</a>
+          <a href="/studio" class="btn btn-dark btn-sm btn-pill">+ Créer un guide</a>
         </div>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
           ${demoCards}
@@ -324,9 +369,9 @@ export function renderLanding(spaces: Space[]): string {
     </section>
   </main>
 
-  <footer style="border-top:1px solid var(--border); padding:28px 0; text-align:center; font-size:0.86rem; color:var(--ink-muted);">
+  <footer style="border-top:1px solid var(--border); padding:26px 0; text-align:center; font-size:0.86rem; color:var(--ink-muted);">
     <div class="landing-container">
-      <strong>taptuto</strong> · Propulsé sur Cloudflare Workers, D1, R2 & Workers AI
+      <strong>taptuto</strong> · <a href="/studio" style="text-decoration:underline;">Créer un guide</a> · <a href="#exemples" style="text-decoration:underline;">Exemples</a>
     </div>
   </footer>`;
 
@@ -344,7 +389,7 @@ export function renderLanding(spaces: Space[]): string {
     }
   </script>`;
 
-  return layout('Taptuto — Le mode d’emploi vivant', body, script);
+  return layout('Taptuto — Guides pratiques par QR code', body, script);
 }
 
 /* =========================================================================
