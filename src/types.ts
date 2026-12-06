@@ -38,6 +38,7 @@ export interface Space {
   slug: string;
   name: string;
   subtitle: string;
+  cover_url?: string;
   wifi: string;
   whatsapp: string;
   phone: string;

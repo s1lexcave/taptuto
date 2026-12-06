@@ -13,6 +13,7 @@ function mapSpace(row: Record<string, unknown>): Space {
     slug: String(row.slug),
     name: String(row.name),
     subtitle: String(row.subtitle || ''),
+    cover_url: String(row.cover_url || ''),
     wifi: String(row.wifi || ''),
     whatsapp: String(row.whatsapp || ''),
     phone: String(row.phone || ''),

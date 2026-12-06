@@ -71,14 +71,21 @@ export function renderLanding(spaces: Space[]): string {
     .slice(0, 3)
     .map(
       (s) => `
-      <a href="/h/${escHtml(s.slug)}" class="card" style="padding:18px; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:box-shadow .15s ease;">
-        <div>
-          <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escHtml(s.name)}</div>
-          <div style="font-size:0.88rem; color:var(--ink-muted);">${escHtml(s.subtitle)}</div>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--accent);">
-          <span>Ouvrir le guide live</span>
-          <span>→</span>
+      <a href="/h/${escHtml(s.slug)}" class="card" style="overflow:hidden; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; transition:box-shadow .15s ease;">
+        ${
+          s.cover_url
+            ? `<div style="aspect-ratio:16/10; overflow:hidden; background:var(--surface);"><img src="${escHtml(s.cover_url)}" alt="${escHtml(s.name)}" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" /></div>`
+            : ''
+        }
+        <div style="padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between;">
+          <div>
+            <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escHtml(s.name)}</div>
+            <div style="font-size:0.86rem; color:var(--ink-muted);">${escHtml(s.subtitle)}</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:700; color:var(--accent);">
+            <span>Ouvrir le guide live</span>
+            <span>→</span>
+          </div>
         </div>
       </a>`
     )
@@ -130,10 +137,10 @@ export function renderLanding(spaces: Space[]): string {
             <span class="chip">FR · EN · ES · DE</span>
           </div>
           <div class="visual-frame">
-            ${SCENES.coffee}
-            <button type="button" class="hotspot sc-1 selected" style="left:38%; top:26%;" onclick="previewStep(0)">1</button>
-            <button type="button" class="hotspot sc-2" style="left:29%; top:46%;" onclick="previewStep(1)">2</button>
-            <button type="button" class="hotspot sc-3" style="left:77%; top:58%;" onclick="previewStep(2)">3</button>
+            <img src="/photos/coffee-machine.jpg" alt="La Machine à Café" />
+            <button type="button" class="hotspot sc-1 selected" style="left:41%; top:29%;" onclick="previewStep(0)">1</button>
+            <button type="button" class="hotspot sc-2" style="left:24%; top:50%;" onclick="previewStep(1)">2</button>
+            <button type="button" class="hotspot sc-3" style="left:74%; top:66%;" onclick="previewStep(2)">3</button>
           </div>
           <div class="step-pills" style="padding:12px 0 8px;">
             <button type="button" class="step-pill sc-1 active" onclick="previewStep(0)"><span class="step-pill-num">1</span>Allumer</button>
@@ -275,6 +282,13 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
     </header>
 
     <main style="flex:1; padding:18px 16px calc(32px + env(safe-area-inset-bottom, 0px));">
+      ${
+        space.cover_url
+          ? `<div style="width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; margin-bottom:16px; border:1px solid var(--border); box-shadow:var(--shadow-md); background:var(--surface);">
+              <img src="${escHtml(space.cover_url)}" alt="${escHtml(space.name)}" style="width:100%; height:100%; object-fit:cover; display:block;" />
+            </div>`
+          : ''
+      }
       <h1 class="font-editorial" style="font-size:1.65rem; font-weight:700; line-height:1.12;">${escHtml(space.name)}</h1>
       ${space.subtitle ? `<p style="margin:6px 0 14px; color:var(--ink-muted); font-size:0.94rem;">${escHtml(space.subtitle)}</p>` : ''}
 

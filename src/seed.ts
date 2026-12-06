@@ -6,6 +6,7 @@ const SEED_SPACES: Space[] = [
     slug: 'olas-de-chile',
     name: 'Olas de Chile Ecocamp',
     subtitle: 'Alto Punta de Lobos, Pichilemu · 100% Solar',
+    cover_url: '/photos/olas-camp.webp',
     wifi: '',
     whatsapp: '+56954504499',
     phone: '+56954504499',
@@ -17,6 +18,7 @@ const SEED_SPACES: Space[] = [
     slug: 'maison-des-tilleuls',
     name: 'Maison des Tilleuls',
     subtitle: 'Carnet pratique locataire · Eau, Élec, Chauffage & Charges',
+    cover_url: '/photos/breaker-panel.jpg',
     wifi: 'Tilleuls-Fibre-26',
     whatsapp: '+33612345678',
     phone: '+33612345678',
@@ -28,6 +30,7 @@ const SEED_SPACES: Space[] = [
     slug: 'aji-hostal',
     name: 'Ají Hostal',
     subtitle: 'Pisco Night every night at 8 PM on the patio',
+    cover_url: '/photos/coffee-machine.jpg',
     wifi: 'nx863aji',
     whatsapp: '+56997730674',
     phone: '+56997730674',
@@ -43,7 +46,7 @@ const SEED_GUIDES: Guide[] = [
     slug: 'olas-solar',
     category: 'energy',
     format: 'hotspots',
-    image_url: '',
+    image_url: '/photos/olas-solar.jpg',
     scene_key: 'solar',
     title: {
       fr: 'Énergie Solaire & Prises',
@@ -114,7 +117,7 @@ const SEED_GUIDES: Guide[] = [
     slug: 'olas-duchas',
     category: 'energy',
     format: 'hotspots',
-    image_url: '',
+    image_url: '/photos/eco-shower.jpg',
     scene_key: 'shower',
     title: {
       fr: 'Douches Chaudes (9h–17h)',
@@ -229,7 +232,7 @@ const SEED_GUIDES: Guide[] = [
     slug: 'maison-electricite',
     category: 'energy',
     format: 'hotspots',
-    image_url: '',
+    image_url: '/photos/breaker-panel.jpg',
     scene_key: 'breaker',
     title: {
       fr: 'Tableau électrique & Coupure',
@@ -326,7 +329,7 @@ const SEED_GUIDES: Guide[] = [
     slug: 'aji-cafe',
     category: 'appliances',
     format: 'hotspots',
-    image_url: '',
+    image_url: '/photos/coffee-machine.jpg',
     scene_key: 'coffee',
     title: { fr: 'La Machine à Café', en: 'The Coffee Machine', es: 'La Cafetera', de: 'Die Kaffeemaschine' },
     summary: { fr: 'Un expresso parfait en 30 secondes.', en: 'Perfect espresso in 30 seconds.', es: 'Un espresso perfecto en 30 segundos.', de: 'Perfekter Espresso in 30 Sekunden.' },
@@ -362,14 +365,15 @@ export async function ensureSeedData(db: D1Database): Promise<void> {
     stmts.push(
       db
         .prepare(
-          `INSERT OR IGNORE INTO spaces (id, slug, name, subtitle, wifi, whatsapp, phone, maps_url, highlights_json)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          `INSERT OR IGNORE INTO spaces (id, slug, name, subtitle, cover_url, wifi, whatsapp, phone, maps_url, highlights_json)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           s.id,
           s.slug,
           s.name,
           s.subtitle,
+          s.cover_url || '',
           s.wifi,
           s.whatsapp,
           s.phone,
