@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Olas de Chile Ecocamp — Guía Viva TAPTUTO</title>
+  <meta name="description" content="Guía práctica instantánea de Olas de Chile Ecocamp (Punta de Lobos, Pichilemu): energía solar, duchas 9h-17h, fogón, reciclaje y WhatsApp en 1 toque." />
+  <meta name="theme-color" content="#F6F1E7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-desk: #E8E1D3;
+      --cream: #FFFDF7;
+      --ink: #231F20;
+      --ink-soft: #56504D;
+      --ocean: #5D8AA8;
+      --ocean-soft: #B5CEDE;
+      --forest: #88A885;
+      --terracotta: #D17A58;
+      --ochre: #E6BF73;
+      --sand: #E6D6BF;
+      --shadow-ink: 3px 3px 0px #231F20;
+      --shadow-ink-sm: 2px 2px 0px #231F20;
+      --radius-card: 18px 20px 16px 20px / 20px 16px 20px 18px;
+      --target-size: 32px;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Patrick Hand', cursive, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper-desk);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-wrap: break-word;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    p { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; }
+
+    :where(button, select, a.btn) { min-block-size: var(--target-size); }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+
+    .desk-wrapper {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .desk-wrapper {
+        padding: 24px 16px 36px;
+        background-image: radial-gradient(rgba(35,31,32,0.08) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+      }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        min-height: 780px;
+        border: 2.5px solid var(--ink);
+        border-radius: 28px 32px 26px 30px / 30px 26px 32px 28px;
+        box-shadow: 7px 7px 0 var(--ink);
+        overflow: hidden;
+      }
+    }
+
+    /* Header */
+    .app-header {
+      padding: max(12px, env(safe-area-inset-top, 0px)) 16px 12px;
+      background: var(--paper);
+      border-bottom: 2px dashed rgba(35,31,32,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .lang-select {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      box-shadow: var(--shadow-ink-sm);
+      cursor: pointer;
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sketch-card {
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: var(--shadow-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; box-shadow: var(--shadow-ink-sm); }
+    .btn-primary { background: var(--terracotta); color: #FFFDF7; }
+    .btn-forest { background: var(--forest); }
+    .btn-ocean { background: var(--ocean-soft); }
+    .btn-ochre { background: var(--ochre); }
+    .btn-sand { background: var(--sand); }
+
+    /* Hero Strip Olas de Chile */
+    .ecocamp-banner {
+      padding: 14px;
+      background: linear-gradient(135deg, #DCEAF2 0%, #E7F0E4 100%);
+      margin-bottom: 12px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--cream);
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-header {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--ink-soft);
+      margin: 16px 0 7px;
+    }
+
+    .hub-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    /* Frame + Pastilles */
+    .illus-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--cream);
+      border: 2.3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-ink);
+      user-select: none;
+    }
+
+    .illus-frame svg.scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.3px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFF, 2px 3px 0 2px rgba(35,31,32,0.28);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hotspot::before { content: ""; position: absolute; inset: -4px; }
+    .hotspot.selected {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 15;
+      box-shadow: 0 0 0 3.5px #FFF, 0 0 0 5.5px var(--ink);
+    }
+    .hotspot.done::after {
+      content: "✓";
+      position: absolute;
+      top: -6px; right: -6px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .c1 { background: var(--ochre); }
+    .c2 { background: var(--ocean-soft); }
+    .c3 { background: var(--forest); }
+    .c4 { background: var(--terracotta); color: #FFFDF7; }
+
+    .progress-bar {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(35,31,32,0.14);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+    .progress-seg.active { background: var(--terracotta); }
+    .progress-seg.done { background: var(--forest); }
+
+    .audio-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .audio-wave span {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 3px;
+    }
+    .is-playing .audio-wave span { animation: waveInk 0.65s ease-in-out infinite; }
+    .is-playing .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .is-playing .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .is-playing .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes waveInk { 0%,100% { height: 4px; } 50% { height: 14px; } }
+
+    /* Dialog QR */
+    dialog {
+      max-width: min(400px, calc(100vw - 24px));
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 18px;
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgba(35,31,32,0.52);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .cutout-sticker {
+      background: #FFF;
+      border: 2.2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-sticker, #printable-sticker * { visibility: visible !important; }
+      #printable-sticker {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) scale(1.3) !important;
+        border: 2.5px dashed #231F20 !important;
+        background: #FFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desk-wrapper">
+    <div class="app-shell">
+      <header class="app-header">
+        <button type="button" class="brand-btn" onclick="goHub()">
+          <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="#B5CEDE" stroke="#231F20" stroke-width="2.4"/>
+            <path d="M8 28 Q16 18 24 26 T40 24" fill="none" stroke="#231F20" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10 34 Q18 26 26 33 T40 31" fill="none" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="33" cy="14" r="4.5" fill="#E6BF73" stroke="#231F20" stroke-width="2"/>
+          </svg>
+          <div>
+            <div class="font-display" style="font-size:1.35rem; font-weight:700; line-height:1;">Olas de Chile</div>
+            <div class="font-hand" style="font-size:0.98rem; color:var(--ink-soft); margin-top:-2px;">Ecocamp · Punta de Lobos</div>
+          </div>
+        </button>
+
+        <select id="lang-select" class="lang-select" aria-label="Idioma / Language" onchange="setLang(this.value)">
+          <option value="es">🇨🇱 ES</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="de">🇩🇪 DE</option>
+        </select>
+      </header>
+
+      <main class="app-main" id="app-main"></main>
+    </div>
+  </div>
+
+  <dialog id="share-dialog" closedby="any" aria-labelledby="share-dialog-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h1 id="share-dialog-title" class="font-display" style="font-size:1.45rem;">Sticker QR</h1>
+      <button type="button" class="btn btn-sm btn-sand" onclick="shareDialog.close()" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="share-dialog-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       ILLUSTRATIONS SVG SUR-MESURE OLAS DE CHILE ECOCAMP
+       ===================================================================== */
+    const SCENES = {
+      solar: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="225" fill="#EAF2F6"/>
+        <rect y="225" width="400" height="75" fill="#E6D6BF"/>
+        <line x1="0" y1="225" x2="400" y2="225" stroke="#231F20" stroke-width="2.4"/>
+        <!-- Soleil -->
+        <circle cx="332" cy="54" r="24" fill="#E6BF73" stroke="#231F20" stroke-width="2.4"/>
+        <path d="M332 18 V24 M332 84 V90 M296 54 H302 M362 54 H368 M306 28 L311 33 M353 75 L358 80" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Panneau solaire -->
+        <polygon points="56,122 224,84 252,158 84,196" fill="#5D8AA8" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="112" y1="109" x2="140" y2="183" stroke="#FFFDF7" stroke-width="2"/>
+        <line x1="168" y1="96" x2="196" y2="170" stroke="#FFFDF7" stroke-width="2"/>
+        <line x1="70" y1="159" x2="238" y2="121" stroke="#FFFDF7" stroke-width="2"/>
+        <!-- Support bois -->
+        <line x1="120" y1="188" x2="120" y2="232" stroke="#231F20" stroke-width="4" stroke-linecap="round"/>
+        <line x1="205" y1="168" x2="205" y2="232" stroke="#231F20" stroke-width="4" stroke-linecap="round"/>
+        <!-- Boîtier prise USB / 220V basse conso -->
+        <rect x="276" y="136" width="84" height="96" rx="12" fill="#FFFDF7" stroke="#231F20" stroke-width="2.5"/>
+        <circle cx="318" cy="170" r="16" fill="#E6D6BF" stroke="#231F20" stroke-width="2.2"/>
+        <circle cx="312" cy="170" r="2.8" fill="#231F20"/>
+        <circle cx="324" cy="170" r="2.8" fill="#231F20"/>
+        <rect x="296" y="200" width="44" height="16" rx="5" fill="#88A885" stroke="#231F20" stroke-width="2"/>
+        <text x="318" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#231F20">USB OK</text>
+      </svg>`,
+
+      shower: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="235" fill="#EFF4EE"/>
+        <rect y="235" width="400" height="65" fill="#D9C8AE"/>
+        <line x1="0" y1="235" x2="400" y2="235" stroke="#231F20" stroke-width="2.4"/>
+        <!-- Cabine bois -->
+        <rect x="74" y="34" width="166" height="205" rx="14" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/>
+        <!-- Pommeau de douche -->
+        <path d="M110 74 H168 V90" fill="none" stroke="#231F20" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 90 H186 L192 104 H144 Z" fill="#B5CEDE" stroke="#231F20" stroke-width="2.2"/>
+        <path d="M154 114 V134 M168 114 V140 M182 114 V134" stroke="#5D8AA8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <!-- Robinet chaud/froid -->
+        <circle cx="136" cy="168" r="11" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/>
+        <circle cx="176" cy="168" r="11" fill="#B5CEDE" stroke="#231F20" stroke-width="2.2"/>
+        <!-- Horloge 9:00 - 17:00 -->
+        <circle cx="312" cy="108" r="44" fill="#E6BF73" stroke="#231F20" stroke-width="2.6"/>
+        <circle cx="312" cy="108" r="35" fill="#FFFDF7" stroke="#231F20" stroke-width="2"/>
+        <path d="M312 108 V86 M312 108 L328 118" stroke="#231F20" stroke-width="3" stroke-linecap="round"/>
+        <rect x="266" y="164" width="92" height="28" rx="10" fill="#88A885" stroke="#231F20" stroke-width="2.2"/>
+        <text x="312" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#231F20">09h – 17h</text>
+      </svg>`,
+
+      fire: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="215" fill="#F2ECE1"/>
+        <rect y="215" width="400" height="85" fill="#C7D5C4"/>
+        <line x1="0" y1="215" x2="400" y2="215" stroke="#231F20" stroke-width="2.4"/>
+        <!-- Pierres du fogón -->
+        <ellipse cx="200" cy="222" rx="92" ry="26" fill="#B5AEA6" stroke="#231F20" stroke-width="2.6"/>
+        <ellipse cx="200" cy="218" rx="68" ry="16" fill="#46413F"/>
+        <!-- Bûches -->
+        <rect x="150" y="196" width="100" height="16" rx="7" fill="#8C5A3C" stroke="#231F20" stroke-width="2.2" transform="rotate(-8 200 204)"/>
+        <rect x="150" y="196" width="100" height="16" rx="7" fill="#A66D4A" stroke="#231F20" stroke-width="2.2" transform="rotate(10 200 204)"/>
+        <!-- Flamme -->
+        <path d="M168 198 C158 148, 194 120, 200 84 C218 122, 242 148, 232 198 Z" fill="#D17A58" stroke="#231F20" stroke-width="2.5"/>
+        <path d="M184 198 C180 166, 196 146, 200 128 C210 148, 220 168, 216 198 Z" fill="#E6BF73"/>
+        <!-- Étoiles -->
+        <path d="M84 62 L87 72 L97 75 L87 78 L84 88 L81 78 L71 75 L81 72 Z" fill="#E6BF73" stroke="#231F20" stroke-width="1.8"/>
+        <path d="M318 52 L321 62 L331 65 L321 68 L318 78 L315 68 L305 65 L315 62 Z" fill="#E6BF73" stroke="#231F20" stroke-width="1.8"/>
+      </svg>`,
+
+      beach: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="175" fill="#E4EFF5"/>
+        <circle cx="316" cy="58" r="24" fill="#E6BF73" stroke="#231F20" stroke-width="2.4"/>
+        <!-- Océan Pacifique & vague Punta de Lobos -->
+        <path d="M0 162 Q90 142 180 162 T400 158 L400 225 L0 225 Z" fill="#5D8AA8" stroke="#231F20" stroke-width="2.4"/>
+        <path d="M24 188 Q104 174 184 188 T360 184" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+        <!-- Plage sable -->
+        <path d="M0 215 Q200 204 400 218 L400 300 L0 300 Z" fill="#E6D6BF" stroke="#231F20" stroke-width="2.4"/>
+        <!-- Planche de surf plantée -->
+        <path d="M110 245 C92 180, 96 116, 122 86 C148 116, 152 180, 134 245 Z" fill="#D17A58" stroke="#231F20" stroke-width="2.6"/>
+        <line x1="122" y1="88" x2="122" y2="244" stroke="#FFFDF7" stroke-width="3"/>
+        <!-- Panneau 3 km -->
+        <rect x="234" y="182" width="104" height="36" rx="8" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2"/>
+        <text x="286" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#231F20">3 km · 5 min</text>
+        <line x1="286" y1="218" x2="286" y2="262" stroke="#231F20" stroke-width="4" stroke-linecap="round"/>
+      </svg>`
+    };
+
+    /* =====================================================================
+       DONNÉES RÉELLES OLAS DE CHILE ECOCAMP (ES / EN / FR / DE)
+       ===================================================================== */
+    const UI = {
+      es: {
+        bannerTitle: 'Bienvenido a Olas de Chile 🌊',
+        bannerSub: 'Ecocamp 100% solar en Alto Punta de Lobos, Pichilemu.',
+        chipCheckin: '⏰ Check-in 15:00 · Out 12:00',
+        chipShowers: '🚿 Duchas 09:00–17:00',
+        chipQuiet: '🌙 Silencio desde 00:00',
+        chipPets: '🐾 Pet Friendly',
+        whatsappTitle: 'WhatsApp Staff & Reservas',
+        whatsappBtn: 'Escribir ↗',
+        mapsBtn: 'Cómo llegar ↗',
+        backHub: '← Todas las guías',
+        listen: 'Escuchar',
+        playing: 'Escuchando...',
+        next: 'Siguiente →',
+        prev: '← Ant.',
+        done: 'Listo',
+        allDone: '¡Todo entendido! ✓',
+        stickersLabel: (n) => `${n} pastillas`,
+        cardsLabel: (n) => `${n} pasos rápidos`,
+        tapHint: 'Toca una pastilla o pulsa Siguiente',
+        stepOf: (a, b) => `Paso ${a} / ${b}`,
+        qrHubBtn: 'Sticker QR del Ecocamp',
+        printBtn: '🖨️ Imprimir sticker QR',
+        copyLink: 'Copiar enlace',
+        copied: '¡Copiado!',
+        scanHint: '¡Escanéame para la guía viva!',
+        madeWith: 'Hecho con Taptuto · Crear el mío gratis →',
+        cats: {
+          essentials: '⚡ Energía & Agua (Off-grid)',
+          camp: '🔥 Fogón, Reciclaje & Playa'
+        }
+      },
+      en: {
+        bannerTitle: 'Welcome to Olas de Chile 🌊',
+        bannerSub: '100% solar ecocamp in Alto Punta de Lobos, Pichilemu.',
+        chipCheckin: '⏰ Check-in 3 PM · Out 12 PM',
+        chipShowers: '🚿 Showers 9 AM–5 PM',
+        chipQuiet: '🌙 Quiet from midnight',
+        chipPets: '🐾 Pet Friendly',
+        whatsappTitle: 'Camp Staff & Bookings',
+        whatsappBtn: 'WhatsApp ↗',
+        mapsBtn: 'Directions ↗',
+        backHub: '← All guides',
+        listen: 'Listen',
+        playing: 'Playing...',
+        next: 'Next →',
+        prev: '← Prev',
+        done: 'Done',
+        allDone: 'All clear! ✓',
+        stickersLabel: (n) => `${n} stickers`,
+        cardsLabel: (n) => `${n} quick steps`,
+        tapHint: 'Tap a sticker or press Next',
+        stepOf: (a, b) => `Step ${a} / ${b}`,
+        qrHubBtn: 'Ecocamp QR Sticker',
+        printBtn: '🖨️ Print QR sticker',
+        copyLink: 'Copy link',
+        copied: 'Copied!',
+        scanHint: 'Scan me for the live guide!',
+        madeWith: 'Made with Taptuto · Create mine free →',
+        cats: {
+          essentials: '⚡ Solar Power & Water (Off-grid)',
+          camp: '🔥 Fire Pit, Recycling & Beach'
+        }
+      },
+      fr: {
+        bannerTitle: 'Bienvenue à Olas de Chile 🌊',
+        bannerSub: 'Écocamp 100% solaire à Alto Punta de Lobos, Pichilemu.',
+        chipCheckin: '⏰ Check-in 15h · Out 12h',
+        chipShowers: '🚿 Douches 9h–17h',
+        chipQuiet: '🌙 Silence dès minuit',
+        chipPets: '🐾 Pet Friendly',
+        whatsappTitle: 'WhatsApp Équipe & Réservations',
+        whatsappBtn: 'Écrire ↗',
+        mapsBtn: 'Itinéraire ↗',
+        backHub: '← Tous les guides',
+        listen: 'Écouter',
+        playing: 'Lecture...',
+        next: 'Suivant →',
+        prev: '← Préc.',
+        done: 'Fait',
+        allDone: 'Tout est clair ! ✓',
+        stickersLabel: (n) => `${n} pastilles`,
+        cardsLabel: (n) => `${n} étapes rapides`,
+        tapHint: 'Touche une pastille ou clique Suivant',
+        stepOf: (a, b) => `Étape ${a} / ${b}`,
+        qrHubBtn: 'Sticker QR de l’Écocamp',
+        printBtn: '🖨️ Imprimer le sticker QR',
+        copyLink: 'Copier le lien',
+        copied: 'Copié !',
+        scanHint: 'Scanne-moi pour le guide vivant !',
+        madeWith: 'Fait avec Taptuto · Créer le mien gratuitement →',
+        cats: {
+          essentials: '⚡ Solaire & Eau (100% autonome)',
+          camp: '🔥 Feu, Recyclage & Plage'
+        }
+      },
+      de: {
+        bannerTitle: 'Willkommen bei Olas de Chile 🌊',
+        bannerSub: '100% Solar-Ecocamp in Alto Punta de Lobos, Pichilemu.',
+        chipCheckin: '⏰ Check-in 15h · Out 12h',
+        chipShowers: '🚿 Duschen 9–17 Uhr',
+        chipQuiet: '🌙 Nachtruhe ab 00:00',
+        chipPets: '🐾 Haustierfreundlich',
+        whatsappTitle: 'Camp-Team & Buchungen',
+        whatsappBtn: 'WhatsApp ↗',
+        mapsBtn: 'Anfahrt ↗',
+        backHub: '← Alle Guides',
+        listen: 'Anhören',
+        playing: 'Läuft...',
+        next: 'Weiter →',
+        prev: '← Zurück',
+        done: 'Erledigt',
+        allDone: 'Alles klar! ✓',
+        stickersLabel: (n) => `${n} Sticker`,
+        cardsLabel: (n) => `${n} schnelle Schritte`,
+        tapHint: 'Tippe auf einen Sticker oder Weiter',
+        stepOf: (a, b) => `Schritt ${a} / ${b}`,
+        qrHubBtn: 'Ecocamp QR-Sticker',
+        printBtn: '🖨️ QR-Sticker drucken',
+        copyLink: 'Link kopieren',
+        copied: 'Kopiert!',
+        scanHint: 'Scanne mich für den Guide!',
+        madeWith: 'Erstellt mit Taptuto · Kostenlos erstellen →',
+        cats: {
+          essentials: '⚡ Solarstrom & Wasser (Off-grid)',
+          camp: '🔥 Lagerfeuer, Recycling & Strand'
+        }
+      }
+    };
+
+    const GUIDES = [
+      {
+        id: 'solar',
+        catKey: 'essentials',
+        format: 'hotspots',
+        slug: 'olasdechile-solar',
+        scene: 'solar',
+        title: {
+          es: '☀️ Energía Solar y Enchufes',
+          en: '☀️ Solar Power & Outlets',
+          fr: '☀️ Énergie Solaire & Prises',
+          de: '☀️ Solarenergie & Steckdosen'
+        },
+        steps: [
+          {
+            x: 79, y: 69,
+            title: {
+              es: 'Celulares y equipos pequeños OK',
+              en: 'Phones & small devices OK',
+              fr: 'Téléphones & petits appareils OK',
+              de: 'Handys & Kleingeräte OK'
+            },
+            text: {
+              es: 'Puedes cargar celulares, cámaras y powerbanks en las áreas comunes (y en sitios RV/motorhome).',
+              en: 'Charge phones, cameras and power banks at the common charging areas (or RV sites).',
+              fr: 'Chargez téléphones, caméras et batteries externes dans les zones communes (ou sur les sites camping-car).',
+              de: 'Lade Handys, Kameras und Powerbanks an den Gemeinschaftssteckdosen (oder Wohnmobil-Plätzen).'
+            }
+          },
+          {
+            x: 38, y: 46,
+            title: {
+              es: 'Prohibido: hervidores y secadores',
+              en: 'Forbidden: kettles & hair dryers',
+              fr: 'Interdit : bouilloires & sèche-cheveux',
+              de: 'Verboten: Wasserkocher & Föhne'
+            },
+            text: {
+              es: 'Hervidores, secadores, cocinillas o tostadores eléctricos dañan las baterías solares y dejan sin agua ni luz a todo el camp.',
+              en: 'Kettles, hair dryers, electric cookers and toasters overload the solar batteries and cut power and water for the whole camp.',
+              fr: 'Bouilloires, sèche-cheveux, plaques ou grille-pains électriques endommagent les batteries solaires et coupent l’eau et le courant de tout le camp.',
+              de: 'Wasserkocher, Föhne und Toaster überlasten die Solarbatterien und unterbrechen Strom & Wasser im gesamten Camp.'
+            }
+          },
+          {
+            x: 83, y: 20,
+            title: {
+              es: 'Linterna propia y apagar luces',
+              en: 'Bring a headlamp & switch off',
+              fr: 'Lampe frontale & éteindre les lumières',
+              de: 'Stirnlampe mitbringen & Licht aus'
+            },
+            text: {
+              es: 'Los sitios no tienen luz fija: usa tu linterna frontal y apaga siempre la luz al salir de los baños.',
+              en: 'Sites have no fixed lighting: use your headlamp and always turn off lights when leaving the bathrooms.',
+              fr: 'Les sites n’ont pas d’éclairage fixe : utilisez votre lampe frontale et éteignez toujours la lumière en quittant les sanitaires.',
+              de: 'Die Stellplätze haben kein Licht: nutze deine Stirnlampe und schalte im Bad immer das Licht aus.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'showers',
+        catKey: 'essentials',
+        format: 'hotspots',
+        slug: 'olasdechile-duchas',
+        scene: 'shower',
+        title: {
+          es: '🚿 Duchas Calientes (09:00 – 17:00)',
+          en: '🚿 Hot Showers (9 AM – 5 PM)',
+          fr: '🚿 Douches Chaudes (9h – 17h)',
+          de: '🚿 Warme Duschen (09:00 – 17:00)'
+        },
+        steps: [
+          {
+            x: 78, y: 38,
+            title: {
+              es: 'Horario estricto: 9:00 a 17:00',
+              en: 'Strict hours: 9:00 AM to 5:00 PM',
+              fr: 'Horaires stricts : 9h00 à 17h00',
+              de: 'Feste Zeiten: 09:00 bis 17:00 Uhr'
+            },
+            text: {
+              es: 'El sol carga las baterías que alimentan la bomba de agua. Ducharse de noche descarga y daña el sistema off-grid.',
+              en: 'Sunlight charges the batteries powering the water pump. Showering at night drains and damages the off-grid system.',
+              fr: 'Le soleil charge les batteries qui alimentent la pompe à eau. Se doucher la nuit décharge et abîme le système autonome.',
+              de: 'Die Sonne lädt die Batterien für die Wasserpumpe. Nachts duschen entlädt und beschädigt das Off-Grid-System.'
+            }
+          },
+          {
+            x: 36, y: 56,
+            title: {
+              es: 'Agua caliente a gas GLP',
+              en: 'LPG hot water — use sparingly',
+              fr: 'Eau chaude au gaz GPL',
+              de: 'Warmwasser mit LPG-Gas'
+            },
+            text: {
+              es: 'Hay agua caliente en las duchas. Extraemos el agua de napas subterráneas: úsala con conciencia.',
+              en: 'Showers have hot water heated by LPG gas. We draw from underground aquifers—please save water.',
+              fr: 'L’eau est chauffée au gaz GPL et puisée dans les nappes souterraines : profitez-en tout en économisant l’eau.',
+              de: 'Die Duschen haben Warmwasser (LPG). Das Wasser kommt aus Grundwasserleitern – bitte sparsam nutzen.'
+            }
+          },
+          {
+            x: 42, y: 26,
+            title: {
+              es: 'Ducha exterior y lavaplatos',
+              en: 'Outdoor shower & dishwashing',
+              fr: 'Douche extérieure & vaisselle',
+              de: 'Außendusche & Spülbereich'
+            },
+            text: {
+              es: 'Usa la ducha exterior después del surf. Nunca botes restos de comida en el lavaplatos ni papel en los baños.',
+              en: 'Rinse off after surfing at the outdoor shower. Never put food scraps down the sink or rubbish in the toilets.',
+              fr: 'Rincez-vous à la douche extérieure après le surf. Ne jetez jamais de restes dans l’évier ni de déchets dans les WC.',
+              de: 'Nutze die Außendusche nach dem Surfen. Keine Essensreste ins Spülbecken und keinen Müll in die Toiletten.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'fire-recycle',
+        catKey: 'camp',
+        format: 'cards',
+        slug: 'olasdechile-fogon',
+        scene: 'fire',
+        title: {
+          es: '🔥 Parrilla, Fogón y Reciclaje',
+          en: '🔥 Grill, Fire Pit & Recycling',
+          fr: '🔥 Grill, Feu de camp & Recyclage',
+          de: '🔥 Grill, Lagerfeuer & Recycling'
+        },
+        steps: [
+          {
+            scene: 'fire',
+            title: {
+              es: 'Parrilla en tu sitio (fuego bajo)',
+              en: 'Private site grill (low fires only)',
+              fr: 'Grill privé sur votre site (petit feu)',
+              de: 'Eigener Grill (nur kleines Feuer)'
+            },
+            text: {
+              es: 'Cada sitio tiene su parrilla para asados y fuegos bajos. ¿Necesitas leña o gas? Pídelo al staff en el Camp Shop.',
+              en: 'Each site has a grill for BBQs and low fires. Need firewood or stove gas? Ask the staff at the Camp Shop.',
+              fr: 'Chaque site a son grill pour barbecues et petits feux. Besoin de bois ou gaz ? Demandez au Camp Shop.',
+              de: 'Jeder Platz hat einen Grill für kleine Feuer. Brennholz oder Gaskartuschen gibt es beim Staff im Camp Shop.'
+            }
+          },
+          {
+            scene: 'fire',
+            title: {
+              es: 'Fogón común y silencio desde 00:00',
+              en: 'Common fire pit & midnight quiet',
+              fr: 'Fogón commun & silence dès minuit',
+              de: 'Gemeinschaftsfeuer & Ruhe ab 00:00'
+            },
+            text: {
+              es: 'Las fogatas grandes y charlas después de medianoche van solo en el fogón común para prevenir incendios. ¡Apaga bien las brasas!',
+              en: 'Larger campfires and late chats after midnight belong at the common fire pit to prevent wildfires. Always extinguish embers fully!',
+              fr: 'Les grands feux et discussions après minuit se font au fogón commun pour éviter les incendies. Éteignez toujours complètement les braises !',
+              de: 'Größere Feuer und Gespräche nach Mitternacht nur an der Gemeinschafts-Feuerstelle. Glut immer vollständig löschen!'
+            }
+          },
+          {
+            scene: 'solar',
+            title: {
+              es: 'Reciclaje: vidrio, botellas y latas',
+              en: 'Recycling: glass, bottles & cans',
+              fr: 'Tri : verre, bouteilles & canettes',
+              de: 'Recycling: Glas, Flaschen & Dosen'
+            },
+            text: {
+              es: 'Reciclamos vidrio, botellas plásticas y latas de bebidas. El resto de la basura va siempre en los basureros.',
+              en: 'We recycle glass, plastic bottles only, and drink cans. All other rubbish goes in the bins.',
+              fr: 'Nous recyclons le verre, les bouteilles en plastique et les canettes. Le reste va dans les poubelles.',
+              de: 'Wir recyceln Glas, Plastikflaschen und Getränkedosen. Restmüll bitte immer in die Tonnen.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'beach-info',
+        catKey: 'camp',
+        format: 'cards',
+        slug: 'olasdechile-playa',
+        scene: 'beach',
+        title: {
+          es: '🏄‍♂️ Playa Punta de Lobos y Extras',
+          en: '🏄‍♂️ Punta de Lobos Beach & Extras',
+          fr: '🏄‍♂️ Plage Punta de Lobos & Extras',
+          de: '🏄‍♂️ Strand Punta de Lobos & Extras'
+        },
+        steps: [
+          {
+            scene: 'beach',
+            title: {
+              es: 'Playa y Supermercado a 3 km',
+              en: 'Beach & Supermarket 3 km away',
+              fr: 'Plage & Supermarché à 3 km',
+              de: 'Strand & Supermarkt 3 km entfernt'
+            },
+            text: {
+              es: 'Punta de Lobos está a 5 min en auto o 30 min caminando. Supermercado 9 está a 3 km hacia Pichilemu (frente a Altomar).',
+              en: 'Punta de Lobos beach is 5 min by car or 30 min on foot. Supermercado 9 is 3 km towards Pichilemu (opposite Altomar).',
+              fr: 'La plage Punta de Lobos est à 5 min en voiture ou 30 min à pied. Supermercado 9 est à 3 km vers Pichilemu (face à Altomar).',
+              de: 'Der Strand ist 5 Min. per Auto / 30 Min. zu Fuß entfernt. Supermercado 9 liegt 3 km Richtung Pichilemu (gegenüber Altomar).'
+            }
+          },
+          {
+            scene: 'beach',
+            title: {
+              es: 'Mascotas bienvenidas 🐾',
+              en: 'Pet friendly rules 🐾',
+              fr: 'Chiens bienvenus 🐾',
+              de: 'Hunde willkommen 🐾'
+            },
+            text: {
+              es: 'Tu perro es bienvenido si es sociable. Mantenlo siempre contigo, fuera de los baños y recoge sus desechos.',
+              en: 'Well-behaved dogs are welcome! Keep them with you, out of the bathrooms, and always pick up after them.',
+              fr: 'Votre chien est le bienvenu s’il est sociable : gardez-le avec vous, hors des sanitaires, et ramassez ses déjections.',
+              de: 'Freundliche Hunde sind willkommen: bitte bei dir behalten, nicht in die Duschen lassen und Hinterlassenschaften aufsammeln.'
+            }
+          },
+          {
+            scene: 'beach',
+            title: {
+              es: 'Surf, Kayak, Bikes y Clubhouse',
+              en: 'Surf, Kayak, Bikes & Clubhouse',
+              fr: 'Surf, Kayak, Vélos & Clubhouse',
+              de: 'Surfen, Kajak, Bikes & Clubhouse'
+            },
+            text: {
+              es: 'Clases de surf, kayak en laguna Cáhuil, bicis, Clubhouse (cine/pool/ping-pong), lavandería y transfers: reserva por WhatsApp.',
+              en: 'Surf lessons, Cáhuil lagoon kayaking, bikes, Clubhouse (movies/pool/ping-pong), laundry & transfers: book via WhatsApp.',
+              fr: 'Cours de surf, kayak lagune Cáhuil, vélos, Clubhouse (ciné/billard/ping-pong), laverie & transferts : réservez par WhatsApp.',
+              de: 'Surfunterricht, Kajak auf der Cáhuil-Lagune, Bikes, Clubhouse, Wäscheservice & Transfers: einfach per WhatsApp buchen.'
+            }
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT & LOGIQUE
+       ===================================================================== */
+    const navLang = (navigator.language || 'es').slice(0, 2);
+    const state = {
+      lang: ['es', 'en', 'fr', 'de'].includes(navLang) ? navLang : 'es',
+      activeGuideId: null,
+      stepIdx: 0,
+      checked: {},
+      playing: false,
+      playTimer: null
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function loc(v) { return typeof v === 'string' ? v : (v[state.lang] || v.es || v.en || ''); }
+
+    let toastT = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    async function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+      } catch (_) {}
+      if (msg) showToast(msg);
+    }
+
+    function stopAudio() {
+      clearTimeout(state.playTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.playing = false;
+      document.querySelectorAll('.voice-btn').forEach((b) => {
+        b.classList.remove('is-playing');
+        const lbl = b.querySelector('.voice-lbl');
+        if (lbl) lbl.textContent = UI[state.lang].listen;
+      });
+    }
+
+    function speakText(text, btn) {
+      if (state.playing) { stopAudio(); return; }
+      stopAudio();
+      state.playing = true;
+      btn.classList.add('is-playing');
+      const lbl = btn.querySelector('.voice-lbl');
+      if (lbl) lbl.textContent = UI[state.lang].playing;
+
+      if ('speechSynthesis' in window) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          const map = { es: 'es-CL', en: 'en-US', fr: 'fr-FR', de: 'de-DE' };
+          u.lang = map[state.lang] || 'es-ES';
+          u.onend = stopAudio;
+          u.onerror = stopAudio;
+          window.speechSynthesis.speak(u);
+          state.playTimer = setTimeout(stopAudio, 12000);
+          return;
+        } catch (_) {}
+      }
+      state.playTimer = setTimeout(stopAudio, 3000);
+    }
+
+    function generateQrSvg(seed) {
+      const size = 21;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const isF = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const f = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" rx="1.2" fill="#231F20"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx="0.6" fill="#FFFDF7"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="0.4" fill="#231F20"/>`;
+      let out = f(0,0) + f(size-7,0) + f(0,size-7);
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isF(r, c)) continue;
+          const v = Math.abs((r * 31 + c * 17 + h) ^ (r * c * 13));
+          if (v % 11 < 5) out += `<rect x="${c}" y="${r}" width="0.92" height="0.92" rx="0.2" fill="#231F20"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function setLang(l) {
+      stopAudio();
+      state.lang = l;
+      document.documentElement.lang = l;
+      render();
+    }
+
+    function goHub() {
+      stopAudio();
+      state.activeGuideId = null;
+      render();
+    }
+
+    function openGuide(id) {
+      stopAudio();
+      state.activeGuideId = id;
+      state.stepIdx = 0;
+      render();
+    }
+
+    function render() {
+      document.getElementById('lang-select').value = state.lang;
+      const main = document.getElementById('app-main');
+      if (state.activeGuideId) renderGuide(main);
+      else renderHub(main);
+    }
+
+    function renderHub(main) {
+      const t = UI[state.lang];
+      const groups = ['essentials', 'camp'];
+
+      const groupsHtml = groups.map((catKey) => {
+        const list = GUIDES.filter((g) => g.catKey === catKey);
+        return `
+          <div class="cat-header">${esc(t.cats[catKey])}</div>
+          <div style="display:grid; gap:10px;">
+            ${list.map((g) => `
+              <button type="button" class="sketch-card hub-item" onclick="openGuide('${esc(g.id)}')">
+                <div>
+                  <div style="font-weight:700; font-size:1.02rem;">${esc(loc(g.title))}</div>
+                  <div style="font-size:0.83rem; color:var(--ink-soft);">
+                    ${g.format === 'hotspots' ? '🎯 ' + esc(t.stickersLabel(g.steps.length)) : '🃏 ' + esc(t.cardsLabel(g.steps.length))}
+                  </div>
+                </div>
+                <span class="btn btn-sm btn-sand" aria-hidden="true">→</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="sketch-card ecocamp-banner">
+          <h1 class="font-display" style="font-size:1.55rem; line-height:1.08;">${esc(t.bannerTitle)}</h1>
+          <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink-soft);">${esc(t.bannerSub)}</p>
+          <div class="quick-chips">
+            <span class="chip">${esc(t.chipCheckin)}</span>
+            <span class="chip">${esc(t.chipShowers)}</span>
+            <span class="chip">${esc(t.chipQuiet)}</span>
+            <span class="chip">${esc(t.chipPets)}</span>
+          </div>
+        </div>
+
+        <!-- WhatsApp + Maps 1-tap -->
+        <div style="display:grid; grid-template-columns:1fr auto; gap:9px; margin-bottom:10px;">
+          <a href="https://wa.me/56954504499?text=Hola%20Olas%20de%20Chile%20Ecocamp!" target="_blank" rel="noopener" class="btn btn-forest" style="justify-content:space-between; padding:10px 14px;">
+            <span>💬 ${esc(t.whatsappTitle)}</span>
+            <span>${esc(t.whatsappBtn)}</span>
+          </a>
+          <a href="https://www.google.com/maps/search/Olas+de+Chile+Ecocamp+Pichilemu" target="_blank" rel="noopener" class="btn btn-ocean" style="padding:10px 12px;">
+            📍
+          </a>
+        </div>
+
+        ${groupsHtml}
+
+        <div style="margin-top:22px; padding-top:14px; border-top:2px dashed rgba(35,31,32,0.18); display:grid; gap:10px; text-align:center;">
+          <button type="button" class="btn btn-sm btn-ochre" onclick="openQr('hub')">🏷️ ${esc(t.qrHubBtn)}</button>
+          <a href="index.html" style="font-family:var(--font-hand); font-size:1.15rem; color:var(--ink-soft); text-decoration:underline; text-decoration-style:wavy;">
+            ${esc(t.madeWith)}
+          </a>
+        </div>
+      `;
+    }
+
+    function renderGuide(main) {
+      const t = UI[state.lang];
+      const g = GUIDES.find((x) => x.id === state.activeGuideId);
+      if (!g) { goHub(); return; }
+      const step = g.steps[state.stepIdx];
+      const key = `${g.id}-${state.stepIdx}`;
+      const isChecked = !!state.checked[key];
+      const allDone = g.steps.every((_, i) => state.checked[`${g.id}-${i}`]);
+
+      const pinsHtml = g.format === 'hotspots'
+        ? g.steps.map((s, idx) => `
+            <button type="button"
+              class="hotspot c${(idx % 4) + 1} ${idx === state.stepIdx ? 'selected' : ''} ${state.checked[`${g.id}-${idx}`] ? 'done' : ''}"
+              style="left:${s.x}%; top:${s.y}%;"
+              onclick="selectStep(${idx})"
+              aria-label="Step ${idx + 1}">
+              ${idx + 1}
+            </button>
+          `).join('')
+        : `<div style="position:absolute; top:10px; left:10px; background:var(--ink); color:var(--cream); padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">
+             ${esc(t.stepOf(state.stepIdx + 1, g.steps.length))}
+           </div>`;
+
+      const progressHtml = g.steps.map((_, i) => `
+        <button type="button" class="progress-seg ${i === state.stepIdx ? 'active' : ''} ${state.checked[`${g.id}-${i}`] ? 'done' : ''}"
+          onclick="selectStep(${i})" aria-label="Step ${i + 1}"></button>
+      `).join('');
+
+      const spoken = `${loc(step.title)}. ${loc(step.text)}`;
+
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="goHub()">${esc(t.backHub)}</button>
+          <button type="button" class="btn btn-sm" onclick="openQr('${esc(g.id)}')">QR ↗</button>
+        </div>
+
+        <h1 class="font-display" style="font-size:1.5rem; line-height:1.1;">${esc(loc(g.title))}</h1>
+        <div style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:8px;">
+          ${esc(g.format === 'hotspots' ? t.tapHint : t.stepOf(state.stepIdx + 1, g.steps.length))}
+        </div>
+
+        <div class="illus-frame">
+          ${SCENES[step.scene || g.scene]}
+          ${pinsHtml}
+        </div>
+
+        <div class="progress-bar">${progressHtml}</div>
+
+        <div class="sketch-card" style="padding:14px 15px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="c${(state.stepIdx % 4) + 1}" style="width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); display:inline-flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                ${state.stepIdx + 1}
+              </span>
+              <h2 style="font-size:1.06rem;">${esc(loc(step.title))}</h2>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleDone('${esc(key)}')" style="width:20px; height:20px; accent-color:var(--forest);" />
+              ${esc(t.done)}
+            </label>
+          </div>
+
+          <p style="margin:6px 0 14px; color:var(--ink-soft); font-size:0.97rem;">${esc(loc(step.text))}</p>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary voice-btn" id="voice-btn">
+              <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span class="voice-lbl">${esc(t.listen)}</span>
+            </button>
+
+            <div style="display:flex; gap:6px;">
+              ${state.stepIdx > 0 ? `<button type="button" class="btn btn-sm btn-sand" onclick="selectStep(${state.stepIdx - 1})">${esc(t.prev)}</button>` : ''}
+              ${state.stepIdx < g.steps.length - 1
+                ? `<button type="button" class="btn btn-sm btn-forest" onclick="selectStep(${state.stepIdx + 1})">${esc(t.next)}</button>`
+                : `<button type="button" class="btn btn-sm btn-ochre" onclick="finishGuide('${esc(key)}')">${esc(allDone ? t.allDone : '✓ OK')}</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('voice-btn').addEventListener('click', function () {
+        speakText(spoken, this);
+      });
+    }
+
+    function selectStep(i) { stopAudio(); state.stepIdx = i; render(); }
+    function toggleDone(k) { state.checked[k] = !state.checked[k]; render(); }
+    function finishGuide(k) { state.checked[k] = true; showToast(UI[state.lang].allDone); render(); }
+
+    /* Modal QR */
+    const shareDialog = document.getElementById('share-dialog');
+    function openQr(target) {
+      const t = UI[state.lang];
+      let title = 'Olas de Chile Ecocamp';
+      let url = 'taptuto.com/h/olas-de-chile';
+      if (target !== 'hub') {
+        const g = GUIDES.find((x) => x.id === target);
+        if (g) { title = loc(g.title); url = `taptuto.com/g/${g.slug}`; }
+      }
+      const qr = generateQrSvg(url);
+      document.getElementById('share-dialog-body').innerHTML = `
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="width:168px; height:168px; margin:0 auto 10px; padding:10px; background:#FFF; border:2.2px solid var(--ink); border-radius:16px;">${qr}</div>
+          <div style="font-family:monospace; font-size:0.88rem; font-weight:700; margin-bottom:10px;">${esc(url)}</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-sand" onclick="copyText('https://${esc(url)}', '${esc(t.copied)}')">📋 ${esc(t.copyLink)}</button>
+            <a href="https://wa.me/?text=${encodeURIComponent(title + ' — https://' + url)}" target="_blank" rel="noopener" class="btn btn-sm btn-forest">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div id="printable-sticker" class="cutout-sticker" style="margin:12px 0;">
+          <div style="width:72px; height:72px; flex-shrink:0;">${qr}</div>
+          <div>
+            <div style="font-weight:700; font-size:1rem;">${esc(title)}</div>
+            <div class="font-hand" style="font-size:1.08rem; color:var(--ink-soft);">${esc(t.scanHint)}</div>
+            <div style="font-size:0.78rem; color:var(--terracotta); font-weight:700;">olasdechile.com · taptuto.com</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ochre" style="width:100%;" onclick="window.print()">${esc(t.printBtn)}</button>
+      `;
+      shareDialog.showModal();
+    }
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOut = false;
+      shareDialog.addEventListener('pointerdown', (e) => { downOut = outside(e, shareDialog); });
+      shareDialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, shareDialog)) shareDialog.close(); });
+    }
+
+    render();
+  </script>
+</body>
+</html>

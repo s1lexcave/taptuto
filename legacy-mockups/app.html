@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TAPTUTO v2 — App & Studio 30s</title>
+  <meta name="theme-color" content="#F6F1E7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-desk: #ECE4D5;
+      --cream: #FFFDF7;
+      --ink: #231F20;
+      --ink-soft: #5A5350;
+      --terracotta: #D17A58;
+      --terracotta-dark: #B5603F;
+      --sage: #9AB898;
+      --dusty-blue: #A5BECE;
+      --sand: #E6D6BF;
+      --ochre: #E4BC74;
+      --plum: #D8B4C6;
+      --shadow-ink: 3px 3px 0px #231F20;
+      --shadow-ink-sm: 2px 2px 0px #231F20;
+      --radius-card: 18px 20px 16px 20px / 20px 16px 20px 18px;
+      --radius-pill: 999px;
+      --target-size: 32px;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Patrick Hand', cursive, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper-desk);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-wrap: break-word;
+    }
+
+    /* Grain papier discret */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    p { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), a.btn) {
+      min-block-size: var(--target-size);
+    }
+
+    /* Wrapper centré sur desktop */
+    .desk-wrapper {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+    }
+
+    @media (min-width: 768px) {
+      .desk-wrapper {
+        padding: 20px 16px 32px;
+        background-image: radial-gradient(rgba(35,31,32,0.08) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+      }
+    }
+
+    /* Bandeau de pilotage de la maquette (pour comparer Vue Invité QR pur vs Studio Créateur) */
+    .proto-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      padding-top: max(8px, env(safe-area-inset-top, 0px));
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.82rem;
+    }
+
+    @media (min-width: 768px) {
+      .proto-bar {
+        border-radius: 16px;
+        margin-bottom: 12px;
+        padding-top: 8px;
+      }
+    }
+
+    .proto-bar a {
+      color: var(--ochre);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .proto-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .proto-btn {
+      border: none;
+      background: transparent;
+      color: #DDD5CA;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-block-size: 30px;
+    }
+
+    .proto-btn.active {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+
+    /* Coque mobile */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      flex: 1;
+      background-color: var(--paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        min-height: 780px;
+        flex: 0 1 auto;
+        border: 2.5px solid var(--ink);
+        border-radius: 28px 32px 26px 30px / 30px 26px 32px 28px;
+        box-shadow: 7px 7px 0px var(--ink);
+        overflow: hidden;
+      }
+    }
+
+    /* Header de l'app */
+    .app-header {
+      padding: 12px 16px 10px;
+      background: var(--paper);
+      border-bottom: 2px dashed rgba(35,31,32,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    /* Langue */
+    .lang-select {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      box-shadow: var(--shadow-ink-sm);
+      cursor: pointer;
+    }
+
+    /* Composants de base */
+    .sketch-card {
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translate(2.5px, 2.5px);
+      box-shadow: 0.5px 0.5px 0 var(--ink);
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; box-shadow: var(--shadow-ink-sm); }
+    .btn-primary { background: var(--terracotta); color: #FFFDF7; }
+    .btn-sage { background: var(--sage); }
+    .btn-sand { background: var(--sand); }
+    .btn-blue { background: var(--dusty-blue); }
+    .btn-ochre { background: var(--ochre); }
+
+    .sketch-input, .sketch-select, .sketch-textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .sketch-input:focus, .sketch-select:focus, .sketch-textarea:focus {
+      background: #FFF;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Main */
+    .app-main {
+      flex: 1;
+      padding: 14px 16px calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Barre de navigation basse (uniquement en mode Hôte / Créateur) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-top: 2.2px solid var(--ink);
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav {
+        position: sticky;
+        border-radius: 0;
+      }
+    }
+
+    .bottom-nav.hidden { display: none; }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: var(--cream);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    /* Pills catégories / espaces */
+    .h-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex-shrink: 0;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-ink-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill.active { background: var(--ochre); }
+
+    /* Cadre illustration + pastilles */
+    .illus-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--cream);
+      border: 2.3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-ink);
+      user-select: none;
+    }
+
+    .illus-frame img, .illus-frame svg.scene-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.3px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFF, 2px 3px 0 2px rgba(35,31,32,0.28);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Zone tactile étendue invisible sur mobile pour WCAG 44px */
+    .hotspot::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+    }
+
+    .hotspot.selected {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 15;
+      box-shadow: 0 0 0 3.5px #FFF, 0 0 0 5.5px var(--ink);
+    }
+
+    .hotspot.done::after {
+      content: "✓";
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .c1 { background: var(--ochre); }
+    .c2 { background: var(--dusty-blue); }
+    .c3 { background: var(--sage); }
+    .c4 { background: var(--terracotta); color: #FFFDF7; }
+    .c5 { background: var(--sand); }
+    .c6 { background: var(--plum); }
+
+    /* Barre de progression */
+    .progress-bar {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(35,31,32,0.14);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+    .progress-seg.active { background: var(--terracotta); }
+    .progress-seg.done { background: var(--sage); }
+
+    /* Onde audio */
+    .audio-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .audio-wave span {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 3px;
+    }
+    .is-playing .audio-wave span { animation: waveInk 0.65s ease-in-out infinite; }
+    .is-playing .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .is-playing .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .is-playing .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes waveInk {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Hub cards */
+    .hub-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .cat-header {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      margin: 14px 0 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Badge IA */
+    .ai-box {
+      background: linear-gradient(135deg, #FFF8E8 0%, #F4F9F3 100%);
+      border: 2.2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    /* Native Dialog */
+    dialog {
+      max-width: min(400px, calc(100vw - 24px));
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 18px;
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(35, 31, 32, 0.52);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    /* Sticker QR découpable */
+    .cutout-sticker {
+      position: relative;
+      background: #FFF;
+      border: 2.2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-sticker, #printable-sticker * { visibility: visible !important; }
+      #printable-sticker {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) scale(1.3) !important;
+        border: 2.5px dashed #231F20 !important;
+        background: #FFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desk-wrapper">
+    <!-- Barre prototype pour basculer entre Vue Invité pure (QR) et Vue Hôte / Créateur -->
+    <div class="proto-bar">
+      <a href="index.html">← Landing</a>
+      <div class="proto-switch" role="group" aria-label="Mode maquette">
+        <button type="button" class="proto-btn active" id="mode-guest-btn" onclick="setAppMode('guest')">👁️ Vue Invité (QR)</button>
+        <button type="button" class="proto-btn" id="mode-host-btn" onclick="setAppMode('host')">⚡ Mode Créateur</button>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <!-- HEADER -->
+      <header class="app-header">
+        <div class="header-row">
+          <button type="button" class="brand-lockup" onclick="goHome()">
+            <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="18" r="11" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/>
+              <path d="M21 21 C21 17 26 17 26 21 V29 L31 27 C34 26 36 29 34 33 L30 41 C28 44 21 44 18 41 L14 34 C13 32 15 29 18 31 L21 33 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="brand-title">TAPTUTO</div>
+              <div id="header-context" class="font-hand" style="font-size:0.95rem; color:var(--ink-soft); margin-top:-3px;">Ají Hostal</div>
+            </div>
+          </button>
+
+          <select id="lang-select" class="lang-select" aria-label="Choisir la langue" onchange="setLang(this.value)">
+            <option value="fr">🇫🇷 FR</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="de">🇩🇪 DE</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- MAIN -->
+      <main class="app-main" id="app-main"></main>
+
+      <!-- BOTTOM NAV (Visible uniquement en Mode Créateur / Hôte) -->
+      <nav class="bottom-nav hidden" id="host-bottom-nav" aria-label="Navigation créateur">
+        <button type="button" class="nav-item active" id="nav-spaces" onclick="setHostTab('spaces')">
+          <span style="font-size:1.15rem;">🗂️</span>
+          <span id="lbl-nav-spaces">Espaces</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-create" onclick="setHostTab('create')">
+          <span style="font-size:1.15rem;">⚡</span>
+          <span id="lbl-nav-create">Créer 30s</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-preview" onclick="setAppMode('guest')">
+          <span style="font-size:1.15rem;">👁️</span>
+          <span id="lbl-nav-preview">Voir en QR</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL PARTAGE / QR / NFC -->
+  <dialog id="share-dialog" closedby="any" aria-labelledby="share-dialog-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h1 id="share-dialog-title" class="font-display" style="font-size:1.5rem;">Partager & Sticker QR</h1>
+      <button type="button" class="btn btn-sm btn-sand" onclick="closeShareDialog()" aria-label="Fermer">✕</button>
+    </div>
+    <div id="share-dialog-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       SCÈNES SVG LÉGÈRES (ZÉRO IMAGE EXTERNE POUR CHARGEMENT INSTANTANÉ)
+       ===================================================================== */
+    const SCENES = {
+      coffee: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="215" fill="#E9EFF3"/><path d="M0 215 Q200 211 400 215 L400 300 L0 300 Z" fill="#E5D4BC"/><path d="M0 215 Q200 212 400 215" fill="none" stroke="#231F20" stroke-width="2.5"/><rect x="282" y="138" width="56" height="84" rx="10" fill="#9AB898" stroke="#231F20" stroke-width="2.4"/><rect x="278" y="128" width="64" height="14" rx="5" fill="#E5D4BC" stroke="#231F20" stroke-width="2.2"/><path d="M126 52 Q195 45 256 52 L254 226 Q190 232 128 226 Z" fill="#D7D2C9" stroke="#231F20" stroke-width="2.6"/><path d="M104 72 H128 V192 H104 Q98 132 104 72 Z" fill="#A5BECE" stroke="#231F20" stroke-width="2.3"/><path d="M128 52 H254 V104 Q190 109 128 104 Z" fill="#8C8680" stroke="#231F20" stroke-width="2.4"/><circle cx="152" cy="78" r="9" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/><rect x="148" y="114" width="88" height="92" rx="8" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2"/><rect x="180" y="104" width="24" height="16" rx="4" fill="#5C5552" stroke="#231F20" stroke-width="2.2"/><path d="M168 156 H216 L210 198 Q192 204 174 198 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.4"/><path d="M215 164 C230 164, 230 186, 212 186" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      washer: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="245" fill="#F2ECE1"/><rect y="245" width="400" height="55" fill="#E5D4BC"/><line x1="0" y1="245" x2="400" y2="245" stroke="#231F20" stroke-width="2.4"/><rect x="96" y="34" width="208" height="222" rx="16" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/><line x1="96" y1="86" x2="304" y2="86" stroke="#231F20" stroke-width="2.2"/><rect x="114" y="48" width="58" height="24" rx="6" fill="#E5D4BC" stroke="#231F20" stroke-width="2.2"/><circle cx="210" cy="60" r="14" fill="#E4BC74" stroke="#231F20" stroke-width="2.2"/><circle cx="268" cy="60" r="9" fill="#9AB898" stroke="#231F20" stroke-width="2.2"/><circle cx="200" cy="170" r="62" fill="#D7D2C9" stroke="#231F20" stroke-width="2.6"/><circle cx="200" cy="170" r="46" fill="#A5BECE" stroke="#231F20" stroke-width="2.4"/><path d="M162 178 Q182 162 200 178 T238 178" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/></svg>`,
+      lockbox: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#EFE8DA"/><rect x="125" y="42" width="150" height="216" rx="22" fill="#4A4543" stroke="#231F20" stroke-width="2.8"/><rect x="148" y="64" width="104" height="44" rx="8" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2"/><text x="200" y="94" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#231F20">4 8 2 9</text><rect x="148" y="128" width="104" height="96" rx="12" fill="#D17A58" stroke="#231F20" stroke-width="2.4"/><circle cx="200" cy="176" r="18" fill="#E4BC74" stroke="#231F20" stroke-width="2.2"/><path d="M200 166 V186" stroke="#231F20" stroke-width="3" stroke-linecap="round"/></svg>`,
+      stove: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="238" fill="#F4EDE2"/><rect y="238" width="400" height="62" fill="#E5D4BC"/><line x1="0" y1="238" x2="400" y2="238" stroke="#231F20" stroke-width="2.4"/><rect x="178" y="0" width="44" height="58" fill="#5C5552" stroke="#231F20" stroke-width="2.4"/><rect x="116" y="54" width="168" height="194" rx="18" fill="#46413F" stroke="#231F20" stroke-width="2.6"/><rect x="142" y="78" width="116" height="96" rx="10" fill="#231F20"/><path d="M174 166 C166 134, 194 114, 200 94 C214 118, 232 134, 224 166 Z" fill="#D17A58"/><path d="M188 166 C185 148, 196 136, 200 124 C208 138, 214 148, 212 166 Z" fill="#E4BC74"/><rect x="158" y="200" width="84" height="14" rx="7" fill="#D7D2C9" stroke="#231F20" stroke-width="2"/><circle cx="222" cy="207" r="10" fill="#9AB898" stroke="#231F20" stroke-width="2.2"/></svg>`,
+      plants: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="232" fill="#F0F3EC"/><rect y="232" width="400" height="68" fill="#E5D4BC"/><line x1="0" y1="232" x2="400" y2="232" stroke="#231F20" stroke-width="2.4"/><path d="M148 166 H252 L238 242 H162 Z" fill="#D17A58" stroke="#231F20" stroke-width="2.5"/><rect x="140" y="152" width="120" height="18" rx="6" fill="#E4BC74" stroke="#231F20" stroke-width="2.4"/><path d="M200 152 C164 116, 134 94, 152 64 C174 52, 194 94, 200 152 Z" fill="#9AB898" stroke="#231F20" stroke-width="2.4"/><path d="M200 152 C236 114, 266 92, 248 62 C226 52, 206 94, 200 152 Z" fill="#9AB898" stroke="#231F20" stroke-width="2.4"/><path d="M200 152 C192 104, 186 64, 204 42 C222 64, 212 106, 200 152 Z" fill="#82A380" stroke="#231F20" stroke-width="2.4"/></svg>`
+    };
+
+    /* =====================================================================
+       TRADUCTIONS UI
+       ===================================================================== */
+    const UI = {
+      fr: {
+        backHub: '← Tous les guides',
+        wifiLabel: 'Wi-Fi (1 tap pour copier)',
+        copy: 'Copier',
+        copied: 'Copié !',
+        whatsapp: 'WhatsApp Accueil',
+        chat: 'Écrire ↗',
+        listen: 'Écouter',
+        playing: 'Lecture...',
+        next: 'Suivant →',
+        prev: '← Préc.',
+        done: 'Fait',
+        allDone: 'Bravo, tout est fait ! ✓',
+        madeWith: 'Fait avec Taptuto · Créer le mien gratuitement →',
+        stepOf: (a, b) => `Étape ${a} / ${b}`,
+        stickersCount: (n) => `${n} pastilles`,
+        tapPinHint: 'Touche une pastille ou clique Suivant',
+        swipeHint: 'Mode Étapes (cartes rapides)',
+        cats: {
+          '☕ Cuisine & Appareils': '☕ Cuisine & Appareils',
+          '🔑 Arrivée & Accès': '🔑 Arrivée & Accès',
+          '🧺 Services & Maison': '🧺 Services & Maison',
+          '🪴 Plantes & Animaux': '🪴 Plantes & Animaux',
+          '🔥 Confort & Chauffage': '🔥 Confort & Chauffage',
+          '⚡ Solaire & Eau': '⚡ Solaire & Eau (Off-grid)'
+        },
+        createTitle: 'Créer en 30 secondes',
+        aiMagicTitle: '✨ Aide IA : Parle, on structure & traduit',
+        aiMagicDesc: 'Enregistre un vocal de 10s (ou simule) : l’IA rédige la consigne claire et prépare FR / EN / ES / DE.',
+        aiSimulateBtn: '✨ Simuler Magie IA (1 clic)',
+        recBtn: '🎙️ Dicter (10s)',
+        recStop: '⏹️ Arrêter',
+        publishBtn: 'Publier & générer le QR ✦',
+        shareBtn: 'QR & Partager',
+        printBtn: '🖨️ Imprimer le sticker QR',
+        copyLink: 'Copier le lien',
+        nfcHint: 'Compatible Tag NFC : colle ce lien sur une puce NTAG215.',
+      },
+      en: {
+        backHub: '← All guides',
+        wifiLabel: 'Wi-Fi (tap to copy)',
+        copy: 'Copy',
+        copied: 'Copied!',
+        whatsapp: 'Front Desk WhatsApp',
+        chat: 'Chat ↗',
+        listen: 'Listen',
+        playing: 'Playing...',
+        next: 'Next →',
+        prev: '← Prev',
+        done: 'Done',
+        allDone: 'All done! ✓',
+        madeWith: 'Made with Taptuto · Create mine for free →',
+        stepOf: (a, b) => `Step ${a} / ${b}`,
+        stickersCount: (n) => `${n} stickers`,
+        tapPinHint: 'Tap a sticker or press Next',
+        swipeHint: 'Step-by-step cards',
+        cats: {
+          '☕ Cuisine & Appareils': '☕ Kitchen & Appliances',
+          '🔑 Arrivée & Accès': '🔑 Check-in & Access',
+          '🧺 Services & Maison': '🧺 Services & House',
+          '🪴 Plantes & Animaux': '🪴 Plants & Pets',
+          '🔥 Confort & Chauffage': '🔥 Comfort & Heating',
+          '⚡ Solaire & Eau': '⚡ Solar & Water (Off-grid)'
+        },
+        createTitle: 'Create in 30 seconds',
+        aiMagicTitle: '✨ AI Assist: Speak, we structure & translate',
+        aiMagicDesc: 'Record 10s of voice (or simulate): AI cleans up the instruction and auto-translates FR / EN / ES / DE.',
+        aiSimulateBtn: '✨ Simulate AI Magic (1 tap)',
+        recBtn: '🎙️ Speak (10s)',
+        recStop: '⏹️ Stop',
+        publishBtn: 'Publish & create QR ✦',
+        shareBtn: 'QR & Share',
+        printBtn: '🖨️ Print QR sticker',
+        copyLink: 'Copy link',
+        nfcHint: 'NFC Tag ready: write this short URL to any NTAG215 sticker.',
+      },
+      es: {
+        backHub: '← Todas las guías',
+        wifiLabel: 'Wi-Fi (toca para copiar)',
+        copy: 'Copiar',
+        copied: '¡Copiado!',
+        whatsapp: 'WhatsApp Recepción',
+        chat: 'Chatear ↗',
+        listen: 'Escuchar',
+        playing: 'Escuchando...',
+        next: 'Siguiente →',
+        prev: '← Ant.',
+        done: 'Listo',
+        allDone: '¡Todo listo! ✓',
+        madeWith: 'Hecho con Taptuto · Crear el mío gratis →',
+        stepOf: (a, b) => `Paso ${a} / ${b}`,
+        stickersCount: (n) => `${n} pastillas`,
+        tapPinHint: 'Toca una pastilla o pulsa Siguiente',
+        swipeHint: 'Modo Pasos (tarjetas rápidas)',
+        cats: {
+          '☕ Cuisine & Appareils': '☕ Cocina y Electrodomésticos',
+          '🔑 Arrivée & Accès': '🔑 Llegada y Acceso',
+          '🧺 Services & Maison': '🧺 Servicios y Casa',
+          '🪴 Plantes & Animaux': '🪴 Plantas y Mascotas',
+          '🔥 Confort & Chauffage': '🔥 Confort y Calefacción',
+          '⚡ Solaire & Eau': '⚡ Energía Solar y Agua'
+        },
+        createTitle: 'Crear en 30 segundos',
+        aiMagicTitle: '✨ Ayuda IA: Habla, estructuramos y traducimos',
+        aiMagicDesc: 'Graba 10s de voz (o simula): la IA redacta el paso claro y traduce a FR / EN / ES / DE.',
+        aiSimulateBtn: '✨ Simular Magia IA (1 clic)',
+        recBtn: '🎙️ Dictar (10s)',
+        recStop: '⏹️ Detener',
+        publishBtn: 'Publicar y crear QR ✦',
+        shareBtn: 'QR y Compartir',
+        printBtn: '🖨️ Imprimir sticker QR',
+        copyLink: 'Copiar enlace',
+        nfcHint: 'Compatible con NFC: graba este enlace en una etiqueta NTAG215.',
+      },
+      de: {
+        backHub: '← Alle Guides',
+        wifiLabel: 'WLAN (Tippen zum Kopieren)',
+        copy: 'Kopieren',
+        copied: 'Kopiert!',
+        whatsapp: 'Rezeption WhatsApp',
+        chat: 'Schreiben ↗',
+        listen: 'Anhören',
+        playing: 'Läuft...',
+        next: 'Weiter →',
+        prev: '← Zurück',
+        done: 'Erledigt',
+        allDone: 'Alles erledigt! ✓',
+        madeWith: 'Erstellt mit Taptuto · Kostenlos erstellen →',
+        stepOf: (a, b) => `Schritt ${a} / ${b}`,
+        stickersCount: (n) => `${n} Sticker`,
+        tapPinHint: 'Tippe auf einen Sticker oder Weiter',
+        swipeHint: 'Schritt-für-Schritt-Karten',
+        cats: {
+          '☕ Cuisine & Appareils': '☕ Küche & Geräte',
+          '🔑 Arrivée & Accès': '🔑 Check-in & Zugang',
+          '🧺 Services & Maison': '🧺 Services & Haus',
+          '🪴 Plantes & Animaux': '🪴 Pflanzen & Haustiere',
+          '🔥 Confort & Chauffage': '🔥 Komfort & Heizung',
+          '⚡ Solaire & Eau': '⚡ Solar & Wasser (Off-grid)'
+        },
+        createTitle: 'In 30 Sekunden erstellen',
+        aiMagicTitle: '✨ KI-Hilfe: Sprich einfach, wir übersetzen',
+        aiMagicDesc: '10 Sek. sprechen (oder simulieren): KI strukturiert den Text und übersetzt automatisch.',
+        aiSimulateBtn: '✨ KI-Magie simulieren',
+        recBtn: '🎙️ Sprechen (10s)',
+        recStop: '⏹️ Stopp',
+        publishBtn: 'Veröffentlichen & QR ✦',
+        shareBtn: 'QR & Teilen',
+        printBtn: '🖨️ QR-Sticker drucken',
+        copyLink: 'Link kopieren',
+        nfcHint: 'NFC-bereit: Schreibe diesen Kurzlink auf einen NTAG215-Tag.',
+      }
+    };
+
+    /* =====================================================================
+       DONNÉES INITIALES (ESPACES + CATÉGORIES + TUTOS MULTILINGUES)
+       ===================================================================== */
+    const DEFAULT_SPACES = [
+      {
+        id: 'aji-hostal',
+        name: '🌶️ Ají Hostal',
+        type: 'Airbnb / Hostel',
+        wifi: 'nx863aji',
+        whatsapp: '+56 997730674',
+        note: {
+          fr: 'Pisco Night tous les soirs à 20h au patio !',
+          en: 'Pisco Night every night at 8 PM on the patio!',
+          es: '¡Pisco Night todas las noches a las 20h en el patio!',
+          de: 'Pisco Night jeden Abend um 20 Uhr im Patio!'
+        }
+      },
+      {
+        id: 'ma-maison',
+        name: '🏡 Ma Maison',
+        type: 'Particulier / Famille',
+        wifi: 'Maison-2026-Cool',
+        whatsapp: '+33 6 12 34 56 78',
+        note: {
+          fr: 'Merci de garder la maison ! Tout est ici pour la baby-sitter & les voisins.',
+          en: 'Thanks for watching the house! Everything for the babysitter & neighbors is here.',
+          es: '¡Gracias por cuidar la casa! Aquí tienes todo lo necesario.',
+          de: 'Danke fürs Aufpassen! Hier findest du alle kurzen Anleitungen.'
+        }
+      }
+    ];
+
+    const DEFAULT_GUIDES = [
+      {
+        id: 'coffee',
+        spaceId: 'aji-hostal',
+        category: '☕ Cuisine & Appareils',
+        format: 'hotspots', // 'hotspots' | 'cards'
+        slug: 'aji-cafe',
+        scene: 'coffee',
+        title: { fr: 'La Machine à Café', en: 'The Coffee Machine', es: 'La Cafetera', de: 'Die Kaffeemaschine' },
+        steps: [
+          {
+            x: 38, y: 26,
+            title: { fr: 'Allumer & Préchauffer', en: 'Power on & Preheat', es: 'Encender y precalentar', de: 'Einschalten & Vorheizen' },
+            text: { fr: 'Appuyez sur le bouton orange et attendez 10 secondes.', en: 'Press the orange button and wait 10 seconds.', es: 'Presiona el botón naranja y espera 10 segundos.', de: 'Drücke den orangenen Knopf und warte 10 Sekunden.' }
+          },
+          {
+            x: 29, y: 46,
+            title: { fr: 'Vérifier le réservoir', en: 'Check water tank', es: 'Revisar el agua', de: 'Wassertank prüfen' },
+            text: { fr: "Remplissez d'eau fraîche jusqu'au trait blanc.", en: 'Fill with fresh cold water up to the white line.', es: 'Llena con agua fría hasta la línea blanca.', de: 'Mit frischem Wasser bis zur weißen Linie füllen.' }
+          },
+          {
+            x: 77, y: 58,
+            title: { fr: 'Choisir sa dosette', en: 'Pick a pod', es: 'Elegir cápsula', de: 'Kapsel wählen' },
+            text: { fr: 'Prenez une capsule dans le pot vert et lancez votre café.', en: 'Grab a capsule from the green jar and brew.', es: 'Toma una cápsula del frasco verde y prepara tu café.', de: 'Nimm eine Kapsel aus dem grünen Glas und starte.' }
+          }
+        ]
+      },
+      {
+        id: 'checkin-keys',
+        spaceId: 'aji-hostal',
+        category: '🔑 Arrivée & Accès',
+        format: 'cards',
+        slug: 'aji-boite-cles',
+        scene: 'lockbox',
+        title: { fr: 'Boîte à clés (Check-in)', en: 'Key Lockbox (Check-in)', es: 'Caja de llaves (Check-in)', de: 'Schlüsselbox (Check-in)' },
+        steps: [
+          {
+            scene: 'lockbox',
+            title: { fr: 'Trouver la boîte noire', en: 'Find the black lockbox', es: 'Encuentra la caja negra', de: 'Schwarze Box finden' },
+            text: { fr: 'Elle est fixée à droite de la grande porte bleue, sous la sonnette.', en: 'Mounted on the right of the blue door, under the bell.', es: 'Está a la derecha de la puerta azul, debajo del timbre.', de: 'Rechts neben der blauen Tür unter der Klingel.' }
+          },
+          {
+            scene: 'lockbox',
+            title: { fr: 'Composer le code 4829', en: 'Enter code 4829', es: 'Marca el código 4829', de: 'Code 4829 eingeben' },
+            text: { fr: 'Alignez les 4 chiffres puis poussez le petit levier vers le bas.', en: 'Line up the 4 digits then push the small lever down.', es: 'Alinea los 4 números y baja la palanca pequeña.', de: 'Stelle die 4 Zahlen ein und drücke den Hebel nach unten.' }
+          },
+          {
+            scene: 'lockbox',
+            title: { fr: 'Refermer après usage', en: 'Close & scramble', es: 'Cerrar y mezclar', de: 'Schließen & verdrehen' },
+            text: { fr: 'Prenez le trousseau, refermez le clapet et brouillez les chiffres.', en: 'Take the keys, close the lid and scramble the wheels.', es: 'Toma las llaves, cierra la tapa y mueve los números.', de: 'Schlüssel nehmen, Deckel schließen und Zahlen verdrehen.' }
+          }
+        ]
+      },
+      {
+        id: 'laundry',
+        spaceId: 'aji-hostal',
+        category: '🧺 Services & Maison',
+        format: 'hotspots',
+        slug: 'aji-laverie',
+        scene: 'washer',
+        title: { fr: 'La Laverie (24h)', en: 'Laundry Service (24h)', es: 'La Lavandería (24h)', de: 'Wäscheservice (24h)' },
+        steps: [
+          {
+            x: 52, y: 20,
+            title: { fr: 'Programme Express 30°', en: '30° Express Cycle', es: 'Ciclo Express 30°', de: '30° Express-Programm' },
+            text: { fr: 'Tournez la molette jaune sur 30° Express (45 min).', en: 'Turn the yellow dial to 30° Express (45 min).', es: 'Gira la rueda amarilla a 30° Express (45 min).', de: 'Gelben Regler auf 30° Express (45 Min.) drehen.' }
+          },
+          {
+            x: 67, y: 20,
+            title: { fr: 'Lancer le lavage', en: 'Start wash', es: 'Iniciar lavado', de: 'Waschgang starten' },
+            text: { fr: 'Appuyez 2 secondes sur le bouton vert.', en: 'Hold the green button for 2 seconds.', es: 'Mantén presionado el botón verde 2 segundos.', de: 'Grünen Knopf 2 Sekunden gedrückt halten.' }
+          }
+        ]
+      },
+      {
+        id: 'plants',
+        spaceId: 'ma-maison',
+        category: '🪴 Plantes & Animaux',
+        format: 'hotspots',
+        slug: 'maison-plantes',
+        scene: 'plants',
+        title: { fr: 'Arrosage des Plantes', en: 'Watering the Plants', es: 'Riego de Plantas', de: 'Pflanzen gießen' },
+        steps: [
+          {
+            x: 50, y: 52,
+            title: { fr: '1 grand verre tous les 3 jours', en: '1 big glass every 3 days', es: '1 vaso grande cada 3 días', de: '1 großes Glas alle 3 Tage' },
+            text: { fr: "Touchez la terre : n'arrosez que si elle est sèche en surface.", en: 'Touch the soil: only water if the top feels dry.', es: 'Toca la tierra: riega solo si está seca arriba.', de: 'Erde prüfen: nur gießen, wenn sie oben trocken ist.' }
+          }
+        ]
+      },
+      {
+        id: 'stove',
+        spaceId: 'ma-maison',
+        category: '🔥 Confort & Chauffage',
+        format: 'hotspots',
+        slug: 'maison-poele',
+        scene: 'stove',
+        title: { fr: 'Allumer le Poêle à bois', en: 'Light the Wood Stove', es: 'Encender la Estufa', de: 'Holzofen anzünden' },
+        steps: [
+          {
+            x: 55, y: 69,
+            title: { fr: "Ouvrir l'arrivée d'air à fond", en: 'Open air vent fully', es: 'Abrir el aire al máximo', de: 'Luftzufuhr voll öffnen' },
+            text: { fr: 'Poussez la tirette verte tout à droite avant d’allumer.', en: 'Slide the green knob all the way right before lighting.', es: 'Empuja la perilla verde a la derecha antes de encender.', de: 'Grünen Regler vor dem Anzünden ganz nach rechts schieben.' }
+          },
+          {
+            x: 50, y: 42,
+            title: { fr: '2 bûches sèches + allume-feu', en: '2 dry logs + firestarter', es: '2 leños secos + iniciador', de: '2 trockene Scheite + Anzünder' },
+            text: { fr: 'Refermez bien la porte dès que la flamme est vive.', en: 'Close the door tightly once the flame catches.', es: 'Cierra bien la puerta en cuanto haya buena llama.', de: 'Tür schließen, sobald das Feuer gut brennt.' }
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT + LOCALSTORAGE
+       ===================================================================== */
+    function loadSavedGuides() {
+      try {
+        const raw = localStorage.getItem('taptuto_v2_guides');
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return DEFAULT_GUIDES;
+    }
+
+    function saveGuides() {
+      try {
+        localStorage.setItem('taptuto_v2_guides', JSON.stringify(state.guides));
+      } catch (_) {}
+    }
+
+    const browserLang = (navigator.language || 'fr').slice(0, 2);
+    const state = {
+      lang: ['fr', 'en', 'es', 'de'].includes(browserLang) ? browserLang : 'fr',
+      mode: location.hash === '#create' ? 'host' : 'guest', // 'guest' | 'host'
+      hostTab: location.hash === '#create' ? 'create' : 'spaces', // 'spaces' | 'create'
+      activeSpaceId: 'aji-hostal',
+      activeGuideId: null, // null = hub de l'espace, sinon id du tuto
+      stepIdx: 0,
+      checked: {},
+      guides: loadSavedGuides(),
+      playingAudio: false,
+      audioEl: null,
+      playTimer: null,
+
+      creator: {
+        spaceId: 'aji-hostal',
+        category: '☕ Cuisine & Appareils',
+        format: 'hotspots',
+        title: '',
+        imageType: 'preset',
+        scene: 'washer',
+        uploadedUrl: null,
+        hotspots: [
+          {
+            x: 52, y: 20,
+            title: { fr: 'Choisir le programme 30°', en: 'Pick 30° cycle', es: 'Elegir ciclo 30°', de: '30° Programm wählen' },
+            text: { fr: 'Tourner la molette jaune sur 30° Express.', en: 'Turn the yellow dial to 30° Express.', es: 'Gira la rueda amarilla a 30° Express.', de: 'Gelben Regler auf 30° Express drehen.' },
+            audioUrl: null,
+            aiEnhanced: false
+          }
+        ],
+        activeIdx: 0,
+        isRecording: false,
+        recSeconds: 0,
+        recTimer: null,
+        mediaRecorder: null
+      }
+    };
+
+    /* =====================================================================
+       UTILITAIRES SÉCURISÉS
+       ===================================================================== */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loc(val) {
+      if (!val) return '';
+      if (typeof val === 'string') return val;
+      return val[state.lang] || val.fr || val.en || Object.values(val)[0] || '';
+    }
+
+    function slugify(str) {
+      return (str || 'mon-tuto')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'mon-tuto';
+    }
+
+    let toastT = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    async function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (msg) showToast(msg);
+      } catch (_) {
+        if (msg) showToast(msg);
+      }
+    }
+
+    function generateQrSvg(seed) {
+      const size = 21;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const finder = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" rx="1.2" fill="#231F20"/>
+        <rect x="${x + 1}" y="${y + 1}" width="5" height="5" rx="0.6" fill="#FFFDF7"/>
+        <rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.4" fill="#231F20"/>`;
+      let out = finder(0, 0) + finder(size - 7, 0) + finder(0, size - 7);
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const v = Math.abs((r * 31 + c * 17 + h) ^ (r * c * 13));
+          if (v % 11 < 5) out += `<rect x="${c}" y="${r}" width="0.92" height="0.92" rx="0.2" fill="#231F20"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    /* =====================================================================
+       AUDIO (VOIX ENREGISTRÉE OU WEB SPEECH TTS)
+       ===================================================================== */
+    function stopAudio() {
+      clearTimeout(state.playTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (state.audioEl) { state.audioEl.pause(); state.audioEl = null; }
+      state.playingAudio = false;
+      document.querySelectorAll('.voice-btn').forEach((b) => {
+        b.classList.remove('is-playing');
+        const lbl = b.querySelector('.voice-lbl');
+        if (lbl) lbl.textContent = UI[state.lang].listen;
+      });
+    }
+
+    function playStepAudio(text, audioUrl, btn) {
+      if (state.playingAudio) { stopAudio(); return; }
+      stopAudio();
+      state.playingAudio = true;
+      if (btn) {
+        btn.classList.add('is-playing');
+        const lbl = btn.querySelector('.voice-lbl');
+        if (lbl) lbl.textContent = UI[state.lang].playing;
+      }
+      if (audioUrl) {
+        const a = new Audio(audioUrl);
+        state.audioEl = a;
+        a.onended = stopAudio;
+        a.play().catch(() => { state.playTimer = setTimeout(stopAudio, 3000); });
+        return;
+      }
+      if ('speechSynthesis' in window && text) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          const map = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
+          u.lang = map[state.lang] || 'fr-FR';
+          u.onend = stopAudio;
+          u.onerror = stopAudio;
+          window.speechSynthesis.speak(u);
+          state.playTimer = setTimeout(stopAudio, 9000);
+          return;
+        } catch (_) {}
+      }
+      state.playTimer = setTimeout(stopAudio, 3000);
+    }
+
+    /* =====================================================================
+       NAVIGATION GLOBALE
+       ===================================================================== */
+    function setLang(l) {
+      stopAudio();
+      state.lang = l;
+      document.getElementById('lang-select').value = l;
+      render();
+    }
+
+    function setAppMode(m) {
+      stopAudio();
+      state.mode = m;
+      render();
+    }
+
+    function setHostTab(tab) {
+      stopAudio();
+      state.mode = 'host';
+      state.hostTab = tab;
+      render();
+    }
+
+    function goHome() {
+      stopAudio();
+      if (state.mode === 'guest') {
+        state.activeGuideId = null;
+      } else {
+        state.hostTab = 'spaces';
+      }
+      render();
+    }
+
+    function selectSpace(id) {
+      state.activeSpaceId = id;
+      state.activeGuideId = null;
+      state.creator.spaceId = id;
+      render();
+    }
+
+    function openGuide(id) {
+      stopAudio();
+      state.activeGuideId = id;
+      state.stepIdx = 0;
+      state.mode = 'guest';
+      render();
+    }
+
+    /* =====================================================================
+       RENDU PRINCIPAL
+       ===================================================================== */
+    function render() {
+      document.getElementById('lang-select').value = state.lang;
+      document.getElementById('mode-guest-btn').classList.toggle('active', state.mode === 'guest');
+      document.getElementById('mode-host-btn').classList.toggle('active', state.mode === 'host');
+
+      const bottomNav = document.getElementById('host-bottom-nav');
+      bottomNav.classList.toggle('hidden', state.mode !== 'host');
+      document.getElementById('nav-spaces').classList.toggle('active', state.hostTab === 'spaces');
+      document.getElementById('nav-create').classList.toggle('active', state.hostTab === 'create');
+
+      const space = DEFAULT_SPACES.find((s) => s.id === state.activeSpaceId) || DEFAULT_SPACES[0];
+      document.getElementById('header-context').textContent = state.mode === 'host' && state.hostTab === 'create'
+        ? UI[state.lang].createTitle
+        : space.name;
+
+      const main = document.getElementById('app-main');
+      if (state.mode === 'guest') {
+        if (state.activeGuideId) renderGuestGuide(main);
+        else renderGuestHub(main, space);
+      } else {
+        if (state.hostTab === 'create') renderCreator(main);
+        else renderHostSpaces(main, space);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       VUE INVITÉ 1 : HUB D'UN ESPACE (ZÉRO FRICTION, CATÉGORIES CLAIRES)
+       --------------------------------------------------------------------- */
+    function renderGuestHub(main, space) {
+      const t = UI[state.lang];
+      const guides = state.guides.filter((g) => g.spaceId === space.id);
+      const cats = [...new Set(guides.map((g) => g.category))];
+
+      const spacePills = DEFAULT_SPACES.map((s) => `
+        <button type="button" class="pill ${s.id === space.id ? 'active' : ''}" onclick="selectSpace('${esc(s.id)}')">
+          ${esc(s.name)}
+        </button>
+      `).join('') + `<a href="olasdechile.html" class="pill" style="text-decoration:none; color:var(--ink); background:#DCEAF2;">🌊 Olas de Chile ↗</a><a href="maison-locataire.html" class="pill" style="text-decoration:none; color:var(--ink); background:#EFF5EC;">🏠 Locataire ↗</a>`;
+
+      const catsHtml = cats.map((cat) => {
+        const items = guides.filter((g) => g.category === cat);
+        const catLabel = (t.cats && t.cats[cat]) || cat;
+        return `
+          <div class="cat-header">${esc(catLabel)}</div>
+          <div style="display:grid; gap:10px;">
+            ${items.map((g) => `
+              <button type="button" class="sketch-card hub-item" onclick="openGuide('${esc(g.id)}')">
+                <div>
+                  <div style="font-weight:700; font-size:1.02rem;">${esc(loc(g.title))}</div>
+                  <div style="font-size:0.83rem; color:var(--ink-soft);">
+                    ${g.format === 'cards' ? '🃏 ' + esc(t.swipeHint) : '🎯 ' + esc(t.stickersCount(g.steps.length))}
+                  </div>
+                </div>
+                <span class="btn btn-sm btn-sand" aria-hidden="true">→</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="h-scroll" aria-label="Changer d'espace démo">${spacePills}</div>
+
+        <!-- Carte Wi-Fi 1-tap -->
+        <div class="sketch-card" style="background:var(--dusty-blue); padding:13px 14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:0.82rem; font-weight:500;">📶 ${esc(t.wifiLabel)}</div>
+            <div style="font-size:1.18rem; font-weight:700; font-family:monospace; letter-spacing:0.04em;">${esc(space.wifi)}</div>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="copyText('${esc(space.wifi)}', '${esc(t.copied)}')">${esc(t.copy)}</button>
+        </div>
+
+        <!-- Note du lieu + WhatsApp -->
+        <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; margin-bottom:12px;">
+          <div class="sketch-card" style="background:var(--ochre); padding:11px 13px; font-size:0.88rem; font-weight:500;">
+            ✦ ${esc(loc(space.note))}
+          </div>
+          <a href="https://wa.me/${esc(space.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener" class="btn btn-sage" style="padding:10px 13px; font-size:0.86rem;">
+            💬 ${esc(t.chat)}
+          </a>
+        </div>
+
+        ${catsHtml}
+
+        <!-- Boucle virale discrète -->
+        <div style="margin-top:22px; padding-top:14px; border-top:2px dashed rgba(35,31,32,0.18); text-align:center;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="setHostTab('create')">
+            ${esc(t.madeWith)}
+          </button>
+        </div>
+      `;
+    }
+
+    /* ---------------------------------------------------------------------
+       VUE INVITÉ 2 : LECTEUR DE TUTO (PASTILLES OU CARTES ÉTAPES)
+       --------------------------------------------------------------------- */
+    function renderGuestGuide(main) {
+      const t = UI[state.lang];
+      const guide = state.guides.find((g) => g.id === state.activeGuideId);
+      if (!guide) { state.activeGuideId = null; render(); return; }
+
+      const steps = guide.steps || [];
+      if (state.stepIdx >= steps.length) state.stepIdx = 0;
+      const step = steps[state.stepIdx];
+      const key = `${guide.id}-${state.stepIdx}`;
+      const isChecked = !!state.checked[key];
+      const allDone = steps.length > 0 && steps.every((_, i) => state.checked[`${guide.id}-${i}`]);
+
+      const bgHtml = guide.imageType === 'upload' && guide.uploadedUrl
+        ? `<img src="${esc(guide.uploadedUrl)}" alt="${esc(loc(guide.title))}" />`
+        : SCENES[(step && step.scene) || guide.scene || 'coffee'];
+
+      const pinsHtml = guide.format === 'hotspots'
+        ? steps.map((s, idx) => {
+            const d = !!state.checked[`${guide.id}-${idx}`];
+            return `
+              <button type="button"
+                class="hotspot c${(idx % 6) + 1} ${idx === state.stepIdx ? 'selected' : ''} ${d ? 'done' : ''}"
+                style="left:${s.x}%; top:${s.y}%;"
+                onclick="selectStep(${idx})"
+                aria-label="Étape ${idx + 1}">
+                ${idx + 1}
+              </button>`;
+          }).join('')
+        : `<div style="position:absolute; top:10px; left:10px; background:var(--ink); color:var(--cream); padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">
+             ${esc(t.stepOf(state.stepIdx + 1, steps.length))}
+           </div>`;
+
+      const progressHtml = steps.map((_, i) => `
+        <button type="button" class="progress-seg ${i === state.stepIdx ? 'active' : ''} ${state.checked[`${guide.id}-${i}`] ? 'done' : ''}"
+          onclick="selectStep(${i})" aria-label="Étape ${i + 1}"></button>
+      `).join('');
+
+      const spokenText = `${loc(step.title)}. ${loc(step.text)}`;
+
+      main.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="state.activeGuideId=null; render();">${esc(t.backHub)}</button>
+          <button type="button" class="btn btn-sm" onclick="openShareDialog('${esc(guide.id)}')">QR ↗</button>
+        </div>
+
+        <h1 class="font-display" style="font-size:1.55rem; line-height:1.1;">${esc(loc(guide.title))}</h1>
+        <div style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:8px;">
+          ${esc(guide.format === 'hotspots' ? t.tapPinHint : t.swipeHint)}
+        </div>
+
+        <div class="illus-frame">
+          ${bgHtml}
+          ${pinsHtml}
+        </div>
+
+        <div class="progress-bar">${progressHtml}</div>
+
+        <div class="sketch-card" style="padding:14px 15px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="c${(state.stepIdx % 6) + 1}" style="width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); display:inline-flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                ${state.stepIdx + 1}
+              </span>
+              <h2 style="font-size:1.08rem;">${esc(loc(step.title))}</h2>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; font-weight:700; cursor:pointer;">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleDone('${esc(key)}')" style="width:20px; height:20px; accent-color:var(--sage);" />
+              ${esc(t.done)}
+            </label>
+          </div>
+
+          <p style="margin:6px 0 14px; color:var(--ink-soft); font-size:0.98rem;">${esc(loc(step.text))}</p>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary voice-btn" id="guide-voice-btn">
+              <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span class="voice-lbl">${esc(t.listen)}</span>
+            </button>
+
+            <div style="display:flex; gap:6px;">
+              ${state.stepIdx > 0 ? `<button type="button" class="btn btn-sm btn-sand" onclick="selectStep(${state.stepIdx - 1})">${esc(t.prev)}</button>` : ''}
+              ${state.stepIdx < steps.length - 1
+                ? `<button type="button" class="btn btn-sm btn-sage" onclick="selectStep(${state.stepIdx + 1})">${esc(t.next)}</button>`
+                : `<button type="button" class="btn btn-sm btn-ochre" onclick="markFinalDone('${esc(key)}')">${esc(allDone ? t.allDone : '✓ Terminer')}</button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; text-align:center;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="setHostTab('create')">${esc(t.madeWith)}</button>
+        </div>
+      `;
+
+      document.getElementById('guide-voice-btn').addEventListener('click', function () {
+        playStepAudio(spokenText, step.audioUrl || null, this);
+      });
+    }
+
+    function selectStep(i) {
+      stopAudio();
+      state.stepIdx = i;
+      render();
+    }
+
+    function toggleDone(key) {
+      state.checked[key] = !state.checked[key];
+      render();
+    }
+
+    function markFinalDone(key) {
+      state.checked[key] = true;
+      showToast(UI[state.lang].allDone);
+      render();
+    }
+
+    /* ---------------------------------------------------------------------
+       VUE HÔTE 1 : MES ESPACES & ORGANISATION
+       --------------------------------------------------------------------- */
+    function renderHostSpaces(main, space) {
+      const t = UI[state.lang];
+      const guides = state.guides.filter((g) => g.spaceId === space.id);
+
+      main.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <h1 class="font-display" style="font-size:1.55rem;">Mes Espaces & Tutos</h1>
+          <button type="button" class="btn btn-sm btn-primary" onclick="setHostTab('create')">+ Nouveau</button>
+        </div>
+
+        <div class="h-scroll">
+          ${DEFAULT_SPACES.map((s) => `
+            <button type="button" class="pill ${s.id === space.id ? 'active' : ''}" onclick="selectSpace('${esc(s.id)}')">
+              ${esc(s.name)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="sketch-card" style="padding:13px 14px; margin-bottom:14px; background:#FFF8EA;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>${esc(space.name)}</strong>
+              <div style="font-size:0.82rem; color:var(--ink-soft);">${esc(space.type)} · ${guides.length} tutos</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-ochre" onclick="openShareDialog('space:${esc(space.id)}')">QR du Hub</button>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:10px;">
+          ${guides.map((g) => `
+            <div class="sketch-card" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="min-width:0;">
+                <div style="font-size:0.78rem; color:var(--ink-soft);">${esc(g.category)}</div>
+                <div style="font-weight:700; font-size:1rem;">${esc(loc(g.title))}</div>
+                <div style="font-size:0.8rem; color:var(--ink-soft);">${g.steps.length} étapes · 🌍 FR/EN/ES/DE</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button type="button" class="btn btn-sm btn-sand" onclick="openGuide('${esc(g.id)}')">👁️</button>
+                <button type="button" class="btn btn-sm btn-sage" onclick="openShareDialog('${esc(g.id)}')">QR</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ---------------------------------------------------------------------
+       VUE HÔTE 2 : STUDIO CRÉATEUR 30 SECONDES + MAGIE IA
+       --------------------------------------------------------------------- */
+    function renderCreator(main) {
+      const t = UI[state.lang];
+      const c = state.creator;
+      const activeStep = c.hotspots[c.activeIdx] || c.hotspots[0];
+
+      const bg = c.imageType === 'upload' && c.uploadedUrl
+        ? `<img src="${esc(c.uploadedUrl)}" alt="Photo" style="pointer-events:none;" />`
+        : `<div style="width:100%; height:100%; pointer-events:none;">${SCENES[c.scene]}</div>`;
+
+      const pins = c.format === 'hotspots'
+        ? c.hotspots.map((h, i) => `
+            <button type="button" class="hotspot c${(i % 6) + 1} ${i === c.activeIdx ? 'selected' : ''}"
+              style="left:${h.x}%; top:${h.y}%;"
+              onclick="selectCreatorPin(event, ${i})">${i + 1}</button>
+          `).join('')
+        : '';
+
+      main.innerHTML = `
+        <h1 class="font-display" style="font-size:1.55rem; margin-bottom:10px;">⚡ ${esc(t.createTitle)}</h1>
+
+        <!-- Espace + Catégorie -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <select class="sketch-select" aria-label="Espace" onchange="state.creator.spaceId=this.value">
+            ${DEFAULT_SPACES.map((s) => `<option value="${esc(s.id)}" ${c.spaceId === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+          </select>
+          <select class="sketch-select" aria-label="Catégorie" onchange="state.creator.category=this.value">
+            ${['☕ Cuisine & Appareils', '🔑 Arrivée & Accès', '🧺 Services & Maison', '🪴 Plantes & Animaux', '🔥 Confort & Chauffage'].map((cat) =>
+              `<option value="${esc(cat)}" ${c.category === cat ? 'selected' : ''}>${esc(cat)}</option>`
+            ).join('')}
+          </select>
+        </div>
+
+        <!-- Titre -->
+        <input type="text" class="sketch-input" style="margin-bottom:10px;" placeholder="Titre (ex: Thermostat du salon)"
+          value="${esc(c.title)}" oninput="state.creator.title=this.value" />
+
+        <!-- Photo / Presets -->
+        <div class="h-scroll" style="margin-bottom:6px;">
+          <label class="pill" style="background:var(--dusty-blue);">
+            📷 Ma photo
+            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleUpload(event)" />
+          </label>
+          <button type="button" class="pill ${c.imageType==='preset' && c.scene==='washer' ? 'active' : ''}" onclick="pickPreset('washer')">🧺 Laverie</button>
+          <button type="button" class="pill ${c.imageType==='preset' && c.scene==='lockbox' ? 'active' : ''}" onclick="pickPreset('lockbox')">🔑 Boîte clés</button>
+          <button type="button" class="pill ${c.imageType==='preset' && c.scene==='stove' ? 'active' : ''}" onclick="pickPreset('stove')">🔥 Poêle</button>
+          <button type="button" class="pill ${c.imageType==='preset' && c.scene==='plants' ? 'active' : ''}" onclick="pickPreset('plants')">🪴 Plantes</button>
+        </div>
+
+        <!-- Canvas interactif -->
+        <div style="font-family:var(--font-hand); font-size:1.15rem; margin-bottom:4px;">
+          ⤵ Touche la photo pour poser une pastille (${c.hotspots.length}/6)
+        </div>
+        <div class="illus-frame" style="cursor:crosshair; margin-bottom:12px;" onclick="addCreatorPin(event)">
+          ${bg}
+          ${pins}
+        </div>
+
+        <!-- Bloc Magie IA -->
+        <div class="ai-box">
+          <div style="font-weight:700; font-size:0.92rem;">${esc(t.aiMagicTitle)}</div>
+          <div style="font-size:0.82rem; color:var(--ink-soft); margin:3px 0 9px;">${esc(t.aiMagicDesc)}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary ${c.isRecording ? 'is-playing' : ''}" style="flex:1;" onclick="toggleRec()">
+              ${c.isRecording ? `${esc(t.recStop)} (0:0${c.recSeconds})` : esc(t.recBtn)}
+            </button>
+            <button type="button" class="btn btn-sm btn-ochre" onclick="simulateAiMagic()">
+              ${esc(t.aiSimulateBtn)}
+            </button>
+          </div>
+        </div>
+
+        <!-- Éditeur de la pastille active -->
+        ${activeStep ? `
+          <div class="sketch-card" style="padding:12px 13px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>Pastille n°${c.activeIdx + 1} ${activeStep.aiEnhanced ? '· ✨ Traduit FR/EN/ES/DE' : ''}</strong>
+              ${c.hotspots.length > 1 ? `<button type="button" class="btn btn-sm btn-sand" onclick="deletePin()">Suppr.</button>` : ''}
+            </div>
+            <input type="text" class="sketch-input" style="margin-bottom:8px;" placeholder="Titre court"
+              value="${esc(loc(activeStep.title))}" oninput="updatePinText('title', this.value)" />
+            <textarea class="sketch-textarea" rows="2" placeholder="Consigne en 1 phrase simple..."
+              oninput="updatePinText('text', this.value)">${esc(loc(activeStep.text))}</textarea>
+          </div>
+        ` : ''}
+
+        <button type="button" class="btn btn-sage" style="width:100%; padding:12px;" onclick="publishGuide()">
+          ${esc(t.publishBtn)}
+        </button>
+      `;
+    }
+
+    function pickPreset(scene) {
+      state.creator.imageType = 'preset';
+      state.creator.scene = scene;
+      render();
+    }
+
+    function handleUpload(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        state.creator.imageType = 'upload';
+        state.creator.uploadedUrl = ev.target.result;
+        render();
+      };
+      r.readAsDataURL(f);
+    }
+
+    function addCreatorPin(e) {
+      if (e.target.closest('.hotspot')) return;
+      if (state.creator.hotspots.length >= 6) { showToast('Max 6 pastilles !'); return; }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.max(8, Math.min(92, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+      const y = Math.max(10, Math.min(90, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+      const n = state.creator.hotspots.length + 1;
+      state.creator.hotspots.push({
+        x, y,
+        title: { fr: `Étape ${n}`, en: `Step ${n}`, es: `Paso ${n}`, de: `Schritt ${n}` },
+        text: { fr: '', en: '', es: '', de: '' },
+        audioUrl: null,
+        aiEnhanced: false
+      });
+      state.creator.activeIdx = state.creator.hotspots.length - 1;
+      render();
+    }
+
+    function selectCreatorPin(e, i) {
+      e.stopPropagation();
+      state.creator.activeIdx = i;
+      render();
+    }
+
+    function updatePinText(field, val) {
+      const h = state.creator.hotspots[state.creator.activeIdx];
+      if (!h) return;
+      h[field] = { fr: val, en: val, es: val, de: val };
+    }
+
+    function deletePin() {
+      state.creator.hotspots.splice(state.creator.activeIdx, 1);
+      state.creator.activeIdx = Math.max(0, state.creator.activeIdx - 1);
+      render();
+    }
+
+    function simulateAiMagic() {
+      const h = state.creator.hotspots[state.creator.activeIdx];
+      if (!h) return;
+      if (!state.creator.title) state.creator.title = 'Lave-linge Express';
+      h.title = {
+        fr: 'Lancer le cycle 30°',
+        en: 'Start 30° Express cycle',
+        es: 'Iniciar ciclo Express 30°',
+        de: '30° Express-Zyklus starten'
+      };
+      h.text = {
+        fr: 'Mettez 1 dosette dans le tambour, tournez sur 30° puis appuyez sur le bouton vert.',
+        en: 'Drop 1 pod in the drum, turn dial to 30°, then press the green button.',
+        es: 'Pon 1 cápsula en el tambor, gira a 30° y pulsa el botón verde.',
+        de: '1 Pod in die Trommel legen, auf 30° drehen und den grünen Knopf drücken.'
+      };
+      h.aiEnhanced = true;
+      showToast('✨ IA : Texte nettoyé + traduit en 4 langues !');
+      render();
+    }
+
+    async function toggleRec() {
+      const c = state.creator;
+      if (c.isRecording) {
+        clearInterval(c.recTimer);
+        if (c.mediaRecorder && c.mediaRecorder.state !== 'inactive') c.mediaRecorder.stop();
+        c.isRecording = false;
+        simulateAiMagic();
+        return;
+      }
+      c.isRecording = true;
+      c.recSeconds = 0;
+      render();
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const chunks = [];
+          c.mediaRecorder = new MediaRecorder(stream);
+          c.mediaRecorder.ondataavailable = (ev) => chunks.push(ev.data);
+          c.mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((tr) => tr.stop());
+            const h = c.hotspots[c.activeIdx];
+            if (h) h.audioUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
+          };
+          c.mediaRecorder.start();
+        }
+      } catch (_) {}
+      c.recTimer = setInterval(() => {
+        c.recSeconds++;
+        if (c.recSeconds >= 10) toggleRec();
+        else render();
+      }, 1000);
+    }
+
+    function publishGuide() {
+      const c = state.creator;
+      const titleText = c.title.trim() || 'Mon Nouveau Taptuto';
+      const id = 'g-' + Date.now();
+      const newGuide = {
+        id,
+        spaceId: c.spaceId,
+        category: c.category,
+        format: 'hotspots',
+        slug: slugify(titleText),
+        imageType: c.imageType,
+        scene: c.scene,
+        uploadedUrl: c.uploadedUrl,
+        title: { fr: titleText, en: titleText, es: titleText, de: titleText },
+        steps: c.hotspots.map((h) => ({ ...h }))
+      };
+      state.guides.unshift(newGuide);
+      saveGuides();
+      state.activeSpaceId = c.spaceId;
+      state.activeGuideId = id;
+      state.mode = 'guest';
+      showToast('✦ Taptuto publié !');
+      render();
+      openShareDialog(id);
+    }
+
+    /* =====================================================================
+       MODAL PARTAGE / QR / NFC
+       ===================================================================== */
+    const shareDialog = document.getElementById('share-dialog');
+
+    function openShareDialog(targetId) {
+      const t = UI[state.lang];
+      let title = 'Taptuto';
+      let url = 'taptuto.com/demo';
+      if (targetId.startsWith('space:')) {
+        const sid = targetId.slice(6);
+        const s = DEFAULT_SPACES.find((x) => x.id === sid);
+        if (s) { title = s.name; url = `taptuto.com/h/${s.id}`; }
+      } else {
+        const g = state.guides.find((x) => x.id === targetId);
+        if (g) { title = loc(g.title); url = `taptuto.com/g/${g.slug}`; }
+      }
+
+      const qr = generateQrSvg(url);
+      document.getElementById('share-dialog-body').innerHTML = `
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="width:168px; height:168px; margin:0 auto 10px; padding:10px; background:#FFF; border:2.2px solid var(--ink); border-radius:16px;">${qr}</div>
+          <div style="font-family:monospace; font-size:0.9rem; font-weight:700; margin-bottom:10px;">${esc(url)}</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-sand" onclick="copyText('https://${esc(url)}', '${esc(t.copied)}')">📋 ${esc(t.copyLink)}</button>
+            <a href="https://wa.me/?text=${encodeURIComponent(title + ' — https://' + url)}" target="_blank" rel="noopener" class="btn btn-sm btn-sage">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div id="printable-sticker" class="cutout-sticker" style="margin:14px 0 10px;">
+          <div style="width:72px; height:72px; flex-shrink:0;">${qr}</div>
+          <div>
+            <div style="font-weight:700; font-size:1rem;">${esc(title)}</div>
+            <div class="font-hand" style="font-size:1.1rem; color:var(--ink-soft);">Scanne-moi pour le guide !</div>
+            <div style="font-size:0.78rem; color:var(--terracotta); font-weight:700;">taptuto.com</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--ink-soft); margin:0 0 12px;">📡 ${esc(t.nfcHint)}</p>
+        <button type="button" class="btn btn-ochre" style="width:100%;" onclick="window.print()">${esc(t.printBtn)}</button>
+      `;
+      shareDialog.showModal();
+    }
+
+    function closeShareDialog() {
+      shareDialog.close();
+    }
+
+    /* Fallback light-dismiss pour Safari si closedby non supporté */
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOut = false;
+      shareDialog.addEventListener('pointerdown', (e) => { downOut = outside(e, shareDialog); });
+      shareDialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, shareDialog)) shareDialog.close(); });
+    }
+
+    render();
+  </script>
+</body>
+</html>

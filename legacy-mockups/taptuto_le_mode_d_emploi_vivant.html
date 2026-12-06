@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TAPTUTO — Le Mode d'Emploi Vivant</title>
+
+  <!-- Google Fonts : Patrick Hand (UI & titres) & Caveat (annotations manuscrites) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-desk: #EFE8DA;
+      --cream: #FFFDF7;
+      --ink: #231F20;
+      --ink-soft: #5C5552;
+      --terracotta: #D18666;
+      --sage: #A5BFA3;
+      --dusty-blue: #AFC3D2;
+      --sand: #E5D4BC;
+      --ochre: #E2BA78;
+      --shadow-ink: 3px 3px 0px #231F20;
+      --shadow-ink-sm: 2px 2px 0px #231F20;
+      --radius-sketch: 18px 22px 16px 24px / 22px 16px 24px 18px;
+      --radius-pill: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-desk);
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 17px;
+      line-height: 1.35;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain de papier subtil sur toute la page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Bureau carnet sur desktop */
+    .desk-wrapper {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    /* Stickers décoratifs autour du téléphone sur grand écran */
+    .desk-sticker {
+      display: none;
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 3px 0 rgba(35,31,32,0.18));
+    }
+
+    @media (min-width: 768px) {
+      .desk-wrapper {
+        padding: 26px 16px 36px;
+        background-image: radial-gradient(rgba(35,31,32,0.08) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+      }
+      .desk-sticker {
+        display: block;
+      }
+    }
+
+    /* Cadre mobile principal */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        min-height: 820px;
+        border: 2.5px solid var(--ink);
+        border-radius: 30px 34px 28px 32px / 32px 28px 34px 30px;
+        box-shadow: 7px 7px 0px var(--ink);
+      }
+    }
+
+    /* Typographie manuscrite */
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Styles de base dessinés à la main */
+    .sketch-card {
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-sketch);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .sketch-btn {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .sketch-btn:active {
+      transform: translate(2.5px, 2.5px);
+      box-shadow: 0.5px 0.5px 0px var(--ink);
+    }
+
+    .btn-sage { background: var(--sage); }
+    .btn-terracotta { background: var(--terracotta); color: var(--cream); }
+    .btn-sand { background: var(--sand); }
+    .btn-blue { background: var(--dusty-blue); }
+    .btn-ochre { background: var(--ochre); }
+
+    .sketch-input {
+      width: 100%;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+      padding: 9px 12px;
+      outline: none;
+      box-shadow: inset 1px 1px 0 rgba(35,31,32,0.06);
+    }
+    .sketch-input:focus {
+      background: #FFFFFF;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Effet sticker découpé blanc */
+    .die-cut {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFFFFF, 2px 3px 0 3px rgba(35,31,32,0.16);
+    }
+
+    /* En-tête */
+    .app-header {
+      padding: 14px 16px 10px;
+      border-bottom: 2px dashed rgba(35,31,32,0.22);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(1.5px 2px 0 rgba(35,31,32,0.22));
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      display: block;
+      margin-top: -2px;
+    }
+
+    /* Sélecteur de langue FR / EN / ES */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 3px 5px;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .lang-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.12s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--sand);
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Navigation 3 onglets */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--sand);
+      border: 2.2px solid var(--ink);
+      border-radius: 18px 20px 16px 22px / 20px 16px 22px 18px;
+      padding: 4px;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .nav-tab {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 0.96rem;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 13px 15px 12px 16px / 15px 12px 16px 13px;
+      padding: 6px 4px;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .nav-tab.active {
+      background: var(--cream);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Contenu principal */
+    .app-main {
+      flex: 1;
+      padding: 14px 16px 24px;
+      overflow-y: auto;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeSketch 0.22s ease;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSketch {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sélecteur horizontal de guides (pilules stickers) */
+    .guide-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .guide-pills::-webkit-scrollbar { display: none; }
+
+    .guide-pill {
+      flex-shrink: 0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 0.94rem;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: var(--shadow-ink-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .guide-pill.active {
+      background: var(--ochre);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* Cadre d'illustration interactif */
+    .illus-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--cream);
+      border: 2.3px solid var(--ink);
+      border-radius: 16px 20px 18px 15px / 18px 15px 16px 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-ink);
+      user-select: none;
+    }
+
+    .illus-frame img,
+    .illus-frame svg.scene-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Pastilles stickers numérotées */
+    .hotspot-sticker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 52% 48% 54% 46% / 48% 54% 46% 52%;
+      border: 2.2px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFFFFF, 2px 3px 0 2px rgba(35,31,32,0.28);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hotspot-sticker:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .hotspot-sticker.selected {
+      transform: translate(-50%, -50%) scale(1.22);
+      z-index: 15;
+      box-shadow: 0 0 0 3.5px #FFFFFF, 0 0 0 5.5px var(--ink);
+    }
+
+    .hotspot-sticker.done::after {
+      content: "✓";
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 1.8px solid var(--ink);
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hs-c1 { background: var(--ochre); }
+    .hs-c2 { background: var(--dusty-blue); }
+    .hs-c3 { background: var(--sage); }
+    .hs-c4 { background: var(--terracotta); color: #FFFDF7; }
+    .hs-c5 { background: var(--sand); }
+    .hs-c6 { background: #D8B4C6; }
+
+    /* Carte d'instruction sous l'image */
+    .instruction-card {
+      margin-top: 14px;
+      padding: 14px 15px;
+      position: relative;
+    }
+
+    .step-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-title-text {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .step-desc-text {
+      margin: 7px 0 12px;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    /* Checkbox dessinée à la main */
+    .sketch-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+    .sketch-check-box {
+      width: 22px;
+      height: 22px;
+      border: 2.2px solid var(--ink);
+      border-radius: 6px 8px 5px 7px / 7px 5px 8px 6px;
+      background: var(--cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+    .sketch-check.checked .sketch-check-box {
+      background: var(--sage);
+    }
+
+    /* Onde audio dessinée */
+    .audio-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 16px;
+    }
+    .audio-wave span {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 3px;
+      transition: height 0.15s ease;
+    }
+    .is-playing .audio-wave span {
+      animation: waveInk 0.65s ease-in-out infinite;
+    }
+    .is-playing .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .is-playing .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .is-playing .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+    .is-playing .audio-wave span:nth-child(5) { animation-delay: 0.15s; }
+
+    @keyframes waveInk {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    /* Hub Ají Hostal */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .hub-card {
+      padding: 13px 14px;
+      position: relative;
+    }
+
+    .hub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copied-pop {
+      position: absolute;
+      top: -12px;
+      right: 12px;
+      background: var(--sage);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      box-shadow: 0 0 0 2.5px #fff, 2px 2px 0 2px rgba(35,31,32,0.2);
+      animation: popUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.7) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Presets créateur */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 12px;
+    }
+
+    .preset-chip {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 0.88rem;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px 16px 12px 15px;
+      padding: 5px 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .preset-chip.active {
+      background: var(--ochre);
+    }
+
+    /* Écran Partager & Sticker QR découpé */
+    .qr-bracket-box {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 10px auto 16px;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--ink);
+      border-style: solid;
+      border-width: 0;
+    }
+    .qr-tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; }
+    .qr-tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 10px; }
+    .qr-bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 10px; }
+    .qr-br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 10px; }
+
+    .cutout-sticker {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 3px 4px 0 rgba(35,31,32,0.12);
+    }
+
+    .scissors-badge {
+      position: absolute;
+      top: -13px;
+      left: 16px;
+      background: var(--paper);
+      padding: 0 6px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Footer viral */
+    .viral-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px dashed rgba(35,31,32,0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-subtle {
+      background: none;
+      border: none;
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Toast discret */
+    .toast-sticker {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      box-shadow: 3px 3px 0 rgba(35,31,32,0.25);
+      transition: all 0.22s ease;
+    }
+    .toast-sticker.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Impression propre : n'imprime QUE le sticker QR découpé */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-sticker, #printable-sticker * {
+        visibility: visible !important;
+      }
+      #printable-sticker {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) scale(1.25) !important;
+        box-shadow: none !important;
+        border: 2.5px dashed #231F20 !important;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desk-wrapper">
+
+    <!-- Stickers décoratifs sur le bureau (desktop uniquement) -->
+    <svg class="desk-sticker" style="top: 90px; left: calc(50% - 310px); width: 72px; transform: rotate(-10deg);" viewBox="0 0 80 80">
+      <rect x="10" y="22" width="60" height="42" rx="10" fill="#FFFDF7" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="10" y="22" width="60" height="42" rx="10" fill="#E5D4BC" stroke="#231F20" stroke-width="2.5"/>
+      <rect x="24" y="14" width="20" height="10" rx="4" fill="#D18666" stroke="#231F20" stroke-width="2.2"/>
+      <circle cx="40" cy="43" r="13" fill="#FFFDF7" stroke="#231F20" stroke-width="2.5"/>
+      <circle cx="40" cy="43" r="7" fill="#AFC3D2" stroke="#231F20" stroke-width="2"/>
+      <circle cx="58" cy="31" r="3" fill="#E2BA78" stroke="#231F20" stroke-width="1.8"/>
+    </svg>
+
+    <svg class="desk-sticker" style="bottom: 120px; right: calc(50% - 310px); width: 68px; transform: rotate(9deg);" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="28" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6"/>
+      <circle cx="40" cy="40" r="26" fill="#A5BFA3" stroke="#231F20" stroke-width="2.5"/>
+      <path d="M40 24 v18 M32 34 a8 8 0 0 0 16 0 M40 48 v8 M33 56 h14" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="desk-sticker" style="top: 230px; right: calc(50% - 295px); width: 52px;" viewBox="0 0 60 60">
+      <path d="M30 6 L35 23 L52 28 L35 33 L30 50 L25 33 L8 28 L25 23 Z" fill="#E2BA78" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- =========================================================
+         CADRE PRINCIPAL DE L'APPLICATION TAPTUTO
+         ========================================================= -->
+    <div class="app-shell">
+
+      <!-- En-tête -->
+      <header class="app-header">
+        <div class="header-top">
+          <!-- Logo TAPTUTO + icône main qui tape sur une pastille -->
+          <div class="brand-lockup" onclick="switchTab('guest')">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="18" r="12" fill="#D18666" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="24" cy="18" r="11" fill="#D18666" stroke="#231F20" stroke-width="2.2"/>
+              <path d="M24 3 V6 M37 9 L35 11 M11 9 L13 11" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+              <path d="M21 21 C21 17 26 17 26 21 V29 L31 27 C34 26 36 29 34 33 L30 41 C28 44 21 44 18 41 L14 34 C13 32 15 29 18 31 L21 33 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h1 class="brand-title">TAPTUTO</h1>
+              <span class="brand-sub">taptuto.com</span>
+            </div>
+          </div>
+
+          <!-- Sélecteur de langue FR / EN / ES avec mini drapeaux stickers -->
+          <div class="lang-bar" role="group" aria-label="Langue">
+            <button type="button" class="lang-btn active" id="lang-fr" onclick="setLang('fr')">
+              <svg width="14" height="10" viewBox="0 0 18 12"><rect width="6" height="12" fill="#5A7EA8"/><rect x="6" width="6" height="12" fill="#FFFDF7"/><rect x="12" width="6" height="12" fill="#D16B66"/><rect width="18" height="12" fill="none" stroke="#231F20" stroke-width="1.5" rx="1.5"/></svg>
+              FR
+            </button>
+            <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">
+              <svg width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="12" fill="#5A7EA8"/><path d="M0 0 L18 12 M18 0 L0 12" stroke="#FFFDF7" stroke-width="2.2"/><path d="M9 0 V12 M0 6 H18" stroke="#FFFDF7" stroke-width="3"/><path d="M9 0 V12 M0 6 H18" stroke="#D16B66" stroke-width="1.6"/><rect width="18" height="12" fill="none" stroke="#231F20" stroke-width="1.5" rx="1.5"/></svg>
+              EN
+            </button>
+            <button type="button" class="lang-btn" id="lang-es" onclick="setLang('es')">
+              <svg width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="3" fill="#D16B66"/><rect y="3" width="18" height="6" fill="#E2BA78"/><rect y="9" width="18" height="3" fill="#D16B66"/><rect width="18" height="12" fill="none" stroke="#231F20" stroke-width="1.5" rx="1.5"/></svg>
+              ES
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 onglets dessinés -->
+        <nav class="nav-tabs" aria-label="Navigation principale">
+          <button type="button" class="nav-tab active" id="tab-guest" onclick="switchTab('guest')">
+            <span id="nav-label-guest">Voyageur</span>
+          </button>
+          <button type="button" class="nav-tab" id="tab-create" onclick="switchTab('create')">
+            <span id="nav-label-create">Créer</span>
+          </button>
+          <button type="button" class="nav-tab" id="tab-share" onclick="switchTab('share')">
+            <span id="nav-label-share">Partager</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- =========================================================
+           CONTENU DES 3 VUES
+           ========================================================= -->
+      <main class="app-main">
+
+        <!-- VUE 1 : EXPÉRIENCE VOYAGEUR -->
+        <section id="view-guest" class="view-panel active">
+          <!-- Pilules de sélection de guide -->
+          <div id="guide-pills" class="guide-pills"></div>
+
+          <!-- Contenu du guide actif (Machine à café, Ají Hostal Hub, ou guide personnalisé) -->
+          <div id="guest-content"></div>
+
+          <!-- Footer boucle virale -->
+          <div class="viral-footer">
+            <button type="button" class="sketch-btn btn-sage" style="width: 100%; padding: 11px 16px; font-size: 1.05rem;" onclick="switchTab('create')">
+              <span id="viral-cta-text">Créer mon propre Taptuto</span>
+            </button>
+            <button type="button" class="link-subtle" onclick="switchTab('share')" id="viral-qr-link">
+              Voir le sticker QR de ce guide →
+            </button>
+          </div>
+        </section>
+
+        <!-- VUE 2 : CRÉER UN GUIDE -->
+        <section id="view-create" class="view-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <h2 id="create-heading" style="margin:0; font-size:1.35rem;">Créer un guide</h2>
+            <span class="font-hand" style="font-size:1.15rem; color:var(--ink-soft);" id="create-hint-top">en 30 secondes ✎</span>
+          </div>
+
+          <!-- Titre du guide -->
+          <label for="creator-title" id="label-guide-title" style="display:block; font-size:0.9rem; color:var(--ink-soft); margin-bottom:4px;">Titre du guide</label>
+          <input id="creator-title" type="text" class="sketch-input" placeholder="Ex: La machine à laver" />
+
+          <!-- Choix photo ou preset dessiné -->
+          <div class="preset-row">
+            <label class="preset-chip" style="background: var(--dusty-blue);">
+              <span>📷</span>
+              <span id="btn-upload-label">Ma photo</span>
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)" />
+            </label>
+            <button type="button" class="preset-chip active" id="preset-washer" onclick="selectPreset('washer')">🧺 <span id="preset-washer-lbl">Machine à laver</span></button>
+            <button type="button" class="preset-chip" id="preset-stove" onclick="selectPreset('stove')">🔥 <span id="preset-stove-lbl">Poêle à bois</span></button>
+            <button type="button" class="preset-chip" id="preset-plants" onclick="selectPreset('plants')">🪴 <span id="preset-plants-lbl">Plantes</span></button>
+          </div>
+
+          <!-- Flèche doodle + consigne -->
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <svg width="24" height="18" viewBox="0 0 28 20" fill="none"><path d="M3 4 C10 3, 18 7, 22 15 M16 14 L22 16 L24 10" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="font-hand" style="font-size:1.15rem; color:var(--ink);" id="tap-canvas-prompt">Touche l'image pour poser une pastille</span>
+          </div>
+
+          <!-- Canvas interactif pour poser les pastilles -->
+          <div id="creator-canvas" class="illus-frame" style="cursor:crosshair;" onclick="handleCreatorCanvasClick(event)"></div>
+
+          <!-- Éditeur de la pastille active -->
+          <div id="hotspot-editor-box" class="sketch-card" style="margin-top:14px; padding:13px 14px;"></div>
+
+          <!-- Bouton publier -->
+          <button type="button" class="sketch-btn btn-sage" style="width:100%; margin-top:14px; padding:12px 16px; font-size:1.08rem;" onclick="publishCustomGuide()">
+            <span id="btn-publish-label">Publier & créer le QR !</span>
+          </button>
+        </section>
+
+        <!-- VUE 3 : PRÊT À PARTAGER -->
+        <section id="view-share" class="view-panel">
+          <div style="text-align:center;">
+            <span class="font-hand" style="font-size:1.3rem; color:var(--terracotta);" id="share-eyebrow">Tout est prêt ! ✦</span>
+            <h2 id="share-guide-title" style="margin:2px 0 6px; font-size:1.45rem;">La Machine à Café</h2>
+          </div>
+
+          <!-- Grand QR Code dans des crochets dessinés -->
+          <div class="qr-bracket-box">
+            <span class="qr-corner qr-tl"></span>
+            <span class="qr-corner qr-tr"></span>
+            <span class="qr-corner qr-bl"></span>
+            <span class="qr-corner qr-br"></span>
+            <div id="share-qr-large" style="width:168px; height:168px;"></div>
+          </div>
+
+          <!-- Pilule URL copiable -->
+          <div class="sketch-card" style="padding:8px 10px 8px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+            <span id="share-url-text" style="font-size:0.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">taptuto.com/la-machine-a-cafe</span>
+            <button type="button" class="sketch-btn btn-sand" style="padding:5px 11px; font-size:0.88rem; flex-shrink:0;" onclick="copyShareUrl()" id="btn-copy-url">Copier</button>
+          </div>
+
+          <!-- Gros bouton Partager par lien ou WhatsApp -->
+          <button type="button" class="sketch-btn btn-sage" style="width:100%; padding:12px 16px; font-size:1.05rem;" onclick="shareGuideAction()">
+            <span id="btn-share-whatsapp">Partager par lien ou WhatsApp</span>
+          </button>
+
+          <!-- Sticker QR découpé imprimable -->
+          <div id="printable-sticker" class="cutout-sticker">
+            <span class="scissors-badge">✂ <span id="cutout-label">QR Découpée</span></span>
+            <div id="share-qr-mini" style="width:76px; height:76px; flex-shrink:0;"></div>
+            <div style="flex:1; min-width:0;">
+              <div id="sticker-guide-title" style="font-size:1.1rem; font-weight:700; line-height:1.15;">La Machine à Café</div>
+              <div class="font-hand" style="font-size:1.05rem; color:var(--ink-soft);" id="sticker-scan-hint">Scanne-moi pour le guide !</div>
+              <div style="font-size:0.82rem; color:var(--terracotta); margin-top:2px;">taptuto.com</div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:12px;">
+            <button type="button" class="sketch-btn btn-cream" style="padding:7px 14px; font-size:0.92rem;" onclick="window.print()" id="btn-print-sticker">
+              🖨️ Imprimer le sticker QR
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast de notification -->
+  <div id="toast" class="toast-sticker" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       LOGIQUE VANILLA JS (ZÉRO DÉPENDANCE EXTERNE)
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. ILLUSTRATIONS SVG FAÇON CARNET DESSINÉ & AQUARELLE DOUCE
+       --------------------------------------------------------- */
+    const SCENES = {
+      coffee: `
+        <svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mur pastel bleu poussiéreux + comptoir bois sable -->
+          <rect width="400" height="215" fill="#E9EFF3"/>
+          <path d="M0 215 Q200 211 400 215 L400 300 L0 300 Z" fill="#E5D4BC"/>
+          <path d="M0 215 Q200 212 400 215" fill="none" stroke="#231F20" stroke-width="2.5"/>
+          <!-- Petite boîte à dosettes / pot à droite -->
+          <rect x="282" y="138" width="56" height="84" rx="10" fill="#A5BFA3" stroke="#231F20" stroke-width="2.4"/>
+          <rect x="278" y="128" width="64" height="14" rx="5" fill="#E5D4BC" stroke="#231F20" stroke-width="2.2"/>
+          <path d="M296 172 H324 M298 182 H320" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+          <!-- Corps de la machine à café -->
+          <path d="M126 52 Q195 45 256 52 L254 226 Q190 232 128 226 Z" fill="#D7D2C9" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Réservoir d'eau à gauche -->
+          <path d="M104 72 H128 V192 H104 Q98 132 104 72 Z" fill="#AFC3D2" stroke="#231F20" stroke-width="2.3"/>
+          <path d="M104 112 Q116 108 128 112" fill="none" stroke="#FFFDF7" stroke-width="2.2"/>
+          <!-- Tête de machine -->
+          <path d="M128 52 H254 V104 Q190 109 128 104 Z" fill="#8C8680" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Bouton Power terracotta -->
+          <circle cx="152" cy="78" r="9" fill="#D18666" stroke="#231F20" stroke-width="2.2"/>
+          <!-- Niche & Buse -->
+          <rect x="148" y="114" width="88" height="92" rx="8" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2"/>
+          <rect x="180" y="104" width="24" height="16" rx="4" fill="#5C5552" stroke="#231F20" stroke-width="2.2"/>
+          <!-- Filet de café -->
+          <path d="M192 120 V156" stroke="#6E473B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+          <!-- Tasse dessinée -->
+          <path d="M168 156 H216 L210 198 Q192 204 174 198 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M215 164 C230 164, 230 186, 212 186" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Vapeur légère -->
+          <path d="M180 144 Q176 136 182 130 M202 142 Q206 134 200 128" fill="none" stroke="#5C5552" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Petites flèches doodle -->
+          <path d="M90 102 Q105 90 124 85" fill="none" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M266 76 Q256 76 246 80" fill="none" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+
+      washer: `
+        <svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="245" fill="#F2ECE1"/>
+          <rect y="245" width="400" height="55" fill="#E5D4BC"/>
+          <line x1="0" y1="245" x2="400" y2="245" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Corps machine à laver -->
+          <rect x="96" y="34" width="208" height="222" rx="16" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/>
+          <line x1="96" y1="86" x2="304" y2="86" stroke="#231F20" stroke-width="2.2"/>
+          <!-- Bac lessive -->
+          <rect x="114" y="48" width="58" height="24" rx="6" fill="#E5D4BC" stroke="#231F20" stroke-width="2.2"/>
+          <!-- Molette programmes -->
+          <circle cx="210" cy="60" r="14" fill="#E2BA78" stroke="#231F20" stroke-width="2.2"/>
+          <line x1="210" y1="60" x2="218" y2="52" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Bouton start -->
+          <circle cx="268" cy="60" r="9" fill="#A5BFA3" stroke="#231F20" stroke-width="2.2"/>
+          <!-- Hublot -->
+          <circle cx="200" cy="170" r="62" fill="#D7D2C9" stroke="#231F20" stroke-width="2.6"/>
+          <circle cx="200" cy="170" r="46" fill="#AFC3D2" stroke="#231F20" stroke-width="2.4"/>
+          <path d="M162 178 Q182 162 200 178 T238 178" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="182" cy="154" r="6" fill="#FFFDF7" opacity="0.75"/>
+          <circle cx="216" cy="186" r="8" fill="#FFFDF7" opacity="0.75"/>
+        </svg>`,
+
+      stove: `
+        <svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="238" fill="#F4EDE2"/>
+          <rect y="238" width="400" height="62" fill="#E5D4BC"/>
+          <line x1="0" y1="238" x2="400" y2="238" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Conduit -->
+          <rect x="178" y="0" width="44" height="58" fill="#5C5552" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Corps du poêle -->
+          <rect x="116" y="54" width="168" height="194" rx="18" fill="#46413F" stroke="#231F20" stroke-width="2.6"/>
+          <!-- Vitre & Flamme -->
+          <rect x="142" y="78" width="116" height="96" rx="10" fill="#231F20" stroke="#231F20" stroke-width="2"/>
+          <path d="M174 166 C166 134, 194 114, 200 94 C214 118, 232 134, 224 166 Z" fill="#D18666" stroke="#231F20" stroke-width="2"/>
+          <path d="M188 166 C185 148, 196 136, 200 124 C208 138, 214 148, 212 166 Z" fill="#E2BA78"/>
+          <!-- Tirette d'air -->
+          <rect x="158" y="200" width="84" height="14" rx="7" fill="#D7D2C9" stroke="#231F20" stroke-width="2"/>
+          <circle cx="222" cy="207" r="10" fill="#A5BFA3" stroke="#231F20" stroke-width="2.2"/>
+        </svg>`,
+
+      plants: `
+        <svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="232" fill="#F0F3EC"/>
+          <rect y="232" width="400" height="68" fill="#E5D4BC"/>
+          <line x1="0" y1="232" x2="400" y2="232" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Grand pot terracotta -->
+          <path d="M148 166 H252 L238 242 H162 Z" fill="#D18666" stroke="#231F20" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="140" y="152" width="120" height="18" rx="6" fill="#E2BA78" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Feuilles vert sauge -->
+          <path d="M200 152 C164 116, 134 94, 152 64 C174 52, 194 94, 200 152 Z" fill="#A5BFA3" stroke="#231F20" stroke-width="2.4"/>
+          <path d="M200 152 C236 114, 266 92, 248 62 C226 52, 206 94, 200 152 Z" fill="#A5BFA3" stroke="#231F20" stroke-width="2.4"/>
+          <path d="M200 152 C192 104, 186 64, 204 42 C222 64, 212 106, 200 152 Z" fill="#89A886" stroke="#231F20" stroke-width="2.4"/>
+          <!-- Petit arrosoir à droite -->
+          <rect x="284" y="188" width="54" height="48" rx="8" fill="#AFC3D2" stroke="#231F20" stroke-width="2.3"/>
+          <path d="M284 218 L254 190" stroke="#231F20" stroke-width="5" stroke-linecap="round"/>
+          <path d="M338 198 C354 198, 354 226, 338 226" fill="none" stroke="#231F20" stroke-width="2.4"/>
+        </svg>`,
+    };
+
+    /* ---------------------------------------------------------
+       2. TRADUCTIONS FR / EN / ES
+       --------------------------------------------------------- */
+    const I18N = {
+      fr: {
+        navGuest: 'Voyageur',
+        navCreate: 'Créer',
+        navShare: 'Partager',
+        viralCta: 'Créer mon propre Taptuto',
+        viralQrLink: 'Voir le sticker QR de ce guide →',
+        listenBtn: 'Écouter (10s)',
+        playingBtn: 'Lecture...',
+        stepDone: 'Étape faite',
+        tapHotspotHint: 'Touche une pastille numérotée',
+        copied: 'Copié !',
+        linkCopied: 'Lien copié !',
+        copy: 'Copier',
+        openWhatsapp: 'Écrire',
+        expandLaundry: 'Voir le guide',
+        collapseLaundry: 'Fermer',
+        createHeading: 'Créer un guide',
+        createHintTop: 'en 30 secondes ✎',
+        labelGuideTitle: 'Titre du guide',
+        placeholderTitle: 'Ex: La machine à laver',
+        btnUpload: 'Ma photo',
+        presetWasher: 'Machine à laver',
+        presetStove: 'Poêle à bois',
+        presetPlants: 'Plantes',
+        tapCanvasPrompt: "Touche l'image pour poser une pastille",
+        noHotspotYet: "Clique n'importe où sur l'image ci-dessus pour ajouter ta pastille n°1 !",
+        hotspotNum: 'Pastille n°',
+        deleteHotspot: 'Supprimer',
+        stepTitlePh: 'Titre court (ex: Allumer ici)',
+        stepTextPh: 'Consigne en 1 phrase simple...',
+        recVoiceBtn: 'Enregistrer 10s de voix 🎙️',
+        recStopBtn: 'Arrêter',
+        recReady: 'Note vocale prête !',
+        replayBtn: 'Réécouter',
+        btnPublish: 'Publier & créer le QR !',
+        shareEyebrow: 'Tout est prêt ! ✦',
+        btnShareWhatsapp: 'Partager par lien ou WhatsApp',
+        cutoutLabel: 'QR Découpée',
+        stickerScanHint: 'Scanne-moi pour le guide !',
+        btnPrintSticker: '🖨️ Imprimer le sticker QR',
+        guidePublished: 'Guide publié ! Voici ton QR code ✦',
+        needHotspot: 'Pose au moins une pastille sur ton image !',
+        coffeeTitle: 'La Machine à Café',
+        coffeeSteps: [
+          { x: 38, y: 26, title: '1. Allumer & Préchauffer', text: 'Appuyer sur le bouton et attendre 10 secondes.' },
+          { x: 29, y: 45, title: '2. Vérifier le réservoir', text: "Remplir d'eau froide fraîche jusqu'au trait blanc." },
+          { x: 77, y: 58, title: '3. Choisir sa dosette', text: 'Prendre une capsule dans le pot vert et lancer le café.' },
+        ],
+        hubTitle: 'Ají Hostal',
+        hubSubtitle: 'Carnet pratique de la maison',
+        wifiLabel: 'Wi-Fi de l’hostal',
+        laundryTitle: 'La Laverie',
+        laundrySub: 'Se entrega en 24h',
+        laundrySteps: [
+          { x: 36, y: 20, title: '1. Déposer le sac', text: 'Dépose ton sac de linge à la réception avant 10h.' },
+          { x: 50, y: 57, title: '2. Récupérer le lendemain', text: 'Linge propre, sec et plié prêt en 24h chrono !' },
+        ],
+        whatsappTitle: 'WhatsApp Accueil',
+        piscoTitle: 'Pisco Night',
+        piscoSub: '20:00 — Every night au patio',
+      },
+
+      en: {
+        navGuest: 'Guest',
+        navCreate: 'Create',
+        navShare: 'Share',
+        viralCta: 'Create my own Taptuto',
+        viralQrLink: 'View QR sticker for this guide →',
+        listenBtn: 'Listen (10s)',
+        playingBtn: 'Playing...',
+        stepDone: 'Step done',
+        tapHotspotHint: 'Tap a numbered sticker',
+        copied: 'Copied!',
+        linkCopied: 'Link copied!',
+        copy: 'Copy',
+        openWhatsapp: 'Chat',
+        expandLaundry: 'Open guide',
+        collapseLaundry: 'Close',
+        createHeading: 'Create a guide',
+        createHintTop: 'in 30 seconds ✎',
+        labelGuideTitle: 'Guide title',
+        placeholderTitle: 'e.g. The Washing Machine',
+        btnUpload: 'My photo',
+        presetWasher: 'Washing machine',
+        presetStove: 'Wood stove',
+        presetPlants: 'Plants',
+        tapCanvasPrompt: 'Tap the image to drop a sticker',
+        noHotspotYet: 'Tap anywhere on the image above to drop sticker #1!',
+        hotspotNum: 'Sticker #',
+        deleteHotspot: 'Delete',
+        stepTitlePh: 'Short title (e.g. Press here)',
+        stepTextPh: 'One clear sentence...',
+        recVoiceBtn: 'Record 10s voice note 🎙️',
+        recStopBtn: 'Stop',
+        recReady: 'Voice note ready!',
+        replayBtn: 'Replay',
+        btnPublish: 'Publish & create QR!',
+        shareEyebrow: 'Ready to share! ✦',
+        btnShareWhatsapp: 'Share via link or WhatsApp',
+        cutoutLabel: 'Cut-out QR',
+        stickerScanHint: 'Scan me for the guide!',
+        btnPrintSticker: '🖨️ Print QR sticker',
+        guidePublished: 'Guide published! Here is your QR ✦',
+        needHotspot: 'Drop at least one sticker on your image!',
+        coffeeTitle: 'The Coffee Machine',
+        coffeeSteps: [
+          { x: 38, y: 26, title: '1. Power on & Preheat', text: 'Press the button and wait 10 seconds.' },
+          { x: 29, y: 45, title: '2. Check water tank', text: 'Fill with fresh cold water up to the white line.' },
+          { x: 77, y: 58, title: '3. Pick a pod', text: 'Grab a capsule from the sage jar and brew.' },
+        ],
+        hubTitle: 'Ají Hostal',
+        hubSubtitle: 'Cozy house sketchbook',
+        wifiLabel: 'Hostal Wi-Fi',
+        laundryTitle: 'Laundry Service',
+        laundrySub: 'Ready within 24h',
+        laundrySteps: [
+          { x: 36, y: 20, title: '1. Drop off bag', text: 'Leave your laundry bag at reception before 10 AM.' },
+          { x: 50, y: 57, title: '2. Pick up next day', text: 'Clean, dry, and folded within 24 hours!' },
+        ],
+        whatsappTitle: 'Front Desk WhatsApp',
+        piscoTitle: 'Pisco Night',
+        piscoSub: '20:00 — Every night on the patio',
+      },
+
+      es: {
+        navGuest: 'Viajero',
+        navCreate: 'Crear',
+        navShare: 'Compartir',
+        viralCta: 'Crear mi propio Taptuto',
+        viralQrLink: 'Ver el sticker QR de esta guía →',
+        listenBtn: 'Escuchar (10s)',
+        playingBtn: 'Escuchando...',
+        stepDone: 'Paso listo',
+        tapHotspotHint: 'Toca una pastilla numerada',
+        copied: '¡Copiado!',
+        linkCopied: '¡Enlace copiado!',
+        copy: 'Copiar',
+        openWhatsapp: 'Chatear',
+        expandLaundry: 'Ver guía',
+        collapseLaundry: 'Cerrar',
+        createHeading: 'Crear una guía',
+        createHintTop: 'en 30 segundos ✎',
+        labelGuideTitle: 'Título de la guía',
+        placeholderTitle: 'Ej: La lavadora',
+        btnUpload: 'Mi foto',
+        presetWasher: 'Lavadora',
+        presetStove: 'Estufa a leña',
+        presetPlants: 'Plantas',
+        tapCanvasPrompt: 'Toca la imagen para poner una pastilla',
+        noHotspotYet: '¡Toca en cualquier parte de la imagen para poner la pastilla n°1!',
+        hotspotNum: 'Pastilla n°',
+        deleteHotspot: 'Borrar',
+        stepTitlePh: 'Título corto (ej: Encender aquí)',
+        stepTextPh: 'Instrucción en una frase simple...',
+        recVoiceBtn: 'Grabar 10s de voz 🎙️',
+        recStopBtn: 'Detener',
+        recReady: '¡Nota de voz lista!',
+        replayBtn: 'Escuchar',
+        btnPublish: '¡Publicar y crear QR!',
+        shareEyebrow: '¡Listo para compartir! ✦',
+        btnShareWhatsapp: 'Compartir por enlace o WhatsApp',
+        cutoutLabel: 'QR Recortable',
+        stickerScanHint: '¡Escanéame para la guía!',
+        btnPrintSticker: '🖨️ Imprimir sticker QR',
+        guidePublished: '¡Guía publicada! Aquí tienes tu QR ✦',
+        needHotspot: '¡Pon al menos una pastilla en tu imagen!',
+        coffeeTitle: 'La Cafetera',
+        coffeeSteps: [
+          { x: 38, y: 26, title: '1. Encender y precalentar', text: 'Presionar el botón y esperar 10 segundos.' },
+          { x: 29, y: 45, title: '2. Revisar el agua', text: 'Llenar con agua fría fresca hasta la línea blanca.' },
+          { x: 77, y: 58, title: '3. Elegir cápsula', text: 'Toma una cápsula del frasco verde y prepara tu café.' },
+        ],
+        hubTitle: 'Ají Hostal',
+        hubSubtitle: 'Libreta práctica de la casa',
+        wifiLabel: 'Wi-Fi del hostal',
+        laundryTitle: 'La Lavandería',
+        laundrySub: 'Se entrega en 24h',
+        laundrySteps: [
+          { x: 36, y: 20, title: '1. Dejar la bolsa', text: 'Deja tu bolsa de ropa en recepción antes de las 10h.' },
+          { x: 50, y: 57, title: '2. Retirar al día siguiente', text: '¡Ropa limpia, seca y doblada en 24 horas!' },
+        ],
+        whatsappTitle: 'WhatsApp Recepción',
+        piscoTitle: 'Pisco Night',
+        piscoSub: '20:00 — Todas las noches en el patio',
+      },
+    };
+
+    /* ---------------------------------------------------------
+       3. ÉTAT DE L'APPLICATION
+       --------------------------------------------------------- */
+    const state = {
+      lang: 'fr',
+      tab: 'guest', // 'guest' | 'create' | 'share'
+      activeGuideId: 'coffee', // 'coffee' | 'aji-hub' | custom id
+      selectedStepIdx: 0,
+      checkedSteps: {}, // { 'coffee-0': true }
+      hubLaundryOpen: false,
+      hubLaundryStepIdx: 0,
+      customGuides: [],
+      playingAudio: false,
+      playTimer: null,
+      activeAudioEl: null,
+
+      // État du Créateur
+      creator: {
+        imageType: 'preset', // 'preset' | 'upload'
+        presetKey: 'washer',
+        uploadedUrl: null,
+        hotspots: [
+          { x: 52, y: 20, title: '1. Choisir le programme', text: 'Tourner la molette sur 30° Express.', audioUrl: null, hasVoice: false },
+        ],
+        activeIdx: 0,
+        isRecording: false,
+        recSeconds: 0,
+        recTimer: null,
+        mediaRecorder: null,
+      },
+    };
+
+    /* ---------------------------------------------------------
+       4. UTILITAIRES (TOAST, COPIE, SLUG, QR CODE SVG)
+       --------------------------------------------------------- */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (_) {}
+      if (msg) showToast(msg);
+    }
+
+    function slugify(str) {
+      return (str || 'mon-guide')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'mon-guide';
+    }
+
+    function generateQrSvg(seed) {
+      const size = 21;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      let out = '';
+      const finder = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" rx="1.2" fill="#231F20"/>
+        <rect x="${x + 1}" y="${y + 1}" width="5" height="5" rx="0.6" fill="#FFFDF7"/>
+        <rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.4" fill="#231F20"/>
+      `;
+      out += finder(0, 0) + finder(size - 7, 0) + finder(0, size - 7);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const v = Math.abs((r * 31 + c * 17 + h) ^ (r * c * 13));
+          if (v % 11 < 5) {
+            out += `<rect x="${c}" y="${r}" width="0.92" height="0.92" rx="0.2" fill="#231F20"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    /* ---------------------------------------------------------
+       5. LECTURE AUDIO (WEB SPEECH API + FALLBACK VISUEL)
+       --------------------------------------------------------- */
+    function stopAudio() {
+      clearTimeout(state.playTimer);
+      state.playTimer = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (state.activeAudioEl) {
+        state.activeAudioEl.pause();
+        state.activeAudioEl = null;
+      }
+      state.playingAudio = false;
+      document.querySelectorAll('.voice-play-btn').forEach((btn) => {
+        btn.classList.remove('is-playing');
+        const lbl = btn.querySelector('.voice-btn-lbl');
+        if (lbl) lbl.textContent = I18N[state.lang].listenBtn;
+      });
+    }
+
+    function playStepAudio(text, audioUrl, btnEl) {
+      if (state.playingAudio) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      state.playingAudio = true;
+      if (btnEl) {
+        btnEl.classList.add('is-playing');
+        const lbl = btnEl.querySelector('.voice-btn-lbl');
+        if (lbl) lbl.textContent = I18N[state.lang].playingBtn;
+      }
+
+      if (audioUrl) {
+        const audio = new Audio(audioUrl);
+        state.activeAudioEl = audio;
+        audio.onended = () => stopAudio();
+        audio.play().catch(() => {
+          state.playTimer = setTimeout(stopAudio, 4000);
+        });
+        return;
+      }
+
+      if ('speechSynthesis' in window && text) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = state.lang === 'fr' ? 'fr-FR' : state.lang === 'es' ? 'es-ES' : 'en-US';
+          u.rate = 1.0;
+          u.onend = () => stopAudio();
+          u.onerror = () => stopAudio();
+          window.speechSynthesis.speak(u);
+          state.playTimer = setTimeout(stopAudio, 8500);
+          return;
+        } catch (_) {}
+      }
+
+      // Fallback visuel silencieux
+      state.playTimer = setTimeout(stopAudio, 4000);
+    }
+
+    /* ---------------------------------------------------------
+       6. RENDU VUE 1 : EXPÉRIENCE VOYAGEUR
+       --------------------------------------------------------- */
+    function getActiveGuideMeta() {
+      const t = I18N[state.lang];
+      if (state.activeGuideId === 'coffee') {
+        return { id: 'coffee', title: t.coffeeTitle, slug: 'la-machine-a-cafe', type: 'guide', scene: 'coffee', steps: t.coffeeSteps };
+      }
+      if (state.activeGuideId === 'aji-hub') {
+        return { id: 'aji-hub', title: t.hubTitle, slug: 'aji-hostal', type: 'hub' };
+      }
+      const custom = state.customGuides.find((g) => g.id === state.activeGuideId);
+      if (custom) return custom;
+      return { id: 'coffee', title: t.coffeeTitle, slug: 'la-machine-a-cafe', type: 'guide', scene: 'coffee', steps: t.coffeeSteps };
+    }
+
+    function renderGuestView() {
+      stopAudio();
+      const t = I18N[state.lang];
+
+      // Pilules de guides
+      const pillsEl = document.getElementById('guide-pills');
+      const guidesList = [
+        { id: 'coffee', label: `☕ ${t.coffeeTitle}` },
+        { id: 'aji-hub', label: `🌶️ ${t.hubTitle}` },
+        ...state.customGuides.map((g) => ({ id: g.id, label: `✦ ${g.title}` })),
+      ];
+
+      pillsEl.innerHTML = guidesList
+        .map(
+          (g) => `
+          <button type="button" class="guide-pill ${state.activeGuideId === g.id ? 'active' : ''}" onclick="selectGuide('${g.id}')">
+            ${g.label}
+          </button>
+        `
+        )
+        .join('');
+
+      const container = document.getElementById('guest-content');
+      const active = getActiveGuideMeta();
+
+      if (active.type === 'hub') {
+        renderHostalHub(container, t);
+      } else {
+        renderInteractiveGuide(container, active, t);
+      }
+    }
+
+    function renderInteractiveGuide(container, guide, t) {
+      const steps = guide.steps || [];
+      if (state.selectedStepIdx >= steps.length) state.selectedStepIdx = 0;
+      const step = steps[state.selectedStepIdx] || steps[0];
+      const stepKey = `${guide.id}-${state.selectedStepIdx}`;
+      const isChecked = !!state.checkedSteps[stepKey];
+
+      const bgHtml =
+        guide.imageType === 'upload' && guide.uploadedUrl
+          ? `<img src="${guide.uploadedUrl}" alt="${guide.title}" />`
+          : SCENES[guide.scene || 'coffee'];
+
+      const hotspotsHtml = steps
+        .map((s, idx) => {
+          const done = !!state.checkedSteps[`${guide.id}-${idx}`];
+          const sel = idx === state.selectedStepIdx;
+          return `
+            <button
+              type="button"
+              class="hotspot-sticker hs-c${(idx % 6) + 1} ${sel ? 'selected' : ''} ${done ? 'done' : ''}"
+              style="left:${s.x}%; top:${s.y}%;"
+              onclick="selectGuestStep(${idx})"
+              aria-label="Étape ${idx + 1}">
+              ${idx + 1}
+            </button>
+          `;
+        })
+        .join('');
+
+      const safeText = (step ? `${step.title}. ${step.text}` : '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+      container.innerHTML = `
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;">
+          <h2 style="margin:0; font-size:1.4rem;">${guide.title}</h2>
+          <span class="font-hand" style="font-size:1.1rem; color:var(--ink-soft);">${t.tapHotspotHint} ⤵</span>
+        </div>
+
+        <div class="illus-frame">
+          ${bgHtml}
+          ${hotspotsHtml}
+        </div>
+
+        ${
+          step
+            ? `
+          <div class="sketch-card instruction-card">
+            <div class="step-header-row">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <span class="step-badge-inline hs-c${(state.selectedStepIdx % 6) + 1}">${state.selectedStepIdx + 1}</span>
+                <h3 class="step-title-text">${step.title}</h3>
+              </div>
+            </div>
+            <p class="step-desc-text">${step.text}</p>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="sketch-btn btn-terracotta voice-play-btn" style="padding:7px 14px; font-size:0.95rem;" onclick="playStepAudio('${safeText}', ${step.audioUrl ? `'${step.audioUrl}'` : 'null'}, this)">
+                <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="voice-btn-lbl">${t.listenBtn}</span>
+              </button>
+
+              <label class="sketch-check ${isChecked ? 'checked' : ''}" onclick="toggleStepCheck('${stepKey}')">
+                <span class="sketch-check-box">${isChecked ? '✓' : ''}</span>
+                <span>${t.stepDone}</span>
+              </label>
+            </div>
+          </div>
+        `
+            : ''
+        }
+      `;
+    }
+
+    function renderHostalHub(container, t) {
+      const lStep = t.laundrySteps[state.hubLaundryStepIdx] || t.laundrySteps[0];
+      const safeLaundryVoice = `${lStep.title}. ${lStep.text}`.replace(/'/g, "\\'");
+
+      container.innerHTML = `
+        <div style="margin-bottom:10px;">
+          <h2 style="margin:0; font-size:1.45rem;">🌶️ ${t.hubTitle}</h2>
+          <span class="font-hand" style="font-size:1.15rem; color:var(--ink-soft);">${t.hubSubtitle}</span>
+        </div>
+
+        <div class="hub-grid">
+          <!-- Carte Wi-Fi -->
+          <div class="sketch-card hub-card" style="background:var(--dusty-blue);" id="wifi-hub-card">
+            <div class="hub-row">
+              <div>
+                <div style="font-size:0.85rem; color:var(--ink);">📶 ${t.wifiLabel}</div>
+                <div style="font-size:1.25rem; font-weight:700; letter-spacing:0.03em;">nx863aji</div>
+              </div>
+              <button type="button" class="sketch-btn" style="padding:6px 13px; font-size:0.92rem;" onclick="copyWifiHub()">
+                ${t.copy}
+              </button>
+            </div>
+          </div>
+
+          <!-- Carte La Laverie (mini-guide dépliable) -->
+          <div class="sketch-card hub-card">
+            <div class="hub-row">
+              <div>
+                <div style="font-size:1.15rem; font-weight:700;">🧺 ${t.laundryTitle}</div>
+                <div class="font-hand" style="font-size:1.1rem; color:var(--ink-soft);">${t.laundrySub}</div>
+              </div>
+              <button type="button" class="sketch-btn btn-sand" style="padding:6px 12px; font-size:0.9rem;" onclick="toggleHubLaundry()">
+                ${state.hubLaundryOpen ? t.collapseLaundry : t.expandLaundry}
+              </button>
+            </div>
+
+            ${
+              state.hubLaundryOpen
+                ? `
+              <div style="margin-top:12px;">
+                <div class="illus-frame">
+                  ${SCENES.washer}
+                  ${t.laundrySteps
+                    .map(
+                      (s, idx) => `
+                    <button type="button" class="hotspot-sticker hs-c${idx + 1} ${state.hubLaundryStepIdx === idx ? 'selected' : ''}" style="left:${s.x}%; top:${s.y}%;" onclick="selectHubLaundryStep(${idx})">${idx + 1}</button>
+                  `
+                    )
+                    .join('')}
+                </div>
+                <div style="margin-top:10px; padding:10px 12px; background:var(--paper); border:1.8px solid var(--ink); border-radius:14px;">
+                  <div style="font-weight:700;">${lStep.title}</div>
+                  <div style="font-size:0.95rem; color:var(--ink-soft); margin:3px 0 8px;">${lStep.text}</div>
+                  <button type="button" class="sketch-btn btn-terracotta voice-play-btn" style="padding:5px 12px; font-size:0.88rem;" onclick="playStepAudio('${safeLaundryVoice}', null, this)">
+                    <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                    <span class="voice-btn-lbl">${t.listenBtn}</span>
+                  </button>
+                </div>
+              </div>
+            `
+                : ''
+            }
+          </div>
+
+          <!-- Carte WhatsApp Accueil -->
+          <div class="sketch-card hub-card" style="background:var(--sage);">
+            <div class="hub-row">
+              <div>
+                <div style="font-size:1.1rem; font-weight:700;">💬 ${t.whatsappTitle}</div>
+                <div style="font-size:0.95rem;">+56 997730674</div>
+              </div>
+              <a href="https://wa.me/56997730674" target="_blank" rel="noopener" class="sketch-btn" style="text-decoration:none; padding:6px 13px; font-size:0.92rem;">
+                ${t.openWhatsapp} ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte Pisco Night -->
+          <div class="sketch-card hub-card" style="background:var(--ochre);">
+            <div class="hub-row">
+              <div>
+                <div style="font-size:1.15rem; font-weight:700;">${t.piscoTitle}</div>
+                <div class="font-hand" style="font-size:1.15rem;">${t.piscoSub}</div>
+              </div>
+              <!-- Petit verre dessiné -->
+              <svg width="38" height="40" viewBox="0 0 40 44" aria-hidden="true">
+                <path d="M9 10 H31 L26 26 Q20 30 14 26 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M12 16 H28 L25 25 Q20 28 15 25 Z" fill="#D18666"/>
+                <path d="M20 28 V38 M13 38 H27" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="29" cy="10" r="4" fill="#A5BFA3" stroke="#231F20" stroke-width="1.8"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGuide(id) {
+      state.activeGuideId = id;
+      state.selectedStepIdx = 0;
+      renderGuestView();
+    }
+
+    function selectGuestStep(idx) {
+      state.selectedStepIdx = idx;
+      renderGuestView();
+    }
+
+    function toggleStepCheck(key) {
+      state.checkedSteps[key] = !state.checkedSteps[key];
+      renderGuestView();
+    }
+
+    function copyWifiHub() {
+      copyToClipboard('nx863aji');
+      const card = document.getElementById('wifi-hub-card');
+      if (!card) return;
+      const old = card.querySelector('.copied-pop');
+      if (old) old.remove();
+      const pop = document.createElement('span');
+      pop.className = 'copied-pop';
+      pop.textContent = I18N[state.lang].copied;
+      card.appendChild(pop);
+      setTimeout(() => pop.remove(), 1700);
+    }
+
+    function toggleHubLaundry() {
+      state.hubLaundryOpen = !state.hubLaundryOpen;
+      renderGuestView();
+    }
+
+    function selectHubLaundryStep(idx) {
+      state.hubLaundryStepIdx = idx;
+      renderGuestView();
+    }
+
+    /* ---------------------------------------------------------
+       7. RENDU VUE 2 : CRÉER UN GUIDE
+       --------------------------------------------------------- */
+    function renderCreatorView() {
+      const t = I18N[state.lang];
+      const c = state.creator;
+
+      // Presets actifs
+      ['washer', 'stove', 'plants'].forEach((k) => {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.toggle('active', c.imageType === 'preset' && c.presetKey === k);
+      });
+
+      // Canvas interactif
+      const canvas = document.getElementById('creator-canvas');
+      const bg =
+        c.imageType === 'upload' && c.uploadedUrl
+          ? `<img src="${c.uploadedUrl}" alt="Photo" style="pointer-events:none;" />`
+          : `<div style="width:100%; height:100%; pointer-events:none;">${SCENES[c.presetKey]}</div>`;
+
+      const pins = c.hotspots
+        .map(
+          (h, idx) => `
+          <button
+            type="button"
+            class="hotspot-sticker hs-c${(idx % 6) + 1} ${idx === c.activeIdx ? 'selected' : ''}"
+            style="left:${h.x}%; top:${h.y}%;"
+            onclick="selectCreatorHotspot(event, ${idx})">
+            ${idx + 1}
+          </button>
+        `
+        )
+        .join('');
+
+      canvas.innerHTML = bg + pins;
+
+      // Éditeur de la pastille active
+      const box = document.getElementById('hotspot-editor-box');
+      if (c.hotspots.length === 0) {
+        box.innerHTML = `<p class="font-hand" style="margin:0; font-size:1.15rem; text-align:center; color:var(--ink-soft);">${t.noHotspotYet}</p>`;
+        return;
+      }
+
+      const h = c.hotspots[c.activeIdx] || c.hotspots[0];
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="step-badge-inline hs-c${(c.activeIdx % 6) + 1}">${c.activeIdx + 1}</span>
+            <strong>${t.hotspotNum}${c.activeIdx + 1}</strong>
+          </div>
+          <button type="button" class="link-subtle" style="font-size:1rem; color:var(--terracotta);" onclick="deleteCreatorHotspot()">${t.deleteHotspot}</button>
+        </div>
+
+        <input type="text" class="sketch-input" style="margin-bottom:8px;" value="${h.title.replace(/"/g, '&quot;')}" placeholder="${t.stepTitlePh}" oninput="updateHotspotField('title', this.value)" />
+        <input type="text" class="sketch-input" style="margin-bottom:10px;" value="${h.text.replace(/"/g, '&quot;')}" placeholder="${t.stepTextPh}" oninput="updateHotspotField('text', this.value)" />
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="sketch-btn btn-terracotta ${c.isRecording ? 'is-playing' : ''}" style="flex:1; padding:9px 14px;" onclick="toggleVoiceRecording()">
+            ${
+              c.isRecording
+                ? `<span class="audio-wave"><span></span><span></span><span></span><span></span><span></span></span> <span>${t.recStopBtn} (0:${String(c.recSeconds).padStart(2, '0')} / 0:10)</span>`
+                : `<span>${t.recVoiceBtn}</span>`
+            }
+          </button>
+          ${
+            h.hasVoice && !c.isRecording
+              ? `<button type="button" class="sketch-btn btn-sand voice-play-btn" style="padding:8px 12px; font-size:0.9rem;" onclick="playStepAudio('${(h.title + '. ' + h.text).replace(/'/g, "\\'")}', ${h.audioUrl ? `'${h.audioUrl}'` : 'null'}, this)">▶ <span class="voice-btn-lbl">${t.replayBtn}</span></button>`
+              : ''
+          }
+        </div>
+        ${h.hasVoice && !c.isRecording ? `<div class="font-hand" style="font-size:1.05rem; color:#4B7A47; margin-top:5px;">✓ ${t.recReady}</div>` : ''}
+      `;
+    }
+
+    function selectPreset(key) {
+      state.creator.imageType = 'preset';
+      state.creator.presetKey = key;
+      renderCreatorView();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.creator.imageType = 'upload';
+        state.creator.uploadedUrl = ev.target.result;
+        renderCreatorView();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCreatorCanvasClick(e) {
+      if (e.target.closest('.hotspot-sticker')) return;
+      if (state.creator.hotspots.length >= 6) {
+        showToast('Max 6 pastilles par guide !');
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.max(8, Math.min(92, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+      const y = Math.max(10, Math.min(90, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+      const num = state.creator.hotspots.length + 1;
+
+      state.creator.hotspots.push({
+        x,
+        y,
+        title: `${num}. `,
+        text: '',
+        audioUrl: null,
+        hasVoice: false,
+      });
+      state.creator.activeIdx = state.creator.hotspots.length - 1;
+      renderCreatorView();
+    }
+
+    function selectCreatorHotspot(e, idx) {
+      e.stopPropagation();
+      state.creator.activeIdx = idx;
+      renderCreatorView();
+    }
+
+    function updateHotspotField(field, val) {
+      const h = state.creator.hotspots[state.creator.activeIdx];
+      if (h) h[field] = val;
+    }
+
+    function deleteCreatorHotspot() {
+      state.creator.hotspots.splice(state.creator.activeIdx, 1);
+      state.creator.activeIdx = Math.max(0, state.creator.activeIdx - 1);
+      renderCreatorView();
+    }
+
+    async function toggleVoiceRecording() {
+      const c = state.creator;
+      const h = c.hotspots[c.activeIdx];
+      if (!h) return;
+
+      if (c.isRecording) {
+        stopVoiceRecording();
+        return;
+      }
+
+      c.isRecording = true;
+      c.recSeconds = 0;
+      renderCreatorView();
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const chunks = [];
+          c.mediaRecorder = new MediaRecorder(stream);
+          c.mediaRecorder.ondataavailable = (ev) => chunks.push(ev.data);
+          c.mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((tr) => tr.stop());
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            h.audioUrl = URL.createObjectURL(blob);
+            h.hasVoice = true;
+            c.isRecording = false;
+            renderCreatorView();
+          };
+          c.mediaRecorder.start();
+        } catch (_) {
+          c.mediaRecorder = null;
+        }
+      }
+
+      c.recTimer = setInterval(() => {
+        c.recSeconds++;
+        if (c.recSeconds >= 10) {
+          stopVoiceRecording();
+        } else {
+          renderCreatorView();
+        }
+      }, 1000);
+    }
+
+    function stopVoiceRecording() {
+      const c = state.creator;
+      clearInterval(c.recTimer);
+      c.recTimer = null;
+      if (c.mediaRecorder && c.mediaRecorder.state !== 'inactive') {
+        c.mediaRecorder.stop();
+        c.mediaRecorder = null;
+      } else {
+        const h = c.hotspots[c.activeIdx];
+        if (h) {
+          h.hasVoice = true;
+          h.audioUrl = null;
+        }
+        c.isRecording = false;
+        renderCreatorView();
+      }
+    }
+
+    function publishCustomGuide() {
+      const t = I18N[state.lang];
+      const c = state.creator;
+      if (c.hotspots.length === 0) {
+        showToast(t.needHotspot);
+        return;
+      }
+      const titleInput = document.getElementById('creator-title').value.trim();
+      const title = titleInput || (state.lang === 'fr' ? 'Mon Guide' : state.lang === 'es' ? 'Mi Guía' : 'My Guide');
+      const id = 'custom-' + Date.now();
+
+      const newGuide = {
+        id,
+        title,
+        slug: slugify(title),
+        type: 'guide',
+        imageType: c.imageType,
+        scene: c.presetKey,
+        uploadedUrl: c.uploadedUrl,
+        steps: c.hotspots.map((h, i) => ({
+          x: h.x,
+          y: h.y,
+          title: h.title.trim() || `${i + 1}. Étape ${i + 1}`,
+          text: h.text.trim() || 'Suis cette étape facilement.',
+          audioUrl: h.audioUrl,
+        })),
+      };
+
+      state.customGuides.push(newGuide);
+      state.activeGuideId = id;
+      state.selectedStepIdx = 0;
+
+      showToast(t.guidePublished);
+      switchTab('share');
+    }
+
+    /* ---------------------------------------------------------
+       8. RENDU VUE 3 : PARTAGER & STICKER QR
+       --------------------------------------------------------- */
+    function renderShareView() {
+      const active = getActiveGuideMeta();
+      const url = `taptuto.com/${active.slug}`;
+
+      document.getElementById('share-guide-title').textContent = active.title;
+      document.getElementById('share-url-text').textContent = url;
+      document.getElementById('sticker-guide-title').textContent = active.title;
+
+      const qrSvg = generateQrSvg(url);
+      document.getElementById('share-qr-large').innerHTML = qrSvg;
+      document.getElementById('share-qr-mini').innerHTML = qrSvg;
+    }
+
+    function copyShareUrl() {
+      const url = `https://${document.getElementById('share-url-text').textContent}`;
+      copyToClipboard(url, I18N[state.lang].linkCopied);
+    }
+
+    function shareGuideAction() {
+      const active = getActiveGuideMeta();
+      const url = `https://taptuto.com/${active.slug}`;
+      const text = `${active.title} — ${url}`;
+
+      if (navigator.share) {
+        navigator.share({ title: `TAPTUTO — ${active.title}`, text: active.title, url }).catch(() => {
+          copyToClipboard(url, I18N[state.lang].linkCopied);
+        });
+      } else {
+        copyToClipboard(url, I18N[state.lang].linkCopied);
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       9. NAVIGATION & TRADUCTION GLOBALE
+       --------------------------------------------------------- */
+    function switchTab(tabName) {
+      stopAudio();
+      state.tab = tabName;
+
+      ['guest', 'create', 'share'].forEach((k) => {
+        document.getElementById(`view-${k}`).classList.toggle('active', k === tabName);
+        document.getElementById(`tab-${k}`).classList.toggle('active', k === tabName);
+      });
+
+      if (tabName === 'guest') renderGuestView();
+      if (tabName === 'create') renderCreatorView();
+      if (tabName === 'share') renderShareView();
+    }
+
+    function applyStaticTranslations() {
+      const t = I18N[state.lang];
+      document.getElementById('nav-label-guest').textContent = t.navGuest;
+      document.getElementById('nav-label-create').textContent = t.navCreate;
+      document.getElementById('nav-label-share').textContent = t.navShare;
+      document.getElementById('viral-cta-text').textContent = t.viralCta;
+      document.getElementById('viral-qr-link').textContent = t.viralQrLink;
+
+      document.getElementById('create-heading').textContent = t.createHeading;
+      document.getElementById('create-hint-top').textContent = t.createHintTop;
+      document.getElementById('label-guide-title').textContent = t.labelGuideTitle;
+      document.getElementById('creator-title').placeholder = t.placeholderTitle;
+      document.getElementById('btn-upload-label').textContent = t.btnUpload;
+      document.getElementById('preset-washer-lbl').textContent = t.presetWasher;
+      document.getElementById('preset-stove-lbl').textContent = t.presetStove;
+      document.getElementById('preset-plants-lbl').textContent = t.presetPlants;
+      document.getElementById('tap-canvas-prompt').textContent = t.tapCanvasPrompt;
+      document.getElementById('btn-publish-label').textContent = t.btnPublish;
+
+      document.getElementById('share-eyebrow').textContent = t.shareEyebrow;
+      document.getElementById('btn-copy-url').textContent = t.copy;
+      document.getElementById('btn-share-whatsapp').textContent = t.btnShareWhatsapp;
+      document.getElementById('cutout-label').textContent = t.cutoutLabel;
+      document.getElementById('sticker-scan-hint').textContent = t.stickerScanHint;
+      document.getElementById('btn-print-sticker').textContent = t.btnPrintSticker;
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      ['fr', 'en', 'es'].forEach((l) => {
+        document.getElementById(`lang-${l}`).classList.toggle('active', l === lang);
+      });
+      applyStaticTranslations();
+      if (state.tab === 'guest') renderGuestView();
+      if (state.tab === 'create') renderCreatorView();
+      if (state.tab === 'share') renderShareView();
+    }
+
+    // Initialisation
+    window.addEventListener('DOMContentLoaded', () => {
+      applyStaticTranslations();
+      renderGuestView();
+      renderCreatorView();
+      renderShareView();
+    });
+  </script>
+</body>
+</html>

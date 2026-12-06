@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TAPTUTO — Explique n'importe quoi en 30 secondes. Zéro app à installer.</title>
+  <meta name="description" content="Créez des mini-guides visuels (photo, texte, voix) traduits automatiquement par IA. Idéal pour Airbnb, hôtels, hostels et particuliers. Un scan QR ou NFC et tout est compris." />
+  <meta name="theme-color" content="#F6F1E7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-deep: #EFE8DA;
+      --cream: #FFFDF7;
+      --ink: #231F20;
+      --ink-soft: #57504D;
+      --terracotta: #D17A58;
+      --terracotta-dark: #B5603F;
+      --sage: #9AB898;
+      --dusty-blue: #A5BECE;
+      --sand: #E6D6BF;
+      --ochre: #E4BC74;
+      --shadow-ink: 3px 3px 0px #231F20;
+      --shadow-ink-lg: 5px 5px 0px #231F20;
+      --shadow-ink-sm: 2px 2px 0px #231F20;
+      --radius-card: 18px 22px 16px 22px / 20px 16px 22px 18px;
+      --radius-pill: 999px;
+      --target-size: 24px;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Patrick Hand', cursive, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+      scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      min-height: 100dvh;
+    }
+
+    /* Grain papier léger */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img, svg { max-inline-size: 100%; }
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    p, li { text-wrap: pretty; }
+    a { color: inherit; }
+
+    :where(button, a.btn, input, select) {
+      min-block-size: var(--target-size);
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: max(18px, env(safe-area-inset-left, 0px));
+    }
+
+    /* Boutons tactile sketch */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translate(2.5px, 2.5px);
+      box-shadow: 0.5px 0.5px 0 var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #FFFDF7;
+    }
+    .btn-primary:hover { background: var(--terracotta-dark); }
+    .btn-sage { background: var(--sage); }
+    .btn-ochre { background: var(--ochre); }
+    .btn-sand { background: var(--sand); }
+    .btn-sm { padding: 8px 15px; font-size: 0.88rem; box-shadow: var(--shadow-ink-sm); }
+
+    .sketch-card {
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      background: var(--ochre);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    /* Header sticky */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 231, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px dashed rgba(35, 31, 32, 0.18);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 6px 4px;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 36px 44px;
+      background-image: radial-gradient(rgba(35,31,32,0.07) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      border-bottom: 2px dashed rgba(35, 31, 32, 0.18);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero { padding-block: 56px 68px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 44px; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 6vw, 3.6rem);
+      line-height: 1.04;
+      margin-top: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .highlight-ink {
+      background: linear-gradient(180deg, transparent 58%, rgba(228, 188, 116, 0.72) 58%);
+      padding-inline: 4px;
+      border-radius: 4px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+      color: var(--ink-soft);
+      margin: 16px 0 24px;
+      max-width: 52ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Mini Démo Interactive dans le Hero */
+    .phone-demo {
+      width: 100%;
+      max-width: 390px;
+      margin-inline: auto;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 28px 32px 26px 30px / 30px 26px 32px 28px;
+      box-shadow: var(--shadow-ink-lg);
+      padding: 14px;
+      position: relative;
+    }
+
+    .demo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .demo-lang-group {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 4px;
+    }
+
+    .demo-lang-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-soft);
+      min-block-size: 30px;
+    }
+
+    .demo-lang-btn.active {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .demo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .demo-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .demo-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.2px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFF, 2px 3px 0 2px rgba(35,31,32,0.28);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .demo-pin.active {
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 0 0 3.5px #FFF, 0 0 0 5.5px var(--ink);
+      z-index: 5;
+    }
+
+    .demo-step-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .demo-step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 4px;
+    }
+
+    .demo-step-text {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 52px;
+    }
+
+    .section-alt {
+      background: var(--paper-deep);
+      border-block: 2px dashed rgba(35, 31, 32, 0.16);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      color: var(--terracotta-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--ink-soft);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    /* Grille 3 étapes */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+
+    .step-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    /* Cas d'usage (Particuliers vs Pros) */
+    .usecases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .usecases-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+
+    .usecase-card {
+      padding: 22px;
+    }
+
+    .usecase-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .usecase-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.96rem;
+    }
+
+    /* Formats + IA */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .formats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .format-card {
+      padding: 18px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 720px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .price-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    /* Sticky mobile CTA bar */
+    .mobile-sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(246, 241, 231, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--ink);
+      padding: 10px 16px max(10px, env(safe-area-inset-bottom, 0px));
+      display: flex;
+      gap: 10px;
+    }
+
+    .mobile-sticky-cta .btn { flex: 1; }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-cta { display: none; }
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+      border-top: 2px dashed rgba(35, 31, 32, 0.2);
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer { padding-bottom: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Taptuto Accueil">
+        <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="18" r="12" fill="#D17A58" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="24" cy="18" r="11" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/>
+          <path d="M24 3 V6 M37 9 L35 11 M11 9 L13 11" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+          <path d="M21 21 C21 17 26 17 26 21 V29 L31 27 C34 26 36 29 34 33 L30 41 C28 44 21 44 18 41 L14 34 C13 32 15 29 18 31 L21 33 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">TAPTUTO</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#comment">Comment ça marche</a>
+        <a href="#usages">Pour qui ?</a>
+        <a href="#formats">IA & Formats</a>
+        <a href="#tarifs">Tarifs</a>
+      </nav>
+
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="app.html" class="btn btn-sm btn-sand">Démo Live</a>
+        <a href="app.html#create" class="btn btn-sm btn-primary">Créer un tuto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-pill">⚡ 30 secondes pour créer · 0 app à installer</span>
+          <h1 class="hero-title">
+            Le mode d'emploi vivant.<br />
+            <span class="highlight-ink">Un scan, c'est compris.</span>
+          </h1>
+          <p class="hero-lead">
+            Prenez une photo, parlez 10 secondes. L'IA découpe les étapes, rédige clairement et traduit automatiquement dans la langue de votre invité. Collez le sticker QR, terminé.
+          </p>
+          <div class="hero-ctas">
+            <a href="app.html#create" class="btn btn-primary">Créer mon premier Taptuto →</a>
+            <a href="app.html" class="btn btn-sage">Tester un exemple</a>
+          </div>
+          <div class="hero-proof">
+            <span>✓ Particuliers & Airbnb / Hôtels</span>
+            <span>✓ Photo + Texte + Voix IA</span>
+            <span>✓ Traduction auto 12+ langues</span>
+          </div>
+        </div>
+
+        <!-- MINI DÉMO LIVE INTERACTIVE -->
+        <div class="phone-demo" aria-label="Démo interactive Taptuto">
+          <div class="demo-topbar">
+            <div>
+              <strong class="font-display" style="font-size:1.25rem;" id="demo-title">☕ La Machine à Café</strong>
+              <span class="font-hand" style="display:block; font-size:1rem; color:var(--ink-soft); margin-top:-4px;">Touche une pastille ⤵</span>
+            </div>
+            <div class="demo-lang-group" role="group" aria-label="Langue démo">
+              <button type="button" class="demo-lang-btn active" data-lang="fr">FR</button>
+              <button type="button" class="demo-lang-btn" data-lang="en">EN</button>
+              <button type="button" class="demo-lang-btn" data-lang="es">ES</button>
+            </div>
+          </div>
+
+          <div class="demo-frame">
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="400" height="215" fill="#E9EFF3"/>
+              <path d="M0 215 Q200 211 400 215 L400 300 L0 300 Z" fill="#E5D4BC"/>
+              <path d="M0 215 Q200 212 400 215" fill="none" stroke="#231F20" stroke-width="2.5"/>
+              <rect x="282" y="138" width="56" height="84" rx="10" fill="#9AB898" stroke="#231F20" stroke-width="2.4"/>
+              <rect x="278" y="128" width="64" height="14" rx="5" fill="#E5D4BC" stroke="#231F20" stroke-width="2.2"/>
+              <path d="M126 52 Q195 45 256 52 L254 226 Q190 232 128 226 Z" fill="#D7D2C9" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M104 72 H128 V192 H104 Q98 132 104 72 Z" fill="#A5BECE" stroke="#231F20" stroke-width="2.3"/>
+              <path d="M128 52 H254 V104 Q190 109 128 104 Z" fill="#8C8680" stroke="#231F20" stroke-width="2.4"/>
+              <circle cx="152" cy="78" r="9" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/>
+              <rect x="148" y="114" width="88" height="92" rx="8" fill="#FFFDF7" stroke="#231F20" stroke-width="2.2"/>
+              <rect x="180" y="104" width="24" height="16" rx="4" fill="#5C5552" stroke="#231F20" stroke-width="2.2"/>
+              <path d="M168 156 H216 L210 198 Q192 204 174 198 Z" fill="#FFFDF7" stroke="#231F20" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M215 164 C230 164, 230 186, 212 186" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+
+            <button type="button" class="demo-pin active" style="left:38%; top:26%; background:var(--ochre);" data-step="0" aria-label="Étape 1">1</button>
+            <button type="button" class="demo-pin" style="left:29%; top:46%; background:var(--dusty-blue);" data-step="1" aria-label="Étape 2">2</button>
+            <button type="button" class="demo-pin" style="left:77%; top:58%; background:var(--sage);" data-step="2" aria-label="Étape 3">3</button>
+          </div>
+
+          <div class="demo-step-box">
+            <h2 class="demo-step-title" id="demo-step-title">1. Allumer & Préchauffer</h2>
+            <p class="demo-step-text" id="demo-step-text">Appuyez sur le bouton orange et attendez 10 secondes que le voyant devienne fixe.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary" id="demo-speak-btn">🔊 Écouter</button>
+              <button type="button" class="btn btn-sm btn-sand" id="demo-next-btn">Suivant →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMENT CA MARCHE -->
+    <section id="comment" class="section">
+      <div class="container">
+        <span class="section-eyebrow">Simplicité absolue</span>
+        <h2 class="section-title">100× plus rapide qu'un classeur PDF</h2>
+        <p class="section-sub">
+          Fini les messages WhatsApp à 23h pour demander comment marche le chauffage ou la boîte à clés. Créez un Taptuto directement sur votre téléphone, debout devant l'objet.
+        </p>
+
+        <div class="steps-grid">
+          <article class="sketch-card step-card">
+            <span class="step-num" style="background:var(--ochre);">1</span>
+            <h3 class="font-display" style="font-size:1.45rem;">Photo + 1 vocal</h3>
+            <p style="margin:0; color:var(--ink-soft);">
+              Prenez une photo de l'appareil (ou 3 photos d'étapes), posez vos pastilles du bout du doigt et expliquez naturellement à voix haute.
+            </p>
+          </article>
+
+          <article class="sketch-card step-card">
+            <span class="step-num" style="background:var(--dusty-blue);">2</span>
+            <h3 class="font-display" style="font-size:1.45rem;">L'IA met en forme & traduit</h3>
+            <p style="margin:0; color:var(--ink-soft);">
+              Votre voix devient instantanément des étapes courtes, propres, traduites automatiquement dans la langue du téléphone du lecteur (+ audio).
+            </p>
+          </article>
+
+          <article class="sketch-card step-card">
+            <span class="step-num" style="background:var(--sage);">3</span>
+            <h3 class="font-display" style="font-size:1.45rem;">Collez le QR ou envoyez le lien</h3>
+            <p style="margin:0; color:var(--ink-soft);">
+              Imprimez le mini sticker QR découpable (ou programmez un tag NFC), ou envoyez le lien sur WhatsApp. Ouverture en moins d'1 seconde.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POUR QUI -->
+    <section id="usages" class="section section-alt">
+      <div class="container">
+        <span class="section-eyebrow">Un outil, deux mondes</span>
+        <h2 class="section-title">Pensé pour la vraie vie, chez soi et chez vos hôtes</h2>
+        <p class="section-sub">
+          Organisez vos tutos par <strong>Espaces</strong> (ex: Appartement Lyon, Maison de vacances, Chambres) et par <strong>Catégories</strong> claires.
+        </p>
+
+        <div class="usecases-grid">
+          <article class="sketch-card usecase-card">
+            <span class="badge-pill" style="background:var(--sage);">🏡 Particuliers & Famille</span>
+            <h3 class="font-display" style="font-size:1.6rem; margin-top:12px;">Pour ceux qui passent chez vous</h3>
+            <ul class="usecase-list">
+              <li><span>👶</span><span><strong>Baby-sitter :</strong> chauffe-biberon, routine du soir, digicode, numéros d'urgence.</span></li>
+              <li><span>🪴</span><span><strong>Voisins / Cat-sitter :</strong> arrosage des plantes, croquettes, alarme, volets.</span></li>
+              <li><span>👵</span><span><strong>Parents & proches :</strong> télécommande TV, machine à laver, box internet en gros caractères + voix.</span></li>
+              <li><span>🚗</span><span><strong>Prêt de van / bateau / maison :</strong> gaz, eau chaude, panneau électrique en 1 scan.</span></li>
+            </ul>
+          </article>
+
+          <article class="sketch-card usecase-card">
+            <span class="badge-pill" style="background:var(--ochre);">🛎️ Airbnb, Hostels & Hôtels</span>
+            <h3 class="font-display" style="font-size:1.6rem; margin-top:12px;">Moins de questions, plus de 5 étoiles</h3>
+            <ul class="usecase-list">
+              <li><span>🔑</span><span><strong>Check-in autonome :</strong> boîte à clés en 3 photos swipeables, zéro stress à minuit.</span></li>
+              <li><span>☕</span><span><strong>Appareils complexes :</strong> machine expresso, plaques induction, clim, poêle à bois, jacuzzi.</span></li>
+              <li><span>🌍</span><span><strong>Clientèle internationale :</strong> un seul QR, traduit automatiquement en FR, EN, ES, DE, PT, JP...</span></li>
+              <li><span>🌶️</span><span><strong>Mini-Hub du lieu :</strong> Wi-Fi copiable en 1 tap + WhatsApp réception + tous les tutos rangés par pièce.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATS & IA -->
+    <section id="formats" class="section">
+      <div class="container">
+        <span class="section-eyebrow">Léger comme une plume</span>
+        <h2 class="section-title">Photo + Texte + Voix : le trio imbattable</h2>
+        <p class="section-sub">
+          Pourquoi pas de vidéos lourdes de 50 Mo ? Parce que dans un sous-sol ou en 3G à l'étranger, une vidéo ne charge pas. Photo + texte court + audio léger s'ouvrent instantanément partout.
+        </p>
+
+        <div class="formats-grid">
+          <div class="sketch-card format-card">
+            <div style="font-size:1.7rem;">🎯</div>
+            <h3 class="font-display" style="font-size:1.35rem; margin:6px 0;">Mode Pastilles</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--ink-soft);">
+              1 photo d'un appareil + des stickers numérotés cliquables sur chaque bouton. Idéal pour machines, thermostats, tableaux électriques.
+            </p>
+          </div>
+          <div class="sketch-card format-card">
+            <div style="font-size:1.7rem;">🃏</div>
+            <h3 class="font-display" style="font-size:1.35rem; margin:6px 0;">Mode Étapes (Swipe)</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--ink-soft);">
+              2 à 5 photos en cartes ultra-rapides. Idéal pour un parcours : portail → boîte à clés → porte d'entrée.
+            </p>
+          </div>
+          <div class="sketch-card format-card">
+            <div style="font-size:1.7rem;">🎙️</div>
+            <h3 class="font-display" style="font-size:1.35rem; margin:6px 0;">Magie Voix & Traduction IA</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--ink-soft);">
+              Dictez comme à un ami : l'IA nettoie les "euh", crée des étapes claires, traduit automatiquement et lit la consigne à voix haute.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFS SIMPLES -->
+    <section id="tarifs" class="section section-alt">
+      <div class="container" style="text-align:center;">
+        <span class="section-eyebrow">Zéro prise de tête</span>
+        <h2 class="section-title">Gratuit pour la maison, mini prix pour les pros</h2>
+        <p class="section-sub" style="margin-inline:auto;">
+          Commencez gratuitement sans carte bancaire. Passez Pro quand vous gérez plusieurs logements ou voulez les traductions IA illimitées.
+        </p>
+
+        <div class="pricing-grid" style="text-align:left;">
+          <article class="sketch-card price-card">
+            <div>
+              <span class="badge-pill" style="background:var(--sand);">Perso</span>
+              <div class="price-amount" style="margin-top:12px;">0 € <span style="font-size:1rem; font-family:var(--font-body); color:var(--ink-soft);">/ pour toujours</span></div>
+              <ul class="usecase-list">
+                <li>✓ Jusqu'à 5 Taptutos actifs</li>
+                <li>✓ 1 Espace (Ma Maison)</li>
+                <li>✓ Stickers QR découpables illimités</li>
+                <li>✓ Photo + texte + enregistrement vocal</li>
+              </ul>
+            </div>
+            <a href="app.html#create" class="btn btn-sand" style="width:100%;">Créer gratuitement</a>
+          </article>
+
+          <article class="sketch-card price-card" style="background:#FFF8EA;">
+            <div>
+              <span class="badge-pill" style="background:var(--ochre);">Hôte & Pro</span>
+              <div class="price-amount" style="margin-top:12px;">9 € <span style="font-size:1rem; font-family:var(--font-body); color:var(--ink-soft);">/ mois</span></div>
+              <ul class="usecase-list">
+                <li>✓ Taptutos & Espaces (logements) illimités</li>
+                <li>✓ Hub complet (Wi-Fi 1-tap, WhatsApp, catégories)</li>
+                <li>✓ Aide IA : dictée → étapes + traduction auto 15 langues</li>
+                <li>✓ Voix IA naturelle + planches QR/NFC à imprimer</li>
+              </ul>
+            </div>
+            <a href="app.html" class="btn btn-primary" style="width:100%;">Tester la maquette Pro →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong class="font-display" style="font-size:1.35rem; color:var(--ink);">TAPTUTO</strong>
+      <p style="margin:6px 0 0;">Le mode d'emploi vivant · Ultra-rapide sur mobile · Prêt pour Cloudflare Edge</p>
+    </div>
+  </footer>
+
+  <!-- BARRE CTA STICKY MOBILE -->
+  <div class="mobile-sticky-cta">
+    <a href="app.html" class="btn btn-sm btn-sage">Démo</a>
+    <a href="app.html#create" class="btn btn-sm btn-primary">Créer un Taptuto →</a>
+  </div>
+
+  <script>
+    const DEMO_DATA = {
+      fr: {
+        title: '☕ La Machine à Café',
+        listen: '🔊 Écouter',
+        next: 'Suivant →',
+        steps: [
+          { title: '1. Allumer & Préchauffer', text: 'Appuyez sur le bouton orange et attendez 10 secondes que le voyant devienne fixe.' },
+          { title: '2. Vérifier le réservoir', text: "Remplissez d'eau fraîche jusqu'au trait blanc à gauche." },
+          { title: '3. Choisir sa dosette', text: 'Prenez une capsule dans le pot vert et lancez votre café !' },
+        ]
+      },
+      en: {
+        title: '☕ The Coffee Machine',
+        listen: '🔊 Listen',
+        next: 'Next →',
+        steps: [
+          { title: '1. Power on & Preheat', text: 'Press the orange button and wait 10 seconds until the light stops blinking.' },
+          { title: '2. Check water tank', text: 'Fill with fresh cold water up to the white line on the left.' },
+          { title: '3. Pick a pod', text: 'Grab a capsule from the green jar and brew your espresso!' },
+        ]
+      },
+      es: {
+        title: '☕ La Cafetera',
+        listen: '🔊 Escuchar',
+        next: 'Siguiente →',
+        steps: [
+          { title: '1. Encender y precalentar', text: 'Presiona el botón naranja y espera 10 segundos hasta que la luz quede fija.' },
+          { title: '2. Revisar el agua', text: 'Llena con agua fría fresca hasta la línea blanca a la izquierda.' },
+          { title: '3. Elegir cápsula', text: 'Toma una cápsula del frasco verde y prepara tu café.' },
+        ]
+      }
+    };
+
+    let demoLang = 'fr';
+    let demoStep = 0;
+
+    function renderHeroDemo() {
+      const d = DEMO_DATA[demoLang];
+      const s = d.steps[demoStep];
+      document.getElementById('demo-title').textContent = d.title;
+      document.getElementById('demo-step-title').textContent = s.title;
+      document.getElementById('demo-step-text').textContent = s.text;
+      document.getElementById('demo-speak-btn').textContent = d.listen;
+      document.getElementById('demo-next-btn').textContent = d.next;
+
+      document.querySelectorAll('.demo-pin').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.step) === demoStep);
+      });
+      document.querySelectorAll('.demo-lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === demoLang);
+      });
+    }
+
+    document.querySelectorAll('.demo-pin').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        demoStep = Number(btn.dataset.step);
+        renderHeroDemo();
+      });
+    });
+
+    document.querySelectorAll('.demo-lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        demoLang = btn.dataset.lang;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        renderHeroDemo();
+      });
+    });
+
+    document.getElementById('demo-next-btn').addEventListener('click', () => {
+      demoStep = (demoStep + 1) % 3;
+      renderHeroDemo();
+    });
+
+    document.getElementById('demo-speak-btn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const s = DEMO_DATA[demoLang].steps[demoStep];
+      const u = new SpeechSynthesisUtterance(`${s.title}. ${s.text}`);
+      u.lang = demoLang === 'fr' ? 'fr-FR' : demoLang === 'es' ? 'es-ES' : 'en-US';
+      window.speechSynthesis.speak(u);
+    });
+
+    renderHeroDemo();
+  </script>
+</body>
+</html>

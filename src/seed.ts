@@ -1,0 +1,405 @@
+import type { Guide, Space } from './types';
+
+const SEED_SPACES: Space[] = [
+  {
+    id: 'sp-olas',
+    slug: 'olas-de-chile',
+    name: 'Olas de Chile Ecocamp',
+    subtitle: 'Alto Punta de Lobos, Pichilemu · 100% Solar',
+    wifi: '',
+    whatsapp: '+56954504499',
+    phone: '+56954504499',
+    maps_url: 'https://www.google.com/maps/search/Olas+de+Chile+Ecocamp+Pichilemu',
+    highlights: ['Check-in 15:00 · Out 12:00', 'Showers 09:00–17:00', 'Quiet 00:00', 'Pet Friendly'],
+  },
+  {
+    id: 'sp-tilleuls',
+    slug: 'maison-des-tilleuls',
+    name: 'Maison des Tilleuls',
+    subtitle: 'Carnet pratique locataire · Eau, Élec, Chauffage & Charges',
+    wifi: 'Tilleuls-Fibre-26',
+    whatsapp: '+33612345678',
+    phone: '+33612345678',
+    maps_url: '',
+    highlights: ['Location longue durée', 'Chauffage Gaz/Mazout', 'Entretien 1×/an'],
+  },
+  {
+    id: 'sp-aji',
+    slug: 'aji-hostal',
+    name: 'Ají Hostal',
+    subtitle: 'Pisco Night every night at 8 PM on the patio',
+    wifi: 'nx863aji',
+    whatsapp: '+56997730674',
+    phone: '+56997730674',
+    maps_url: '',
+    highlights: ['Wi-Fi rapide', 'Laverie 24h', 'Check-in autonome'],
+  },
+];
+
+const SEED_GUIDES: Guide[] = [
+  {
+    id: 'g-olas-solar',
+    space_id: 'sp-olas',
+    slug: 'olas-solar',
+    category: 'energy',
+    format: 'hotspots',
+    image_url: '',
+    scene_key: 'solar',
+    title: {
+      fr: 'Énergie Solaire & Prises',
+      en: 'Solar Power & Outlets',
+      es: 'Energía Solar y Enchufes',
+      de: 'Solarstrom & Steckdosen',
+    },
+    summary: {
+      fr: 'Camp 100% autonome : appareils autorisés et règles batteries.',
+      en: '100% off-grid camp: allowed devices and battery protection.',
+      es: 'Camp 100% solar: equipos permitidos y cuidado de baterías.',
+      de: '100% Off-Grid: erlaubte Geräte & Batterieschutz.',
+    },
+    items: [
+      {
+        x: 79,
+        y: 69,
+        title: {
+          fr: 'Téléphones & petits appareils OK',
+          en: 'Phones & small devices OK',
+          es: 'Celulares y equipos pequeños OK',
+          de: 'Handys & Kleingeräte OK',
+        },
+        text: {
+          fr: 'Chargez téléphones, caméras et powerbanks aux zones communes (ou sur sites camping-car).',
+          en: 'Charge phones, cameras and power banks in common areas (or RV sites).',
+          es: 'Carga celulares, cámaras y powerbanks en zonas comunes (o sitios motorhome).',
+          de: 'Lade Handys, Kameras und Powerbanks an den Gemeinschaftssteckdosen.',
+        },
+      },
+      {
+        x: 38,
+        y: 46,
+        title: {
+          fr: 'Interdit : bouilloires & sèche-cheveux',
+          en: 'Forbidden: kettles & hair dryers',
+          es: 'Prohibido: hervidores y secadores',
+          de: 'Verboten: Wasserkocher & Föhne',
+        },
+        text: {
+          fr: 'Les appareils haute puissance abîment les batteries solaires et coupent l’eau et l’électricité de tout le camp.',
+          en: 'High-power appliances overload the solar battery bank and cut power and water for the whole camp.',
+          es: 'Los equipos de alto consumo dañan las baterías solares y dejan sin agua ni luz a todo el camp.',
+          de: 'Hochleistungsgeräte überlasten die Solarbatterien und unterbrechen Strom & Wasser im gesamten Camp.',
+        },
+      },
+      {
+        x: 83,
+        y: 20,
+        title: {
+          fr: 'Lampe frontale & extinction',
+          en: 'Bring a headlamp & switch off',
+          es: 'Linterna propia y apagar luces',
+          de: 'Stirnlampe & Licht ausschalten',
+        },
+        text: {
+          fr: 'Les sites n’ont pas de lumière fixe : pensez à votre lampe frontale et éteignez en sortant des douches.',
+          en: 'Sites have no fixed lighting: bring your headlamp and always turn off bathroom lights.',
+          es: 'Los sitios no tienen luz fija: usa tu linterna y apaga siempre la luz de los baños.',
+          de: 'Die Plätze haben kein festes Licht: Stirnlampe nutzen und Badlicht immer ausschalten.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'g-olas-showers',
+    space_id: 'sp-olas',
+    slug: 'olas-duchas',
+    category: 'energy',
+    format: 'hotspots',
+    image_url: '',
+    scene_key: 'shower',
+    title: {
+      fr: 'Douches Chaudes (9h–17h)',
+      en: 'Hot Showers (9 AM–5 PM)',
+      es: 'Duchas Calientes (09:00–17:00)',
+      de: 'Warme Duschen (09:00–17:00)',
+    },
+    summary: {
+      fr: 'Eau chaude GPL et pompe solaire autonome.',
+      en: 'LPG hot water and off-grid solar water pump.',
+      es: 'Agua caliente a gas GLP y bomba solar off-grid.',
+      de: 'LPG-Warmwasser und Solar-Wasserpumpe.',
+    },
+    items: [
+      {
+        x: 78,
+        y: 38,
+        title: {
+          fr: 'Horaires stricts : 9h à 17h',
+          en: 'Strict hours: 9 AM to 5 PM',
+          es: 'Horario estricto: 9:00 a 17:00',
+          de: 'Feste Zeiten: 09:00 bis 17:00',
+        },
+        text: {
+          fr: 'Le soleil charge les batteries de la pompe à eau. Se doucher la nuit vide et endommage le système.',
+          en: 'Sunlight charges the water pump batteries. Showering at night drains and damages the system.',
+          es: 'El sol carga las baterías de la bomba de agua. Ducharse de noche daña el sistema.',
+          de: 'Die Sonne lädt die Pumpenbatterien. Nachts duschen schadet dem System.',
+        },
+      },
+      {
+        x: 36,
+        y: 56,
+        title: {
+          fr: 'Eau chaude GPL — économisez l’eau',
+          en: 'LPG hot water — use sparingly',
+          es: 'Agua caliente GLP — úsala con conciencia',
+          de: 'Warmwasser (LPG) — sparsam nutzen',
+        },
+        text: {
+          fr: 'L’eau provient de nappes souterraines : profitez de la douche chaude tout en économisant.',
+          en: 'Water is drawn from underground aquifers: enjoy warm showers while conserving water.',
+          es: 'El agua viene de napas subterráneas: disfruta el agua caliente cuidando el consumo.',
+          de: 'Das Wasser stammt aus Grundwasserleitern: bitte sparsam verwenden.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'g-olas-camp',
+    space_id: 'sp-olas',
+    slug: 'olas-fogon-playa',
+    category: 'info',
+    format: 'memo',
+    image_url: '',
+    scene_key: '',
+    title: {
+      fr: 'Fogón, Recyclage & Plage',
+      en: 'Fire Pit, Recycling & Beach',
+      es: 'Fogón, Reciclaje y Playa',
+      de: 'Lagerfeuer, Recycling & Strand',
+    },
+    summary: {
+      fr: 'L’essentiel pour profiter du camp et de Punta de Lobos.',
+      en: 'Everything you need to enjoy the camp and Punta de Lobos.',
+      es: 'Lo esencial para disfrutar el camp y Punta de Lobos.',
+      de: 'Alles Wichtige für das Camp und Punta de Lobos.',
+    },
+    items: [
+      {
+        icon: '🔥',
+        badge: '00:00',
+        title: {
+          fr: 'Grill privé & Fogón commun',
+          en: 'Site grill & Common fire pit',
+          es: 'Parrilla privada y Fogón común',
+          de: 'Eigener Grill & Feuerstelle',
+        },
+        text: {
+          fr: 'Fuego bajo sur votre grill. Grands feux et soirées après minuit au fogón commun uniquement.',
+          en: 'Low fires on your grill. Large campfires and chats after midnight at the common fire pit.',
+          es: 'Fuego bajo en tu parrilla. Fogatas grandes y después de medianoche solo en el fogón común.',
+          de: 'Kleines Feuer am Grill. Größere Feuer und Gespräche nach Mitternacht nur an der Feuerstelle.',
+        },
+      },
+      {
+        icon: '🏄‍♂️',
+        badge: '3 km · 5 min',
+        title: {
+          fr: 'Plage Punta de Lobos & Supermercado 9',
+          en: 'Punta de Lobos Beach & Supermarket',
+          es: 'Playa Punta de Lobos y Supermercado 9',
+          de: 'Strand & Supermercado 9',
+        },
+        text: {
+          fr: 'Plage à 3 km (5 min voiture / 30 min à pied). Supermercado 9 à 3 km vers Pichilemu.',
+          en: 'Beach 3 km away (5 min drive / 30 min walk). Supermercado 9 is 3 km towards Pichilemu.',
+          es: 'Playa a 3 km (5 min auto / 30 min caminando). Supermercado 9 a 3 km hacia Pichilemu.',
+          de: 'Strand 3 km (5 Min. Auto / 30 Min. zu Fuß). Supermercado 9 liegt 3 km Richtung Pichilemu.',
+        },
+        action: {
+          type: 'whatsapp',
+          label: 'WhatsApp Staff',
+          value: '+56954504499',
+        },
+      },
+    ],
+  },
+  {
+    id: 'g-maison-elec',
+    space_id: 'sp-tilleuls',
+    slug: 'maison-electricite',
+    category: 'energy',
+    format: 'hotspots',
+    image_url: '',
+    scene_key: 'breaker',
+    title: {
+      fr: 'Tableau électrique & Coupure',
+      en: 'Fuse Box & Power Cut',
+      es: 'Cuadro eléctrico',
+      de: 'Sicherungskasten',
+    },
+    summary: {
+      fr: 'Que faire si le courant saute + mode heures creuses.',
+      en: 'What to do if power trips + off-peak water heater.',
+      es: 'Qué hacer si salta la luz.',
+      de: 'Was tun bei Stromausfall.',
+    },
+    items: [
+      {
+        x: 50,
+        y: 64,
+        title: { fr: 'Disjoncteur général (I / O)', en: 'Main breaker (I / O)', es: 'Interruptor general', de: 'Hauptschalter' },
+        text: {
+          fr: 'Vérifiez qu’il est sur I. S’il saute encore, baissez d’abord les petits disjoncteurs du haut.',
+          en: 'Ensure it is set to I. If it trips again, flip down the small top switches first.',
+          es: 'Verifica que esté en I. Si vuelve a saltar, baja primero los interruptores pequeños.',
+          de: 'Prüfe, ob er auf I steht. Falls er wieder auslöst, zuerst die kleinen Schalter kippen.',
+        },
+      },
+      {
+        x: 27,
+        y: 28,
+        title: { fr: 'Différentiel 30mA', en: '30mA RCD switch', es: 'Diferencial 30mA', de: 'FI-Schalter 30mA' },
+        text: {
+          fr: 'Si une seule pièce coupe, relevez simplement ce levier bleu.',
+          en: 'If one zone loses power, simply flip this blue lever back up.',
+          es: 'Si se corta una sola zona, sube esta palanca azul.',
+          de: 'Wenn ein Bereich ausfällt, einfach den blauen Hebel hochdrücken.',
+        },
+      },
+      {
+        x: 70,
+        y: 28,
+        title: { fr: 'Chauffe-eau sur AUTO', en: 'Water heater on AUTO', es: 'Termo en AUTO', de: 'Boiler auf AUTO' },
+        text: {
+          fr: 'Laissez sur AUTO pour chauffer en Heures Creuses (22h30–6h30).',
+          en: 'Keep on AUTO to heat during off-peak hours (10:30 PM – 6:30 AM).',
+          es: 'Déjalo en AUTO para calentar en tarifa reducida nocturna.',
+          de: 'Auf AUTO lassen für günstigen Nachtstrom.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'g-maison-charges',
+    space_id: 'sp-tilleuls',
+    slug: 'maison-charges',
+    category: 'info',
+    format: 'memo',
+    image_url: '',
+    scene_key: '',
+    title: {
+      fr: 'Charges, Compteurs & Urgences',
+      en: 'Utilities, Meters & Emergencies',
+      es: 'Gastos, Contadores y Urgencias',
+      de: 'Nebenkosten, Zähler & Notfälle',
+    },
+    summary: {
+      fr: 'Fiche express sans photo : numéros copiables et appels 1-tap.',
+      en: 'Quick memo card: 1-tap copyable meter IDs and emergency calls.',
+      es: 'Ficha rápida sin foto: códigos copiables y llamadas en 1 toque.',
+      de: 'Kurzübersicht ohne Foto: Zählernummern & Notrufe.',
+    },
+    items: [
+      {
+        icon: '⚡',
+        title: { fr: 'N° PDL Linky (Électricité)', en: 'Electricity Meter ID (PDL)', es: 'N° Contador Luz', de: 'Stromzähler-ID' },
+        text: { fr: 'Copiez ce numéro pour ouvrir votre contrat :', en: 'Copy this ID for your electricity provider:', es: 'Copia este código para tu contrato:', de: 'Nummer für den Stromvertrag kopieren:' },
+        action: { type: 'copy', label: 'Copier PDL', value: '24189045123876' },
+      },
+      {
+        icon: '🟡',
+        badge: 'Mardi 19h',
+        title: { fr: 'Poubelles & Tri', en: 'Trash & Recycling', es: 'Basura y Reciclaje', de: 'Müll & Recycling' },
+        text: { fr: 'Mardi soir : Bac jaune (tri). Jeudi soir : Bac gris (ordures).', en: 'Tuesday evening: Yellow bin. Thursday evening: Grey bin.', es: 'Martes: reciclaje. Jueves: basura general.', de: 'Dienstagabend: Gelbe Tonne. Donnerstagabend: Restmüll.' },
+      },
+      {
+        icon: '🚨',
+        title: { fr: 'Plombier / Chauffagiste (Martin)', en: 'Plumber & Heating (Martin)', es: 'Fontanero / Calefacción', de: 'Klempner & Heizung' },
+        text: { fr: 'Connaît l’installation gaz et mazout de la maison.', en: 'Knows the house gas and oil boiler.', es: 'Conoce la instalación de la casa.', de: 'Kennt die Heizungsanlage des Hauses.' },
+        action: { type: 'call', label: 'Appeler', value: '+33472003344' },
+      },
+    ],
+  },
+  {
+    id: 'g-aji-cafe',
+    space_id: 'sp-aji',
+    slug: 'aji-cafe',
+    category: 'appliances',
+    format: 'hotspots',
+    image_url: '',
+    scene_key: 'coffee',
+    title: { fr: 'La Machine à Café', en: 'The Coffee Machine', es: 'La Cafetera', de: 'Die Kaffeemaschine' },
+    summary: { fr: 'Un expresso parfait en 30 secondes.', en: 'Perfect espresso in 30 seconds.', es: 'Un espresso perfecto en 30 segundos.', de: 'Perfekter Espresso in 30 Sekunden.' },
+    items: [
+      {
+        x: 38,
+        y: 26,
+        title: { fr: 'Allumer & Préchauffer', en: 'Power on & Preheat', es: 'Encender y precalentar', de: 'Einschalten & Vorheizen' },
+        text: { fr: 'Appuyez sur le bouton corail et attendez 10 secondes.', en: 'Press the coral button and wait 10 seconds.', es: 'Presiona el botón coral y espera 10 segundos.', de: 'Drücke den roten Knopf und warte 10 Sekunden.' },
+      },
+      {
+        x: 29,
+        y: 46,
+        title: { fr: 'Vérifier le réservoir', en: 'Check water tank', es: 'Revisar el agua', de: 'Wassertank prüfen' },
+        text: { fr: 'Remplissez d’eau fraîche jusqu’au trait.', en: 'Fill with fresh cold water up to the line.', es: 'Llena con agua fría hasta la línea.', de: 'Mit frischem Wasser bis zur Linie füllen.' },
+      },
+      {
+        x: 77,
+        y: 58,
+        title: { fr: 'Choisir sa capsule', en: 'Pick a pod', es: 'Elegir cápsula', de: 'Kapsel wählen' },
+        text: { fr: 'Prenez une capsule dans le pot et lancez le café.', en: 'Grab a capsule from the jar and brew.', es: 'Toma una cápsula del frasco y prepara tu café.', de: 'Nimm eine Kapsel aus dem Glas und starte.' },
+      },
+    ],
+  },
+];
+
+export async function ensureSeedData(db: D1Database): Promise<void> {
+  const existing = await db.prepare('SELECT COUNT(*) as c FROM spaces').first<{ c: number }>();
+  if (existing && existing.c > 0) return;
+
+  const stmts: D1PreparedStatement[] = [];
+  for (const s of SEED_SPACES) {
+    stmts.push(
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO spaces (id, slug, name, subtitle, wifi, whatsapp, phone, maps_url, highlights_json)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          s.id,
+          s.slug,
+          s.name,
+          s.subtitle,
+          s.wifi,
+          s.whatsapp,
+          s.phone,
+          s.maps_url,
+          JSON.stringify(s.highlights)
+        )
+    );
+  }
+
+  for (const g of SEED_GUIDES) {
+    stmts.push(
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO guides (id, space_id, slug, category, format, image_url, scene_key, title_json, summary_json, items_json)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          g.id,
+          g.space_id,
+          g.slug,
+          g.category,
+          g.format,
+          g.image_url,
+          g.scene_key,
+          JSON.stringify(g.title),
+          JSON.stringify(g.summary),
+          JSON.stringify(g.items)
+        )
+    );
+  }
+
+  await db.batch(stmts);
+}

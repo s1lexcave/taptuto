@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Maison des Tilleuls — Carnet Locataire TAPTUTO</title>
+  <meta name="description" content="Carnet pratique de la maison pour le locataire : électricité, eau, chauffage, gaz, mazout, charges, poubelles et urgences en 1 scan." />
+  <meta name="theme-color" content="#F6F1E7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-desk: #E8E1D3;
+      --cream: #FFFDF7;
+      --ink: #231F20;
+      --ink-soft: #56504D;
+      --terracotta: #D17A58;
+      --sage: #9AB898;
+      --blue: #A5BECE;
+      --ochre: #E6BF73;
+      --sand: #E6D6BF;
+      --alert: #E99B89;
+      --shadow-ink: 3px 3px 0px #231F20;
+      --shadow-ink-sm: 2px 2px 0px #231F20;
+      --radius-card: 18px 20px 16px 20px / 20px 16px 20px 18px;
+      --target-size: 32px;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Patrick Hand', cursive, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--paper-desk);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-wrap: break-word;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+    p { text-wrap: pretty; }
+    svg { max-inline-size: 100%; }
+    :where(button, select, a.btn) { min-block-size: var(--target-size); }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+
+    .desk-wrapper { min-height: 100dvh; display: flex; justify-content: center; align-items: flex-start; }
+    @media (min-width: 768px) {
+      .desk-wrapper {
+        padding: 24px 16px 36px;
+        background-image: radial-gradient(rgba(35,31,32,0.08) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+      }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        min-height: 780px;
+        border: 2.5px solid var(--ink);
+        border-radius: 28px 32px 26px 30px / 30px 26px 32px 28px;
+        box-shadow: 7px 7px 0 var(--ink);
+        overflow: hidden;
+      }
+    }
+
+    .app-header {
+      padding: max(12px, env(safe-area-inset-top, 0px)) 16px 12px;
+      background: var(--paper);
+      border-bottom: 2px dashed rgba(35,31,32,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: none; border: none; padding: 0; text-align: left; cursor: pointer; color: var(--ink);
+    }
+
+    .lang-select {
+      font-family: var(--font-body); font-weight: 700; font-size: 0.85rem;
+      background: var(--cream); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px;
+      padding: 4px 10px; box-shadow: var(--shadow-ink-sm); cursor: pointer;
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sketch-card {
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn {
+      font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
+      color: var(--ink); background: var(--cream);
+      border: 2.2px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow-ink);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 8px 15px; text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease; user-select: none;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; box-shadow: var(--shadow-ink-sm); }
+    .btn-primary { background: var(--terracotta); color: #FFFDF7; }
+    .btn-sage { background: var(--sage); }
+    .btn-blue { background: var(--blue); }
+    .btn-ochre { background: var(--ochre); }
+    .btn-sand { background: var(--sand); }
+
+    .cat-header {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--ink-soft);
+      margin: 16px 0 7px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .hub-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; cursor: pointer; text-align: left; width: 100%;
+    }
+
+    .format-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      margin-top: 3px;
+    }
+
+    /* Frame + Pastilles */
+    .illus-frame {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: var(--cream); border: 2.3px solid var(--ink);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-ink); user-select: none;
+    }
+    .illus-frame svg.scene-svg { width: 100%; height: 100%; display: block; }
+
+    .hotspot {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 2.3px solid var(--ink);
+      box-shadow: 0 0 0 3px #FFF, 2px 3px 0 2px rgba(35,31,32,0.28);
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+      color: var(--ink); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 10; transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hotspot::before { content: ""; position: absolute; inset: -4px; }
+    .hotspot.selected {
+      transform: translate(-50%, -50%) scale(1.18); z-index: 15;
+      box-shadow: 0 0 0 3.5px #FFF, 0 0 0 5.5px var(--ink);
+    }
+    .hotspot.done::after {
+      content: "✓"; position: absolute; top: -6px; right: -6px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--sage); border: 2px solid var(--ink);
+      font-family: var(--font-body); font-size: 0.72rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .c1 { background: var(--ochre); }
+    .c2 { background: var(--blue); }
+    .c3 { background: var(--sage); }
+    .c4 { background: var(--terracotta); color: #FFFDF7; }
+
+    .progress-bar { display: flex; gap: 5px; margin: 10px 0 12px; }
+    .progress-seg {
+      flex: 1; height: 7px; border-radius: 999px;
+      background: rgba(35,31,32,0.14); border: 1.5px solid var(--ink); cursor: pointer;
+    }
+    .progress-seg.active { background: var(--terracotta); }
+    .progress-seg.done { background: var(--sage); }
+
+    /* Fiche Express (Sans photo mais ultra-visuelle !) */
+    .memo-grid { display: grid; gap: 10px; margin-top: 10px; }
+    .memo-block {
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .memo-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 12px; border: 2px solid var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; box-shadow: var(--shadow-ink-sm);
+    }
+    .code-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--paper); border: 1.8px solid var(--ink);
+      border-radius: 10px; padding: 5px 10px; margin-top: 6px;
+      font-family: monospace; font-weight: 700; font-size: 0.88rem;
+    }
+
+    /* Audio wave */
+    .audio-wave { display: inline-flex; align-items: center; gap: 2.5px; height: 14px; }
+    .audio-wave span { display: block; width: 2.5px; height: 5px; background: currentColor; border-radius: 3px; }
+    .is-playing .audio-wave span { animation: waveInk 0.65s ease-in-out infinite; }
+    .is-playing .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .is-playing .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .is-playing .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes waveInk { 0%,100% { height: 4px; } 50% { height: 14px; } }
+
+    dialog {
+      max-width: min(400px, calc(100vw - 24px)); width: 100%;
+      background: var(--paper); color: var(--ink);
+      border: 2.5px solid var(--ink); border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--ink); padding: 18px;
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { background: rgba(35,31,32,0.52); backdrop-filter: blur(3px); overflow: hidden; overscroll-behavior: contain; }
+
+    .cutout-sticker {
+      background: #FFF; border: 2.2px dashed var(--ink);
+      border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px;
+    }
+
+    .toast {
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      opacity: 0; pointer-events: none; z-index: 100;
+      background: var(--ink); color: var(--cream);
+      border: 2px solid var(--cream); border-radius: 999px;
+      padding: 8px 16px; font-size: 0.88rem; font-weight: 700; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-sticker, #printable-sticker * { visibility: visible !important; }
+      #printable-sticker {
+        position: fixed !important; left: 50% !important; top: 50% !important;
+        transform: translate(-50%, -50%) scale(1.3) !important;
+        border: 2.5px dashed #231F20 !important; background: #FFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desk-wrapper">
+    <div class="app-shell">
+      <header class="app-header">
+        <button type="button" class="brand-btn" onclick="goHub()">
+          <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="20" width="36" height="22" rx="4" fill="#FFFDF7" stroke="#231F20" stroke-width="2.4"/>
+            <path d="M4 22 L24 6 L44 22 Z" fill="#D17A58" stroke="#231F20" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="20" y="28" width="8" height="14" rx="2" fill="#E6BF73" stroke="#231F20" stroke-width="2"/>
+          </svg>
+          <div>
+            <div class="font-display" style="font-size:1.35rem; font-weight:700; line-height:1;">Maison des Tilleuls</div>
+            <div class="font-hand" style="font-size:0.98rem; color:var(--ink-soft); margin-top:-2px;">Carnet Locataire · TAPTUTO</div>
+          </div>
+        </button>
+
+        <select id="lang-select" class="lang-select" aria-label="Langue" onchange="setLang(this.value)">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+        </select>
+      </header>
+
+      <main class="app-main" id="app-main"></main>
+    </div>
+  </div>
+
+  <dialog id="share-dialog" closedby="any" aria-labelledby="share-dialog-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h1 id="share-dialog-title" class="font-display" style="font-size:1.45rem;">Sticker QR</h1>
+      <button type="button" class="btn btn-sm btn-sand" onclick="shareDialog.close()" aria-label="Fermer">✕</button>
+    </div>
+    <div id="share-dialog-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       SCÈNES SVG MAISON (TABLEAU ÉLEC, EAU, CHAUDIÈRE, CUVE MAZOUT)
+       ===================================================================== */
+    const SCENES = {
+      breaker: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#F1ECE2"/>
+        <rect x="64" y="26" width="272" height="248" rx="16" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/>
+        <!-- Rangée 1 : Différentiel 30mA + disjoncteurs -->
+        <rect x="86" y="54" width="44" height="58" rx="6" fill="#A5BECE" stroke="#231F20" stroke-width="2.2"/>
+        <rect x="98" y="74" width="20" height="12" rx="3" fill="#231F20"/>
+        <text x="108" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#231F20">30mA</text>
+        <rect x="142" y="54" width="26" height="58" rx="5" fill="#E6D6BF" stroke="#231F20" stroke-width="2"/>
+        <rect x="174" y="54" width="26" height="58" rx="5" fill="#E6D6BF" stroke="#231F20" stroke-width="2"/>
+        <rect x="206" y="54" width="26" height="58" rx="5" fill="#E6D6BF" stroke="#231F20" stroke-width="2"/>
+        <!-- Chauffe-eau HC/HP -->
+        <rect x="248" y="54" width="66" height="58" rx="6" fill="#E6BF73" stroke="#231F20" stroke-width="2.2"/>
+        <text x="281" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#231F20">AUTO</text>
+        <text x="281" y="96" text-anchor="middle" font-size="8.5" fill="#231F20">Eau chaude</text>
+        <!-- Disjoncteur Général en bas -->
+        <rect x="136" y="154" width="128" height="90" rx="10" fill="#4A4543" stroke="#231F20" stroke-width="2.5"/>
+        <rect x="164" y="176" width="72" height="32" rx="6" fill="#D17A58" stroke="#231F20" stroke-width="2.2"/>
+        <text x="200" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFDF7">I / O</text>
+        <text x="200" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFDF7">GÉNÉRAL</text>
+      </svg>`,
+
+      water: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#EDF3F6"/>
+        <!-- Tuyau principal -->
+        <rect x="30" y="132" width="340" height="24" rx="6" fill="#B5CEDE" stroke="#231F20" stroke-width="2.5"/>
+        <!-- Vanne d'arrêt générale rouge (quart de tour) -->
+        <circle cx="116" cy="144" r="20" fill="#FFFDF7" stroke="#231F20" stroke-width="2.4"/>
+        <rect x="108" y="88" width="16" height="58" rx="6" fill="#D17A58" stroke="#231F20" stroke-width="2.3"/>
+        <!-- Compteur d'eau -->
+        <circle cx="222" cy="144" r="36" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/>
+        <rect x="196" y="132" width="52" height="20" rx="4" fill="#231F20"/>
+        <text x="222" y="146" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#FFFDF7">04281</text>
+        <!-- Robinet purge jardin -->
+        <rect x="304" y="156" width="18" height="58" rx="5" fill="#B5CEDE" stroke="#231F20" stroke-width="2.3"/>
+        <circle cx="313" cy="214" r="14" fill="#9AB898" stroke="#231F20" stroke-width="2.2"/>
+      </svg>`,
+
+      boiler: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#F4EFE6"/>
+        <rect x="106" y="28" width="188" height="236" rx="18" fill="#FFFDF7" stroke="#231F20" stroke-width="2.6"/>
+        <!-- Écran température -->
+        <rect x="136" y="60" width="128" height="54" rx="10" fill="#A5BECE" stroke="#231F20" stroke-width="2.2"/>
+        <text x="200" y="95" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#231F20">19.5°C</text>
+        <!-- Manomètre pression -->
+        <circle cx="156" cy="176" r="28" fill="#E6D6BF" stroke="#231F20" stroke-width="2.3"/>
+        <path d="M138 176 A18 18 0 0 1 174 176" fill="none" stroke="#9AB898" stroke-width="6"/>
+        <line x1="156" y1="176" x2="164" y2="158" stroke="#D17A58" stroke-width="3" stroke-linecap="round"/>
+        <text x="156" y="196" text-anchor="middle" font-size="9" font-weight="700" fill="#231F20">1.5 bar</text>
+        <!-- Sélecteur Été / Hiver -->
+        <circle cx="244" cy="176" r="26" fill="#E6BF73" stroke="#231F20" stroke-width="2.3"/>
+        <text x="244" y="181" text-anchor="middle" font-size="14">☀️ / ❄️</text>
+        <!-- Vanne remplissage dessous -->
+        <rect x="176" y="264" width="48" height="16" rx="6" fill="#5D8AA8" stroke="#231F20" stroke-width="2.2"/>
+      </svg>`,
+
+      oil: `<svg class="scene-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#EFEAE0"/>
+        <!-- Cuve à mazout / fioul -->
+        <rect x="74" y="68" width="252" height="168" rx="26" fill="#D7D2C9" stroke="#231F20" stroke-width="2.8"/>
+        <!-- Niveau liquide -->
+        <path d="M76 168 H324 V210 Q324 234 300 234 H100 Q76 234 76 210 Z" fill="#D17A58" opacity="0.85"/>
+        <line x1="76" y1="168" x2="324" y2="168" stroke="#231F20" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <!-- Jauge sur le dessus -->
+        <circle cx="200" cy="68" r="26" fill="#FFFDF7" stroke="#231F20" stroke-width="2.5"/>
+        <line x1="200" y1="68" x2="214" y2="56" stroke="#D17A58" stroke-width="3" stroke-linecap="round"/>
+        <text x="200" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#231F20">Niveau ~40%</text>
+        <text x="200" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFDF7">Commander sous 25%</text>
+      </svg>`
+    };
+
+    /* =====================================================================
+       DONNÉES : 3 FORMATS MIXTES (PASTILLES + ÉTAPES + FICHES EXPRESS SANS PHOTO)
+       ===================================================================== */
+    const UI = {
+      fr: {
+        bannerTitle: 'Bienvenue chez vous 🏡',
+        bannerSub: 'Tout le mode d’emploi technique de la maison, les charges et les urgences — sans classeur papier.',
+        ownerBtn: '📞 Propriétaire',
+        emergencyBtn: '🚨 Urgences',
+        backHub: '← Carnet maison',
+        listen: 'Écouter',
+        playing: 'Lecture...',
+        next: 'Suivant →',
+        prev: '← Préc.',
+        done: 'Vu',
+        allDone: 'Parfait, c’est noté ! ✓',
+        copy: 'Copier',
+        copied: 'Copié !',
+        call: 'Appeler',
+        qrHubBtn: 'Sticker QR à coller dans l’entrée',
+        printBtn: '🖨️ Imprimer le sticker QR',
+        copyLink: 'Copier le lien',
+        scanHint: 'Scanne-moi pour le guide de la maison !',
+        cats: {
+          tech: '⚡ Eau & Électricité (Pastilles photo)',
+          heat: '🔥 Chauffage, Gaz & Mazout',
+          memo: '📋 Fiches Express (Sans photo · 1-tap)'
+        },
+        badges: {
+          hotspots: (n) => `🎯 ${n} pastilles sur photo`,
+          cards: (n) => `🃏 ${n} étapes rapides`,
+          memo: '⚡ Fiche Express (sans photo)'
+        }
+      },
+      en: {
+        bannerTitle: 'Welcome home 🏡',
+        bannerSub: 'Every technical guide for the house, utilities, charges and emergency numbers — zero paper binder.',
+        ownerBtn: '📞 Landlord',
+        emergencyBtn: '🚨 Emergencies',
+        backHub: '← House handbook',
+        listen: 'Listen',
+        playing: 'Playing...',
+        next: 'Next →',
+        prev: '← Prev',
+        done: 'Got it',
+        allDone: 'All clear! ✓',
+        copy: 'Copy',
+        copied: 'Copied!',
+        call: 'Call',
+        qrHubBtn: 'QR Sticker for the hallway',
+        printBtn: '🖨️ Print QR sticker',
+        copyLink: 'Copy link',
+        scanHint: 'Scan me for the house handbook!',
+        cats: {
+          tech: '⚡ Water & Electricity (Photo pins)',
+          heat: '🔥 Heating, Gas & Heating Oil',
+          memo: '📋 Quick Memo Cards (No photo · 1-tap)'
+        },
+        badges: {
+          hotspots: (n) => `🎯 ${n} photo stickers`,
+          cards: (n) => `🃏 ${n} quick steps`,
+          memo: '⚡ Quick Memo (no photo)'
+        }
+      }
+    };
+
+    const GUIDES = [
+      /* FORMAT 1 : PHOTO + PASTILLES 1-2-3 */
+      {
+        id: 'electricite',
+        catKey: 'tech',
+        format: 'hotspots',
+        slug: 'maison-electricite',
+        scene: 'breaker',
+        title: { fr: '⚡ Tableau électrique & Coupure', en: '⚡ Fuse Box & Power Cut' },
+        steps: [
+          {
+            x: 50, y: 64,
+            title: { fr: 'Disjoncteur général (I / O)', en: 'Main breaker (I / O)' },
+            text: { fr: 'En cas de coupure totale, vérifiez qu’il est sur I. S’il saute à nouveau, baissez d’abord les petits interrupteurs du haut.', en: 'If all power is out, check it is set to I. If it trips again, switch off the small top breakers first.' }
+          },
+          {
+            x: 27, y: 28,
+            title: { fr: 'Interrupteur différentiel 30mA', en: '30mA RCD switch' },
+            text: { fr: 'Si une seule zone (cuisine ou salon) coupe, relevez simplement ce levier bleu. Débranchez l’appareil en cause si ça ressaute.', en: 'If only one room loses power, flip this blue switch back up. Unplug the faulty appliance if it trips again.' }
+          },
+          {
+            x: 70, y: 28,
+            title: { fr: 'Chauffe-eau : laisser sur AUTO', en: 'Water heater: keep on AUTO' },
+            text: { fr: 'Laissez le sélecteur sur AUTO pour chauffer en Heures Creuses (22h30–6h30) et économiser sur votre facture.', en: 'Keep on AUTO so it heats during off-peak hours (10:30 PM – 6:30 AM) and lowers your bill.' }
+          }
+        ]
+      },
+      {
+        id: 'eau',
+        catKey: 'tech',
+        format: 'hotspots',
+        slug: 'maison-eau',
+        scene: 'water',
+        title: { fr: '💧 Couper l’Eau & Compteur', en: '💧 Water Shut-off & Meter' },
+        steps: [
+          {
+            x: 29, y: 38,
+            title: { fr: 'Vanne d’arrêt générale (fuite)', en: 'Main shut-off valve (leak)' },
+            text: { fr: 'Tournez la poignée rouge d’un quart de tour (perpendiculaire au tuyau) pour couper immédiatement toute l’eau de la maison.', en: 'Turn the red handle a quarter-turn (perpendicular to the pipe) to shut off all water immediately.' }
+          },
+          {
+            x: 55, y: 48,
+            title: { fr: 'Relever le compteur d’eau', en: 'Read the water meter' },
+            text: { fr: 'Notez uniquement les 5 chiffres blancs sur fond noir (m³) pour votre relevé annuel ou état des lieux.', en: 'Only record the 5 white digits on black background (m³) for your annual meter reading.' }
+          },
+          {
+            x: 78, y: 71,
+            title: { fr: 'Hors-gel robinet extérieur (Hiver)', en: 'Winter frost shut-off (Garden)' },
+            text: { fr: 'Avant les premières gelées (novembre), fermez la vanne verte puis ouvrez le robinet du jardin pour purger le tuyau.', en: 'Before the first frost (November), close the green valve and open the garden tap to drain the pipe.' }
+          }
+        ]
+      },
+      {
+        id: 'chaudiere',
+        catKey: 'heat',
+        format: 'hotspots',
+        slug: 'maison-chaudiere',
+        scene: 'boiler',
+        title: { fr: '🔥 Chaudière Gaz & Thermostat', en: '🔥 Gas Boiler & Thermostat' },
+        steps: [
+          {
+            x: 61, y: 58,
+            title: { fr: 'Passer en mode Été / Hiver', en: 'Switch Summer / Winter mode' },
+            text: { fr: '☀️ Été = eau chaude seule. ❄️ Hiver = eau chaude + radiateurs. Température éco recommandée : 19°C le jour, 17°C la nuit.', en: '☀️ Summer = hot water only. ❄️ Winter = hot water + radiators. Recommended eco setting: 19°C day, 17°C night.' }
+          },
+          {
+            x: 39, y: 58,
+            title: { fr: 'Vérifier la pression (1 à 1.5 bar)', en: 'Check pressure (1 to 1.5 bar)' },
+            text: { fr: 'L’aiguille doit rester dans la zone verte. Sous 1 bar, la chaudière se met en sécurité et clignote rouge.', en: 'The needle must stay in the green zone. Below 1 bar, the boiler enters safety lock.' }
+          },
+          {
+            x: 50, y: 90,
+            title: { fr: 'Remettre de la pression', en: 'Top up pressure' },
+            text: { fr: 'Ouvrez doucement le petit robinet bleu sous la chaudière jusqu’à atteindre 1.5 bar, puis refermez bien !', en: 'Slowly open the small blue tap underneath until it reaches 1.5 bar, then close firmly!' }
+          }
+        ]
+      },
+      /* FORMAT 2 : ÉTAPES / CARTES 1-2-3 */
+      {
+        id: 'mazout',
+        catKey: 'heat',
+        format: 'cards',
+        slug: 'maison-mazout',
+        scene: 'oil',
+        title: { fr: '🛢️ Cuve à Mazout / Fioul', en: '🛢️ Heating Oil Tank' },
+        steps: [
+          {
+            scene: 'oil',
+            title: { fr: '1. Lire la jauge (seuil 25%)', en: '1. Check gauge (25% threshold)' },
+            text: { fr: 'La cuve fait 2000 L. Dès que l’aiguille descend sous 25% (~500 L), prévoyez une livraison pour éviter d’aspirer les dépôts du fond.', en: 'The tank holds 2,000 L. Order a refill once below 25% (~500 L) to avoid drawing sludge from the bottom.' }
+          },
+          {
+            scene: 'boiler',
+            title: { fr: '2. Couper la chaudière avant livraison !', en: '2. Turn off boiler before delivery!' },
+            text: { fr: 'Très important : éteignez la chaudière pendant le remplissage et attendez 2 heures après le départ du camion avant de la rallumer.', en: 'Very important: turn off the boiler during delivery and wait 2 hours afterwards before restarting.' }
+          },
+          {
+            scene: 'oil',
+            title: { fr: '3. Fournisseur habituel', en: '3. Regular supplier' },
+            text: { fr: 'Fioul Express Région (04 72 00 11 22) connaît déjà l’accès au tuyau de remplissage côté garage.', en: 'Fioul Express Région (04 72 00 11 22) already knows where the garage filler pipe is.' }
+          }
+        ]
+      },
+      /* FORMAT 3 : FICHES EXPRESS SANS PHOTO (ULTRA-VISUELLES & 1-TAP) */
+      {
+        id: 'charges',
+        catKey: 'memo',
+        format: 'memo',
+        slug: 'maison-charges',
+        title: { fr: '💶 Charges, Compteurs & Entretien', en: '💶 Utilities, Meters & Maintenance' },
+        summary: {
+          fr: 'Pas besoin de photo ici : les numéros de compteurs copiables en 1 tap et qui s’occupe de quoi.',
+          en: 'No photo needed: 1-tap copyable meter IDs and who covers what.'
+        },
+        blocks: [
+          {
+            icon: '⚡', bg: 'var(--ochre)',
+            title: { fr: 'Électricité — N° PDL (Linky)', en: 'Electricity — Meter ID (PDL)' },
+            text: { fr: 'Contrat à votre nom. Copiez ce numéro pour votre fournisseur :', en: 'Contract under your name. Copy this ID for your provider:' },
+            copyValue: '24189045123876'
+          },
+          {
+            icon: '🔥', bg: 'var(--blue)',
+            title: { fr: 'Gaz — N° PCE', en: 'Gas — Meter ID (PCE)' },
+            text: { fr: 'Relevé automatique. Numéro du point de comptage :', en: 'Automatic reading. Meter reference number:' },
+            copyValue: 'GI209481'
+          },
+          {
+            icon: '🧾', bg: 'var(--sage)',
+            title: { fr: 'Inclus dans vos charges mensuelles', en: 'Included in monthly charges' },
+            text: { fr: 'Provision eau froide + taxe ordures ménagères (TEOM) + entretien des haies communes. Régularisation 1 fois/an.', en: 'Cold water provision + trash tax + shared hedge maintenance. Annual adjustment.' }
+          },
+          {
+            icon: '🛠️', bg: 'var(--sand)',
+            title: { fr: 'Entretien chaudière (1× / an)', en: 'Boiler service (once a year)' },
+            text: { fr: 'Obligatoire chaque automne (à la charge du locataire). Envoyez simplement l’attestation PDF au propriétaire.', en: 'Required every autumn (tenant responsibility). Just send the PDF certificate to the landlord.' }
+          }
+        ]
+      },
+      {
+        id: 'poubelles',
+        catKey: 'memo',
+        format: 'memo',
+        slug: 'maison-poubelles',
+        title: { fr: '🗑️ Poubelles, Tri & Jardin', en: '🗑️ Trash, Recycling & Garden' },
+        summary: {
+          fr: 'Sortez les bacs la veille au soir devant le portail.',
+          en: 'Put bins out the evening before in front of the gate.'
+        },
+        blocks: [
+          {
+            icon: '🟡', bg: 'var(--ochre)',
+            title: { fr: 'Mardi soir → Bac Jaune (Tri)', en: 'Tuesday evening → Yellow Bin' },
+            text: { fr: 'Emballages plastique, cartons pliés, boîtes de conserve, briques de lait (en vrac, sans sac fermé).', en: 'Plastic packaging, folded cardboard, cans, cartons (loose, no tied bags).' }
+          },
+          {
+            icon: '⬛', bg: 'var(--sand)',
+            title: { fr: 'Jeudi soir → Bac Gris (Ordures)', en: 'Thursday evening → Grey Bin' },
+            text: { fr: 'Ordures ménagères en sacs fermés.', en: 'Household waste in closed bags.' }
+          },
+          {
+            icon: '🍾', bg: 'var(--sage)',
+            title: { fr: 'Verre & Compost', en: 'Glass & Compost' },
+            text: { fr: 'Benne à verre à 200 m au bout de la rue. Bac à compost au fond du jardin (épluchures & marc de café).', en: 'Glass bank 200m down the street. Compost bin at the back of the garden.' }
+          }
+        ]
+      },
+      {
+        id: 'urgences',
+        catKey: 'memo',
+        format: 'memo',
+        slug: 'maison-urgences',
+        title: { fr: '🚨 Contacts & Dépannage 1-tap', en: '🚨 Emergency Contacts (1-tap)' },
+        summary: {
+          fr: 'En cas d’odeur de gaz, sortez d’abord et appelez depuis l’extérieur.',
+          en: 'If you smell gas, step outside first and call from outdoors.'
+        },
+        blocks: [
+          {
+            icon: '🏡', bg: 'var(--sage)',
+            title: { fr: 'Propriétaire (Marc)', en: 'Landlord (Marc)' },
+            text: { fr: 'Pour toute question sur la maison ou travaux.', en: 'For any house question or repair.' },
+            callNumber: '+33612345678'
+          },
+          {
+            icon: '🔧', bg: 'var(--blue)',
+            title: { fr: 'Chauffagiste & Plombier (Atelier Martin)', en: 'Heating & Plumber (Atelier Martin)' },
+            text: { fr: 'Connaît l’installation gaz/mazout de la maison.', en: 'Knows the house heating & plumbing.' },
+            callNumber: '+33472003344'
+          },
+          {
+            icon: '🚨', bg: 'var(--alert)',
+            title: { fr: 'Urgence Sécurité Gaz (GRDF 24h/24)', en: 'Gas Emergency (GRDF 24/7)' },
+            text: { fr: 'Numéro vert gratuit en cas de fuite ou odeur de gaz.', en: 'Free 24/7 emergency line for gas leaks.' },
+            callNumber: '0800473333'
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       LOGIQUE & RENDU
+       ===================================================================== */
+    const state = { lang: 'fr', activeGuideId: null, stepIdx: 0, checked: {}, playing: false, playTimer: null };
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function loc(v) { return typeof v === 'string' ? v : (v[state.lang] || v.fr || v.en || ''); }
+
+    let toastT = null;
+    function showToast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m; el.classList.add('show');
+      clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    async function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+      } catch (_) {}
+      if (msg) showToast(msg);
+    }
+
+    function stopAudio() {
+      clearTimeout(state.playTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.playing = false;
+      document.querySelectorAll('.voice-btn').forEach((b) => {
+        b.classList.remove('is-playing');
+        const l = b.querySelector('.voice-lbl');
+        if (l) l.textContent = UI[state.lang].listen;
+      });
+    }
+
+    function speakText(text, btn) {
+      if (state.playing) { stopAudio(); return; }
+      stopAudio();
+      state.playing = true;
+      btn.classList.add('is-playing');
+      const l = btn.querySelector('.voice-lbl');
+      if (l) l.textContent = UI[state.lang].playing;
+      if ('speechSynthesis' in window) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = state.lang === 'en' ? 'en-US' : 'fr-FR';
+          u.onend = stopAudio; u.onerror = stopAudio;
+          window.speechSynthesis.speak(u);
+          state.playTimer = setTimeout(stopAudio, 14000);
+          return;
+        } catch (_) {}
+      }
+      state.playTimer = setTimeout(stopAudio, 3000);
+    }
+
+    function generateQrSvg(seed) {
+      const size = 21; let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const isF = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const f = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" rx="1.2" fill="#231F20"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx="0.6" fill="#FFFDF7"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="0.4" fill="#231F20"/>`;
+      let out = f(0,0) + f(size-7,0) + f(0,size-7);
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isF(r, c)) continue;
+          const v = Math.abs((r * 31 + c * 17 + h) ^ (r * c * 13));
+          if (v % 11 < 5) out += `<rect x="${c}" y="${r}" width="0.92" height="0.92" rx="0.2" fill="#231F20"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function setLang(l) { stopAudio(); state.lang = l; document.documentElement.lang = l; render(); }
+    function goHub() { stopAudio(); state.activeGuideId = null; render(); }
+    function openGuide(id) { stopAudio(); state.activeGuideId = id; state.stepIdx = 0; render(); }
+
+    function render() {
+      document.getElementById('lang-select').value = state.lang;
+      const main = document.getElementById('app-main');
+      if (!state.activeGuideId) renderHub(main);
+      else {
+        const g = GUIDES.find((x) => x.id === state.activeGuideId);
+        if (!g) return goHub();
+        if (g.format === 'memo') renderMemoGuide(main, g);
+        else renderVisualGuide(main, g);
+      }
+    }
+
+    function renderHub(main) {
+      const t = UI[state.lang];
+      const cats = ['tech', 'heat', 'memo'];
+
+      const catsHtml = cats.map((ck) => {
+        const items = GUIDES.filter((g) => g.catKey === ck);
+        return `
+          <div class="cat-header">${esc(t.cats[ck])}</div>
+          <div style="display:grid; gap:10px;">
+            ${items.map((g) => {
+              const badge = g.format === 'memo'
+                ? t.badges.memo
+                : g.format === 'cards' ? t.badges.cards(g.steps.length) : t.badges.hotspots(g.steps.length);
+              return `
+                <button type="button" class="sketch-card hub-item" onclick="openGuide('${esc(g.id)}')">
+                  <div>
+                    <div style="font-weight:700; font-size:1.02rem;">${esc(loc(g.title))}</div>
+                    <span class="format-tag">${esc(badge)}</span>
+                  </div>
+                  <span class="btn btn-sm btn-sand" aria-hidden="true">→</span>
+                </button>`;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="sketch-card" style="padding:14px; background:linear-gradient(135deg, #FFF6E3 0%, #EFF5EC 100%); margin-bottom:12px;">
+          <h1 class="font-display" style="font-size:1.55rem; line-height:1.08;">${esc(t.bannerTitle)}</h1>
+          <p style="margin:5px 0 12px; font-size:0.9rem; color:var(--ink-soft);">${esc(t.bannerSub)}</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <a href="tel:+33612345678" class="btn btn-sm btn-sage">${esc(t.ownerBtn)}</a>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openGuide('urgences')">${esc(t.emergencyBtn)}</button>
+          </div>
+        </div>
+
+        ${catsHtml}
+
+        <div style="margin-top:22px; padding-top:14px; border-top:2px dashed rgba(35,31,32,0.18); display:grid; gap:10px; text-align:center;">
+          <button type="button" class="btn btn-sm btn-ochre" onclick="openQr('hub')">🏷️ ${esc(t.qrHubBtn)}</button>
+          <a href="app.html" style="font-family:var(--font-hand); font-size:1.15rem; color:var(--ink-soft); text-decoration:underline; text-decoration-style:wavy;">
+            ← Retour à la démo Taptuto
+          </a>
+        </div>
+      `;
+    }
+
+    /* FORMAT 1 (PASTILLES) & FORMAT 2 (ÉTAPES) */
+    function renderVisualGuide(main, g) {
+      const t = UI[state.lang];
+      const step = g.steps[state.stepIdx];
+      const key = `${g.id}-${state.stepIdx}`;
+      const isChecked = !!state.checked[key];
+      const allDone = g.steps.every((_, i) => state.checked[`${g.id}-${i}`]);
+
+      const pinsHtml = g.format === 'hotspots'
+        ? g.steps.map((s, idx) => `
+            <button type="button"
+              class="hotspot c${(idx % 4) + 1} ${idx === state.stepIdx ? 'selected' : ''} ${state.checked[`${g.id}-${idx}`] ? 'done' : ''}"
+              style="left:${s.x}%; top:${s.y}%;"
+              onclick="selectStep(${idx})" aria-label="Étape ${idx + 1}">${idx + 1}</button>
+          `).join('')
+        : `<div style="position:absolute; top:10px; left:10px; background:var(--ink); color:var(--cream); padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">
+             ${state.stepIdx + 1} / ${g.steps.length}
+           </div>`;
+
+      const progressHtml = g.steps.map((_, i) => `
+        <button type="button" class="progress-seg ${i === state.stepIdx ? 'active' : ''} ${state.checked[`${g.id}-${i}`] ? 'done' : ''}"
+          onclick="selectStep(${i})" aria-label="Étape ${i + 1}"></button>
+      `).join('');
+
+      const spoken = `${loc(step.title)}. ${loc(step.text)}`;
+
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="goHub()">${esc(t.backHub)}</button>
+          <button type="button" class="btn btn-sm" onclick="openQr('${esc(g.id)}')">QR ↗</button>
+        </div>
+
+        <h1 class="font-display" style="font-size:1.5rem; margin-bottom:8px;">${esc(loc(g.title))}</h1>
+
+        <div class="illus-frame">
+          ${SCENES[step.scene || g.scene]}
+          ${pinsHtml}
+        </div>
+
+        <div class="progress-bar">${progressHtml}</div>
+
+        <div class="sketch-card" style="padding:14px 15px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="c${(state.stepIdx % 4) + 1}" style="width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); display:inline-flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                ${state.stepIdx + 1}
+              </span>
+              <h2 style="font-size:1.05rem;">${esc(loc(step.title))}</h2>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleDone('${esc(key)}')" style="width:20px; height:20px; accent-color:var(--sage);" />
+              ${esc(t.done)}
+            </label>
+          </div>
+          <p style="margin:6px 0 14px; color:var(--ink-soft); font-size:0.96rem;">${esc(loc(step.text))}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary voice-btn" id="voice-btn">
+              <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span class="voice-lbl">${esc(t.listen)}</span>
+            </button>
+            <div style="display:flex; gap:6px;">
+              ${state.stepIdx > 0 ? `<button type="button" class="btn btn-sm btn-sand" onclick="selectStep(${state.stepIdx - 1})">${esc(t.prev)}</button>` : ''}
+              ${state.stepIdx < g.steps.length - 1
+                ? `<button type="button" class="btn btn-sm btn-sage" onclick="selectStep(${state.stepIdx + 1})">${esc(t.next)}</button>`
+                : `<button type="button" class="btn btn-sm btn-ochre" onclick="finishGuide('${esc(key)}')">${esc(allDone ? t.allDone : '✓ OK')}</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('voice-btn').addEventListener('click', function () { speakText(spoken, this); });
+    }
+
+    /* FORMAT 3 : FICHE EXPRESS SANS PHOTO (ULTRA-VISUELLE & 1-TAP) */
+    function renderMemoGuide(main, g) {
+      const t = UI[state.lang];
+      const fullSpoken = g.blocks.map((b) => `${loc(b.title)}. ${loc(b.text)}`).join(' ');
+
+      const blocksHtml = g.blocks.map((b) => `
+        <div class="sketch-card memo-block">
+          <div class="memo-icon" style="background:${b.bg};">${b.icon}</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:700; font-size:0.98rem;">${esc(loc(b.title))}</div>
+            <p style="margin:3px 0 0; font-size:0.9rem; color:var(--ink-soft);">${esc(loc(b.text))}</p>
+            ${b.copyValue ? `
+              <div class="code-pill">
+                <span>${esc(b.copyValue)}</span>
+                <button type="button" class="btn btn-sm btn-sand" style="padding:3px 9px; min-block-size:28px;" onclick="copyText('${esc(b.copyValue)}', '${esc(t.copied)}')">${esc(t.copy)}</button>
+              </div>
+            ` : ''}
+            ${b.callNumber ? `
+              <div style="margin-top:8px;">
+                <a href="tel:${esc(b.callNumber)}" class="btn btn-sm btn-primary">📞 ${esc(t.call)} · ${esc(b.callNumber)}</a>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-sand" onclick="goHub()">${esc(t.backHub)}</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-primary voice-btn" id="memo-voice-btn">
+              <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span class="voice-lbl">${esc(t.listen)}</span>
+            </button>
+            <button type="button" class="btn btn-sm" onclick="openQr('${esc(g.id)}')">QR ↗</button>
+          </div>
+        </div>
+
+        <h1 class="font-display" style="font-size:1.55rem;">${esc(loc(g.title))}</h1>
+        <p style="margin:4px 0 12px; font-size:0.9rem; color:var(--ink-soft);">${esc(loc(g.summary))}</p>
+
+        <div class="memo-grid">${blocksHtml}</div>
+      `;
+
+      document.getElementById('memo-voice-btn').addEventListener('click', function () { speakText(fullSpoken, this); });
+    }
+
+    function selectStep(i) { stopAudio(); state.stepIdx = i; render(); }
+    function toggleDone(k) { state.checked[k] = !state.checked[k]; render(); }
+    function finishGuide(k) { state.checked[k] = true; showToast(UI[state.lang].allDone); render(); }
+
+    const shareDialog = document.getElementById('share-dialog');
+    function openQr(target) {
+      const t = UI[state.lang];
+      let title = 'Maison des Tilleuls';
+      let url = 'taptuto.com/h/maison-des-tilleuls';
+      if (target !== 'hub') {
+        const g = GUIDES.find((x) => x.id === target);
+        if (g) { title = loc(g.title); url = `taptuto.com/g/${g.slug}`; }
+      }
+      const qr = generateQrSvg(url);
+      document.getElementById('share-dialog-body').innerHTML = `
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="width:168px; height:168px; margin:0 auto 10px; padding:10px; background:#FFF; border:2.2px solid var(--ink); border-radius:16px;">${qr}</div>
+          <div style="font-family:monospace; font-size:0.88rem; font-weight:700; margin-bottom:10px;">${esc(url)}</div>
+          <button type="button" class="btn btn-sm btn-sand" onclick="copyText('https://${esc(url)}', '${esc(t.copied)}')">📋 ${esc(t.copyLink)}</button>
+        </div>
+        <div id="printable-sticker" class="cutout-sticker" style="margin:12px 0;">
+          <div style="width:72px; height:72px; flex-shrink:0;">${qr}</div>
+          <div>
+            <div style="font-weight:700; font-size:1rem;">${esc(title)}</div>
+            <div class="font-hand" style="font-size:1.08rem; color:var(--ink-soft);">${esc(t.scanHint)}</div>
+            <div style="font-size:0.78rem; color:var(--terracotta); font-weight:700;">taptuto.com</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ochre" style="width:100%;" onclick="window.print()">${esc(t.printBtn)}</button>
+      `;
+      shareDialog.showModal();
+    }
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOut = false;
+      shareDialog.addEventListener('pointerdown', (e) => { downOut = outside(e, shareDialog); });
+      shareDialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, shareDialog)) shareDialog.close(); });
+    }
+
+    render();
+  </script>
+</body>
+</html>
