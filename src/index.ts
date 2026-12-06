@@ -7,18 +7,29 @@ import { renderGuideReader, renderLanding, renderSpaceHub, renderStudio } from '
 
 const app = new Hono<{ Bindings: Env }>();
 
+function parseMaybeJsonI18n(raw: unknown): Record<string, string> | string {
+  const s = String(raw || '');
+  if (s.startsWith('{')) {
+    try {
+      return JSON.parse(s) as Record<string, string>;
+    } catch {
+      return s;
+    }
+  }
+  return s;
+}
+
 function mapSpace(row: Record<string, unknown>): Space {
   return {
     id: String(row.id),
     slug: String(row.slug),
     name: String(row.name),
-    subtitle: String(row.subtitle || ''),
+    subtitle: parseMaybeJsonI18n(row.subtitle),
     cover_url: String(row.cover_url || ''),
     wifi: String(row.wifi || ''),
     whatsapp: String(row.whatsapp || ''),
     phone: String(row.phone || ''),
     maps_url: String(row.maps_url || ''),
-    highlights: JSON.parse(String(row.highlights_json || '[]')),
     created_at: String(row.created_at || ''),
   };
 }
@@ -138,12 +149,12 @@ app.post('/api/spaces', async (c) => {
       id,
       slug,
       name,
-      body.subtitle || '',
+      typeof body.subtitle === 'string' ? body.subtitle : JSON.stringify(body.subtitle || ''),
       body.wifi || '',
       body.whatsapp || '',
       body.phone || body.whatsapp || '',
       body.maps_url || '',
-      JSON.stringify(body.highlights || [])
+      '[]'
     )
     .run();
 

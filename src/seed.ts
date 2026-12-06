@@ -5,37 +5,49 @@ const SEED_SPACES: Space[] = [
     id: 'sp-olas',
     slug: 'olas-de-chile',
     name: 'Olas de Chile Ecocamp',
-    subtitle: 'Alto Punta de Lobos, Pichilemu · 100% Solar',
+    subtitle: {
+      fr: 'Alto Punta de Lobos, Pichilemu · 100% solaire · Check-in 15h',
+      en: 'Alto Punta de Lobos, Pichilemu · 100% solar · Check-in 3 PM',
+      es: 'Alto Punta de Lobos, Pichilemu · 100% solar · Check-in 15:00',
+      de: 'Alto Punta de Lobos, Pichilemu · 100% Solar · Check-in 15:00',
+    },
     cover_url: '/photos/olas-camp.webp',
     wifi: '',
     whatsapp: '+56954504499',
     phone: '+56954504499',
     maps_url: 'https://www.google.com/maps/search/Olas+de+Chile+Ecocamp+Pichilemu',
-    highlights: ['Check-in 15:00 · Out 12:00', 'Showers 09:00–17:00', 'Quiet 00:00', 'Pet Friendly'],
   },
   {
     id: 'sp-tilleuls',
     slug: 'maison-des-tilleuls',
     name: 'Maison des Tilleuls',
-    subtitle: 'Carnet pratique locataire · Eau, Élec, Chauffage & Charges',
+    subtitle: {
+      fr: 'Carnet locataire · Eau, électricité, chauffage & charges',
+      en: 'Tenant handbook · Water, power, heating & utilities',
+      es: 'Guía del inquilino · Agua, luz, calefacción y gastos',
+      de: 'Mieter-Handbuch · Wasser, Strom, Heizung & Nebenkosten',
+    },
     cover_url: '/photos/breaker-panel.jpg',
     wifi: 'Tilleuls-Fibre-26',
     whatsapp: '+33612345678',
     phone: '+33612345678',
     maps_url: '',
-    highlights: ['Location longue durée', 'Chauffage Gaz/Mazout', 'Entretien 1×/an'],
   },
   {
     id: 'sp-aji',
     slug: 'aji-hostal',
     name: 'Ají Hostal',
-    subtitle: 'Pisco Night every night at 8 PM on the patio',
+    subtitle: {
+      fr: 'Pisco Night tous les soirs à 20h au patio · Bienvenue !',
+      en: 'Pisco Night every night at 8 PM on the patio · Welcome!',
+      es: 'Pisco Night todas las noches a las 20h en el patio · ¡Bienvenidos!',
+      de: 'Pisco Night jeden Abend um 20 Uhr im Patio · Willkommen!',
+    },
     cover_url: '/photos/aji-patio.jpg',
     wifi: 'nx863aji',
     whatsapp: '+56997730674',
     phone: '+56997730674',
     maps_url: '',
-    highlights: ['Wi-Fi rapide', 'Laverie 24h', 'Check-in autonome'],
   },
 ];
 
@@ -434,13 +446,13 @@ export async function ensureSeedData(db: D1Database): Promise<void> {
           s.id,
           s.slug,
           s.name,
-          s.subtitle,
+          typeof s.subtitle === 'string' ? s.subtitle : JSON.stringify(s.subtitle),
           s.cover_url || '',
           s.wifi,
           s.whatsapp,
           s.phone,
           s.maps_url,
-          JSON.stringify(s.highlights)
+          '[]'
         )
     );
   }

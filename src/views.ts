@@ -2,6 +2,131 @@ import { SCENES } from './scenes';
 import { BASE_CSS } from './styles';
 import { CATEGORIES, escHtml, type Guide, type Lang, type Space, tText } from './types';
 
+const UI_I18N: Record<
+  Lang,
+  {
+    copy: string;
+    copied: string;
+    call: string;
+    maps: string;
+    photoGuide: string;
+    stepsWord: string;
+    memoCard: string;
+    madeWith: string;
+    createFree: string;
+    qrTitle: string;
+    copyLink: string;
+    linkCopied: string;
+    printSticker: string;
+    scanHubHint: string;
+    scanGuideHint: string;
+    step: string;
+    prev: string;
+    next: string;
+    restart: string;
+    listen: string;
+    open: string;
+    noItems: string;
+  }
+> = {
+  fr: {
+    copy: 'Copier',
+    copied: 'Copié ✓',
+    call: 'Appeler',
+    maps: 'Itinéraire',
+    photoGuide: 'Guide photo',
+    stepsWord: 'étapes',
+    memoCard: 'Fiche info',
+    madeWith: 'Créé avec',
+    createFree: 'Créer le mien gratuitement →',
+    qrTitle: 'Partager & Sticker QR',
+    copyLink: 'Copier le lien',
+    linkCopied: 'Lien copié ✓',
+    printSticker: 'Imprimer sticker',
+    scanHubHint: 'Scannez pour le guide pratique',
+    scanGuideHint: 'Scannez pour le mode d’emploi',
+    step: 'Étape',
+    prev: '← Précédent',
+    next: 'Suivant →',
+    restart: '↺ Étape 1',
+    listen: 'Écouter',
+    open: 'Ouvrir',
+    noItems: 'Aucune étape.',
+  },
+  en: {
+    copy: 'Copy',
+    copied: 'Copied ✓',
+    call: 'Call',
+    maps: 'Directions',
+    photoGuide: 'Photo guide',
+    stepsWord: 'steps',
+    memoCard: 'Info card',
+    madeWith: 'Made with',
+    createFree: 'Create mine for free →',
+    qrTitle: 'Share & QR Sticker',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied ✓',
+    printSticker: 'Print sticker',
+    scanHubHint: 'Scan for the practical guide',
+    scanGuideHint: 'Scan for instructions',
+    step: 'Step',
+    prev: '← Back',
+    next: 'Next →',
+    restart: '↺ Step 1',
+    listen: 'Listen',
+    open: 'Open',
+    noItems: 'No steps yet.',
+  },
+  es: {
+    copy: 'Copiar',
+    copied: '¡Copiado! ✓',
+    call: 'Llamar',
+    maps: 'Cómo llegar',
+    photoGuide: 'Guía con foto',
+    stepsWord: 'pasos',
+    memoCard: 'Ficha info',
+    madeWith: 'Hecho con',
+    createFree: 'Crear el mío gratis →',
+    qrTitle: 'Compartir y Sticker QR',
+    copyLink: 'Copiar enlace',
+    linkCopied: '¡Enlace copiado! ✓',
+    printSticker: 'Imprimir sticker',
+    scanHubHint: 'Escanea para la guía práctica',
+    scanGuideHint: 'Escanea para las instrucciones',
+    step: 'Paso',
+    prev: '← Anterior',
+    next: 'Siguiente →',
+    restart: '↺ Paso 1',
+    listen: 'Escuchar',
+    open: 'Abrir',
+    noItems: 'Sin pasos.',
+  },
+  de: {
+    copy: 'Kopieren',
+    copied: 'Kopiert ✓',
+    call: 'Anrufen',
+    maps: 'Route',
+    photoGuide: 'Fotoguide',
+    stepsWord: 'Schritte',
+    memoCard: 'Infokarte',
+    madeWith: 'Erstellt mit',
+    createFree: 'Kostenlos erstellen →',
+    qrTitle: 'Teilen & QR-Sticker',
+    copyLink: 'Link kopieren',
+    linkCopied: 'Link kopiert ✓',
+    printSticker: 'Sticker drucken',
+    scanHubHint: 'Scannen für den Haus-Guide',
+    scanGuideHint: 'Scannen für die Anleitung',
+    step: 'Schritt',
+    prev: '← Zurück',
+    next: 'Weiter →',
+    restart: '↺ Schritt 1',
+    listen: 'Anhören',
+    open: 'Öffnen',
+    noItems: 'Keine Schritte.',
+  },
+};
+
 function layout(title: string, body: string, extraScript = '', isApp = false): string {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -80,7 +205,7 @@ export function renderLanding(spaces: Space[]): string {
         <div style="padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between;">
           <div>
             <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escHtml(s.name)}</div>
-            <div style="font-size:0.86rem; color:var(--ink-muted);">${escHtml(s.subtitle)}</div>
+            <div style="font-size:0.86rem; color:var(--ink-muted);">${escHtml(tText(s.subtitle, 'fr'))}</div>
           </div>
           <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:700; color:var(--accent);">
             <span>Ouvrir le guide live</span>
@@ -226,7 +351,9 @@ export function renderLanding(spaces: Space[]): string {
    2. PURE GUEST HUB (/h/:slug) — ZERO CREATOR CHROME
    ========================================================================= */
 export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin: string): string {
+  const ui = UI_I18N[lang];
   const hubUrl = `${origin}/h/${space.slug}`;
+  const subtitle = tText(space.subtitle, lang);
   const grouped = new Map<string, Guide[]>();
   for (const g of guides) {
     const arr = grouped.get(g.category) || [];
@@ -242,17 +369,15 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
         <div style="display:grid; gap:10px;">
           ${list
             .map((g) => {
-              const meta =
-                g.format === 'hotspots'
-                  ? `${g.items.length} points`
-                  : g.format === 'steps'
-                  ? `${g.items.length} étapes`
-                  : 'Fiche express';
+              const isVisual = g.format === 'hotspots' || g.format === 'steps';
+              const meta = isVisual
+                ? `📷 ${ui.photoGuide} · ${g.items.length} ${ui.stepsWord}`
+                : `📋 ${ui.memoCard}`;
               return `
                 <a href="/g/${escHtml(g.slug)}?lang=${lang}" class="guide-row">
                   <div style="min-width:0;">
                     <div style="font-weight:700; font-size:0.98rem;">${escHtml(tText(g.title, lang))}</div>
-                    <div style="font-size:0.83rem; color:var(--ink-muted); margin-top:2px;">${escHtml(meta)}</div>
+                    <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:2px;">${escHtml(meta)}</div>
                   </div>
                   <span style="color:var(--ink-muted); font-size:1.1rem;">›</span>
                 </a>`;
@@ -272,7 +397,7 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
         </a>
         <div style="display:flex; gap:8px; align-items:center;">
           <button type="button" class="btn btn-soft btn-sm btn-pill" onclick="document.getElementById('qr-dialog').showModal()">QR</button>
-          <select class="lang-select" aria-label="Langue" onchange="location.href='?lang='+this.value">
+          <select class="lang-select" aria-label="Language" onchange="location.href='?lang='+this.value">
             ${(['fr', 'en', 'es', 'de'] as Lang[])
               .map((l) => `<option value="${l}" ${l === lang ? 'selected' : ''}>${l.toUpperCase()}</option>`)
               .join('')}
@@ -290,44 +415,30 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
           : ''
       }
       <h1 class="font-editorial" style="font-size:1.65rem; font-weight:700; line-height:1.12;">${escHtml(space.name)}</h1>
-      ${space.subtitle ? `<p style="margin:6px 0 14px; color:var(--ink-muted); font-size:0.94rem;">${escHtml(space.subtitle)}</p>` : ''}
+      ${subtitle ? `<p style="margin:6px 0 14px; color:var(--ink-muted); font-size:0.94rem;">${escHtml(subtitle)}</p>` : '<div style="height:10px;"></div>'}
 
+      <!-- Unified Quick Actions (max 1 clean row: Wi-Fi + WhatsApp + Call + Maps) -->
       ${
-        space.highlights.length
-          ? `<div class="chips" style="margin-bottom:16px;">${space.highlights
-              .map((h) => `<span class="chip">${escHtml(h)}</span>`)
-              .join('')}</div>`
-          : ''
-      }
-
-      ${
-        space.wifi
-          ? `<div class="card" style="padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-              <div>
-                <div style="font-size:0.78rem; font-weight:600; color:var(--ink-muted);">Wi-Fi</div>
-                <div style="font-family:monospace; font-weight:700; font-size:1.08rem;">${escHtml(space.wifi)}</div>
-              </div>
-              <button type="button" class="btn btn-dark btn-sm btn-pill" onclick="copyVal('${escHtml(space.wifi)}', 'Wi-Fi copié ✓')">Copier</button>
-            </div>`
-          : ''
-      }
-
-      ${
-        space.whatsapp || space.phone || space.maps_url
+        space.wifi || space.whatsapp || space.phone || space.maps_url
           ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
               ${
+                space.wifi
+                  ? `<button type="button" class="btn btn-dark btn-sm btn-pill" onclick="copyVal('${escHtml(space.wifi)}', '${escHtml(ui.copied)}')">📶 Wi-Fi: ${escHtml(space.wifi)} · ${escHtml(ui.copy)}</button>`
+                  : ''
+              }
+              ${
                 space.whatsapp
-                  ? `<a href="https://wa.me/${escHtml(space.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-pill" style="flex:1;">💬 WhatsApp</a>`
+                  ? `<a href="https://wa.me/${escHtml(space.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-pill">💬 WhatsApp</a>`
                   : ''
               }
               ${
                 space.phone
-                  ? `<a href="tel:${escHtml(space.phone)}" class="btn btn-sm btn-pill">📞 Appeler</a>`
+                  ? `<a href="tel:${escHtml(space.phone)}" class="btn btn-sm btn-pill">📞 ${escHtml(ui.call)}</a>`
                   : ''
               }
               ${
                 space.maps_url
-                  ? `<a href="${escHtml(space.maps_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-pill">📍 Maps</a>`
+                  ? `<a href="${escHtml(space.maps_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-pill">📍 ${escHtml(ui.maps)}</a>`
                   : ''
               }
             </div>`
@@ -338,7 +449,7 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
 
       <div style="margin-top:32px; padding-top:18px; border-top:1px solid var(--border); text-align:center;">
         <a href="/studio" style="font-size:0.84rem; color:var(--ink-muted); text-decoration:none; font-weight:600;">
-          Créé avec <strong style="color:var(--ink);">taptuto</strong> · Créer mon guide gratuitement →
+          ${escHtml(ui.madeWith)} <strong style="color:var(--ink);">taptuto</strong> · ${escHtml(ui.createFree)}
         </a>
       </div>
     </main>
@@ -346,22 +457,22 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
 
   <dialog id="qr-dialog" closedby="any" aria-labelledby="qr-title">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h1 id="qr-title" style="font-size:1.15rem; font-weight:700;">Partager & Sticker QR</h1>
-      <button type="button" class="btn btn-soft btn-icon" onclick="document.getElementById('qr-dialog').close()" aria-label="Fermer">✕</button>
+      <h1 id="qr-title" style="font-size:1.15rem; font-weight:700;">${escHtml(ui.qrTitle)}</h1>
+      <button type="button" class="btn btn-soft btn-icon" onclick="document.getElementById('qr-dialog').close()" aria-label="Close">✕</button>
     </div>
     <div style="text-align:center;">
       <img src="/qr?url=${encodeURIComponent(hubUrl)}" alt="QR Code" width="180" height="180" style="border:1px solid var(--border); border-radius:16px; padding:10px; background:#FFF;" />
       <div style="font-size:0.84rem; color:var(--ink-muted); margin:10px 0 14px; word-break:break-all;">${escHtml(hubUrl)}</div>
       <div style="display:flex; gap:8px; justify-content:center; margin-bottom:16px;">
-        <button type="button" class="btn btn-sm btn-pill" onclick="copyVal('${escHtml(hubUrl)}', 'Lien copié ✓')">Copier le lien</button>
-        <button type="button" class="btn btn-dark btn-sm btn-pill" onclick="window.print()">Imprimer sticker</button>
+        <button type="button" class="btn btn-sm btn-pill" onclick="copyVal('${escHtml(hubUrl)}', '${escHtml(ui.linkCopied)}')">${escHtml(ui.copyLink)}</button>
+        <button type="button" class="btn btn-dark btn-sm btn-pill" onclick="window.print()">${escHtml(ui.printSticker)}</button>
       </div>
     </div>
     <div id="printable-sticker" class="qr-sticker">
       <img src="/qr?url=${encodeURIComponent(hubUrl)}" alt="QR" width="76" height="76" />
       <div style="text-align:left;">
         <div style="font-weight:800; font-size:1rem;">${escHtml(space.name)}</div>
-        <div style="font-size:0.84rem; color:var(--ink-muted);">Scannez pour le guide pratique</div>
+        <div style="font-size:0.84rem; color:var(--ink-muted);">${escHtml(ui.scanHubHint)}</div>
         <div style="font-size:0.75rem; color:var(--accent); font-weight:700; margin-top:3px;">taptuto</div>
       </div>
     </div>
@@ -379,11 +490,13 @@ export function renderSpaceHub(space: Space, guides: Guide[], lang: Lang, origin
    3. PURE GUEST GUIDE (/g/:slug) — HOTSPOTS / STEPS / MEMO
    ========================================================================= */
 export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang, origin: string): string {
+  const ui = UI_I18N[lang];
   const guideUrl = `${origin}/g/${guide.slug}`;
   const title = tText(guide.title, lang);
   const summary = tText(guide.summary, lang);
   const itemsJson = JSON.stringify(guide.items).replace(/</g, '\\u003c');
   const sceneSvg = guide.scene_key && SCENES[guide.scene_key] ? SCENES[guide.scene_key] : '';
+  const uiJson = JSON.stringify(ui);
 
   const body = `
   <div class="page-shell">
@@ -413,7 +526,7 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
 
       <div style="margin-top:32px; padding-top:18px; border-top:1px solid var(--border); text-align:center;">
         <a href="/studio" style="font-size:0.84rem; color:var(--ink-muted); text-decoration:none; font-weight:600;">
-          Créé avec <strong style="color:var(--ink);">taptuto</strong> · Créer le mien en 30s →
+          ${escHtml(ui.madeWith)} <strong style="color:var(--ink);">taptuto</strong> · ${escHtml(ui.createFree)}
         </a>
       </div>
     </main>
@@ -421,22 +534,22 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
 
   <dialog id="qr-dialog" closedby="any" aria-labelledby="qr-title">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h1 id="qr-title" style="font-size:1.15rem; font-weight:700;">Sticker QR du guide</h1>
-      <button type="button" class="btn btn-soft btn-icon" onclick="document.getElementById('qr-dialog').close()" aria-label="Fermer">✕</button>
+      <h1 id="qr-title" style="font-size:1.15rem; font-weight:700;">${escHtml(ui.qrTitle)}</h1>
+      <button type="button" class="btn btn-soft btn-icon" onclick="document.getElementById('qr-dialog').close()" aria-label="Close">✕</button>
     </div>
     <div style="text-align:center;">
       <img src="/qr?url=${encodeURIComponent(guideUrl)}" alt="QR Code" width="180" height="180" style="border:1px solid var(--border); border-radius:16px; padding:10px; background:#FFF;" />
       <div style="font-size:0.84rem; color:var(--ink-muted); margin:10px 0 14px; word-break:break-all;">${escHtml(guideUrl)}</div>
       <div style="display:flex; gap:8px; justify-content:center; margin-bottom:16px;">
-        <button type="button" class="btn btn-sm btn-pill" onclick="copyVal('${escHtml(guideUrl)}', 'Lien copié ✓')">Copier le lien</button>
-        <button type="button" class="btn btn-dark btn-sm btn-pill" onclick="window.print()">Imprimer sticker</button>
+        <button type="button" class="btn btn-sm btn-pill" onclick="copyVal('${escHtml(guideUrl)}', '${escHtml(ui.linkCopied)}')">${escHtml(ui.copyLink)}</button>
+        <button type="button" class="btn btn-dark btn-sm btn-pill" onclick="window.print()">${escHtml(ui.printSticker)}</button>
       </div>
     </div>
     <div id="printable-sticker" class="qr-sticker">
       <img src="/qr?url=${encodeURIComponent(guideUrl)}" alt="QR" width="76" height="76" />
       <div style="text-align:left;">
         <div style="font-weight:800; font-size:0.98rem;">${escHtml(title)}</div>
-        <div style="font-size:0.83rem; color:var(--ink-muted);">Scannez pour le mode d’emploi</div>
+        <div style="font-size:0.83rem; color:var(--ink-muted);">${escHtml(ui.scanGuideHint)}</div>
         <div style="font-size:0.75rem; color:var(--accent); font-weight:700; margin-top:3px;">taptuto</div>
       </div>
     </div>
@@ -445,13 +558,11 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
   const script = `<script>
     initLightDismiss(document.getElementById('qr-dialog'));
     const LANG = ${JSON.stringify(lang)};
+    const UI = ${uiJson};
     const FORMAT = ${JSON.stringify(guide.format)};
     const IMAGE_URL = ${JSON.stringify(guide.image_url || '')};
     const SCENE_SVG = ${JSON.stringify(sceneSvg)};
     const ITEMS = ${itemsJson};
-    const STEP_LBL = { fr: 'Étape', en: 'Step', es: 'Paso', de: 'Schritt' }[LANG] || 'Étape';
-    const PREV_LBL = { fr: '← Précédent', en: '← Back', es: '← Anterior', de: '← Zurück' }[LANG] || '← Précédent';
-    const NEXT_LBL = { fr: 'Suivant →', en: 'Next →', es: 'Siguiente →', de: 'Weiter →' }[LANG] || 'Suivant →';
     let idx = 0;
 
     function loc(v) { return typeof v === 'string' ? v : (v && (v[LANG] || v.fr || v.en || v.es || Object.values(v)[0])) || ''; }
@@ -459,7 +570,7 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
     function shortPillTitle(s) {
       const clean = (s || '').replace(/^\\d+\\.\\s*/, '').trim();
       const words = clean.split(/\\s+/);
-      return words.slice(0, 2).join(' ') || STEP_LBL;
+      return words.slice(0, 2).join(' ') || UI.step;
     }
 
     function renderAction(a) {
@@ -467,24 +578,24 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
       if (a.type === 'copy') {
         return \`<div style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 10px; background:var(--surface); border-radius:10px; border:1px solid var(--border);">
           <code style="font-weight:700; font-size:0.9rem;">\${esc(a.value)}</code>
-          <button type="button" class="btn btn-dark btn-sm btn-pill" style="padding:4px 10px; min-block-size:30px;" onclick="copyVal('\${esc(a.value)}', 'Copié ✓')">\${esc(a.label || 'Copier')}</button>
+          <button type="button" class="btn btn-dark btn-sm btn-pill" style="padding:4px 10px; min-block-size:30px;" onclick="copyVal('\${esc(a.value)}', '\${esc(UI.copied)}')">\${esc(UI.copy)}</button>
         </div>\`;
       }
       if (a.type === 'call') {
-        return \`<div style="margin-top:10px;"><a href="tel:\${esc(a.value)}" class="btn btn-primary btn-sm btn-pill">📞 \${esc(a.label || 'Appeler')} · \${esc(a.value)}</a></div>\`;
+        return \`<div style="margin-top:10px;"><a href="tel:\${esc(a.value)}" class="btn btn-primary btn-sm btn-pill">📞 \${esc(UI.call)} · \${esc(a.value)}</a></div>\`;
       }
       if (a.type === 'whatsapp') {
-        return \`<div style="margin-top:10px;"><a href="https://wa.me/\${esc(a.value.replace(/[^0-9]/g,''))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-pill">💬 \${esc(a.label || 'WhatsApp')}</a></div>\`;
+        return \`<div style="margin-top:10px;"><a href="https://wa.me/\${esc(a.value.replace(/[^0-9]/g,''))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-pill">💬 WhatsApp</a></div>\`;
       }
       if (a.type === 'map' || a.type === 'link') {
-        return \`<div style="margin-top:10px;"><a href="\${esc(a.value)}" target="_blank" rel="noopener" class="btn btn-sm btn-pill">↗ \${esc(a.label || 'Ouvrir')}</a></div>\`;
+        return \`<div style="margin-top:10px;"><a href="\${esc(a.value)}" target="_blank" rel="noopener" class="btn btn-sm btn-pill">↗ \${esc(UI.open)}</a></div>\`;
       }
       return '';
     }
 
     function renderGuide() {
       const root = document.getElementById('guide-root');
-      if (!ITEMS.length) { root.innerHTML = '<p style="color:var(--ink-muted);">Aucune étape.</p>'; return; }
+      if (!ITEMS.length) { root.innerHTML = '<p style="color:var(--ink-muted);">' + esc(UI.noItems) + '</p>'; return; }
 
       if (FORMAT === 'memo') {
         root.innerHTML = '<div style="display:grid; gap:12px;">' + ITEMS.map((it) => {
@@ -494,7 +605,7 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
             <div style="flex:1; min-width:0;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <div style="font-weight:700; font-size:0.98rem;">\${esc(loc(it.title))}</div>
-                <button type="button" class="btn btn-soft btn-icon" style="width:32px; height:32px; min-block-size:32px;" onclick="speakBrief('\${spoken}', LANG)" aria-label="Écouter">🔊</button>
+                <button type="button" class="btn btn-soft btn-icon" style="width:32px; height:32px; min-block-size:32px;" onclick="speakBrief('\${spoken}', LANG)" aria-label="\${esc(UI.listen)}">🔊</button>
               </div>
               \${it.badge ? \`<span class="chip" style="margin-top:4px;">\${esc(it.badge)}</span>\` : ''}
               <p style="margin:6px 0 0; font-size:0.92rem; color:var(--ink-muted);">\${esc(loc(it.text))}</p>
@@ -508,8 +619,8 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
       const it = ITEMS[idx] || ITEMS[0];
       const bg = IMAGE_URL ? \`<img src="\${esc(IMAGE_URL)}" alt="Photo" />\` : SCENE_SVG;
       const pins = FORMAT === 'hotspots'
-        ? ITEMS.map((s, i) => \`<button type="button" class="hotspot sc-\${(i%6)+1} \${i===idx?'selected':''}" style="left:\${s.x||50}%; top:\${s.y||50}%;" onclick="goStep(\${i})" aria-label="\${STEP_LBL} \${i+1}">\${i+1}</button>\`).join('')
-        : \`<div style="position:absolute; top:12px; left:12px; background:rgba(31,29,27,0.86); color:#FFF; padding:5px 12px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${STEP_LBL} \${idx+1} / \${ITEMS.length}</div>\`;
+        ? ITEMS.map((s, i) => \`<button type="button" class="hotspot sc-\${(i%6)+1} \${i===idx?'selected':''}" style="left:\${s.x||50}%; top:\${s.y||50}%;" onclick="goStep(\${i})" aria-label="\${esc(UI.step)} \${i+1}">\${i+1}</button>\`).join('')
+        : \`<div style="position:absolute; top:12px; left:12px; background:rgba(31,29,27,0.86); color:#FFF; padding:5px 12px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${esc(UI.step)} \${idx+1} / \${ITEMS.length}</div>\`;
 
       const stepPills = ITEMS.map((s, i) => \`
         <button type="button" class="step-pill sc-\${(i%6)+1} \${i===idx?'active':''}" onclick="goStep(\${i})">
@@ -523,13 +634,13 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
 
       root.innerHTML = \`
         <div class="visual-frame">\${bg}\${pins}</div>
-        <div class="step-pills" role="tablist" aria-label="Étapes">\${stepPills}</div>
+        <div class="step-pills" role="tablist" aria-label="Steps">\${stepPills}</div>
         <div class="card-elevated \${colorClass}" style="padding:18px 18px 16px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
             <span style="font-size:0.74rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--pin-color);">
-              \${STEP_LBL} \${idx+1} / \${ITEMS.length}
+              \${esc(UI.step)} \${idx+1} / \${ITEMS.length}
             </span>
-            <button type="button" class="btn btn-soft btn-icon" style="width:34px; height:34px; min-block-size:34px;" onclick="speakBrief('\${spoken}', LANG)" aria-label="Écouter">🔊</button>
+            <button type="button" class="btn btn-soft btn-icon" style="width:34px; height:34px; min-block-size:34px;" onclick="speakBrief('\${spoken}', LANG)" aria-label="\${esc(UI.listen)}">🔊</button>
           </div>
           <h2 style="font-size:1.12rem; font-weight:700; line-height:1.25;">\${esc(loc(it.title))}</h2>
           <p style="margin:8px 0 0; color:var(--ink-muted); font-size:0.96rem; line-height:1.55;">\${esc(loc(it.text))}</p>
@@ -537,11 +648,11 @@ export function renderGuideReader(guide: Guide, space: Space | null, lang: Lang,
           \${ITEMS.length > 1 ? \`
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
               \${idx > 0
-                ? \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(\${idx-1})">\${PREV_LBL}</button>\`
+                ? \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(\${idx-1})">\${esc(UI.prev)}</button>\`
                 : '<span></span>'}
               \${idx < ITEMS.length - 1
-                ? \`<button type="button" class="btn btn-primary btn-sm btn-pill" onclick="goStep(\${idx+1})">\${NEXT_LBL}</button>\`
-                : \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(0)">↺ \${STEP_LBL} 1</button>\`}
+                ? \`<button type="button" class="btn btn-primary btn-sm btn-pill" onclick="goStep(\${idx+1})">\${esc(UI.next)}</button>\`
+                : \`<button type="button" class="btn btn-soft btn-sm btn-pill" onclick="goStep(0)">\${esc(UI.restart)}</button>\`}
             </div>
           \` : ''}
         </div>

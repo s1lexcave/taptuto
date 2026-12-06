@@ -37,13 +37,12 @@ export interface Space {
   id: string;
   slug: string;
   name: string;
-  subtitle: string;
+  subtitle: I18nText | string;
   cover_url?: string;
   wifi: string;
   whatsapp: string;
   phone: string;
   maps_url: string;
-  highlights: string[];
   created_at?: string;
 }
 
